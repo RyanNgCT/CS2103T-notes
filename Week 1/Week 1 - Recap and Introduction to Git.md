@@ -509,5 +509,98 @@ The access control levels below assume that classes are **not placed in differen
 	- `protected`: "same as public"
 	- no modifier $\implies$ treat as `public` access
 	- `private`: member is not visible to other classes, access restricted to class in which it is declared.
-
 #### Exercise
+```mermaid
+classDiagram
+	Task <|-- Todo
+	Todo <|-- Deadline
+```
+
+```java
+public class Task {
+	protected String description;
+	
+	public Task(String description) {
+		 this.description = description;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+}
+
+
+public class Todo extends Task {
+	private boolean isDone = false;
+
+	public Todo(String description) {
+		super(description);
+	}
+
+	public boolean isDone(){
+		return isDone;
+	}
+
+	public void setDone(boolean newVal) {
+		isDone = newVal;
+	}
+}
+
+
+public class Deadline extends Todo {
+	private String by;
+
+	public Deadline(String description, String by) {
+		super(description);
+		this.by = by;							
+	}
+
+	public String getBy() {
+		return by;
+	}
+
+	public void setBy(String newBy) {
+		by = newBy;
+	}
+}
+```
+
+## Object-Oriented Programming: Polymorphism
+### W1.3a,b Polymorphism Intro & Implementations
+> [!note] Polymorphism
+> **Polymorphism** is the ability of different objects to respond in their own ways to identical messages.
+> - ability to make many forms
+> 
+> **Polymorphism** allows us to write code targeting superclass / parent objects, use that code of subclasses and potentially achieve different results based on the object's actual class.
+
+> [!example] Properties of polymorphism
+> Assuming that `Cat` and `Dog` is a `Animal`, we can:
+> 1. Store `Cat` and `Dog` objects in `ArrayList<Animal>`
+> <br>
+> 2. Define a method that takes an `Animal` object as a parameter and pass `Cat` and `Dog` objects to it.
+> <br>
+> 3. Call a method on a `Dog` or `Cat` object as if it's an `Animal` $\implies$ method will result in different responses based on its actual class
+> - `dog.speak()` $\rightarrow$ `Woof`
+> - `cat.speak()` $\rightarrow$ `Meow`
+
+Java is strongly typed so code only works with object types that it targets. The strong typing can lead to unwanted verbosity of creating similar code to so similar things for different object types.
+- solution is to write a superclass that works with all the subclass objects (i.e. use `Animal` array and iterate over it).
+```java
+public class PetShelter {
+	// instead of having seperate arrays for Cats and Dogs
+    private static Animal[] animals = new Animal[]{
+            new Cat("Mittens"),
+            new Cat("Snowball"),
+            new Dog("Spot"),
+            new Animal("Unknown") // still works cos valid animal w speak() defined
+	};
+    public static void main(String[] args) {
+        for (Animal a: animals){
+            System.out.println(a.speak());
+        }
+    }
+}
+```
+
+> [!success] Advantages of Polymorphism
+> Code is shorter, simpler and more flexible (i.e. accommodate multiple `Animal` types).
