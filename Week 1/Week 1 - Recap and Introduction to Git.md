@@ -361,7 +361,7 @@ We want to limit values of `priority` variable to only: `high`, `medium` and `lo
 > 	```
 
 ## Object-Oriented Programming: Inheritance
-### W1.2a Inheritance
+### W1.2a Intro to Inheritance
 > [!note] Inheritance
 > **Inheritance** allows us to define a new class based on an existing class.
 > - We can define an `EvaluationReport` that inherits from the superclass `Report` so that it does not have to duplicate the data and behaviours already implemented.
@@ -402,3 +402,112 @@ We want to limit values of `priority` variable to only: `high`, `medium` and `lo
 |`void m(double X, int Y)`|`(double, int)`|
 
 If we have two methods `calculate(String): void` and `calculate(int): void`, then `calculate` is overloaded since the methods have the same name but **differing type signatures**.
+
+### W1.2c Overriding
+> [!note] Overriding
+> **Method Overriding** occurs when a subclass changes the behaviour of the parent class by re-implementing the parent's methods. Overridden methods have the *same name*, *same type signature* and the *same* (or a subtype of the original) *return type*.
+> 
+> |`Report` methods|`EvaluationReport` methods|Overrides?|
+|---|---|---|
+|`print()`|`print()`|Yes|
+|`write(String)`|`write(String)`|Yes|
+|`read():String`|`read(int):String`|No. Reason: the two methods have **different signatures**; this is a case of _overloading_ (and <u>NOT</u> overriding) |
+
+### Q1.2d Basics of Inheritance
+> [!example] Inheritance basic properties
+> 1. A class that is derived from another class is a subclass (a.k.a. derived, extended or child class). The class in which the subclass is derived is a superclass (a.k.a. base or parent class).
+> <br>
+> 2. A subclass **inherits all the members** (fields, methods and nested classes) *from its superclass*. Constructors are not inherited as they are not members. Note that a superclass's constructor can be called from the subclass.
+> 	- in general, all `public` and `protected` attributes and methods are accessible when inherited from superclass.
+> <br>
+> 3. Every class has exactly one direct superclass (i.e. direct inheritance), aside from the `Object` class which has no superclass.
+> 	- `Object` is somewhat like the "mother class" in Java as it is the topmost class.
+> 	- other classes are said to be descended from classes in the inheritance chain stretching back to `Object`
+> <br>
+> 4. `java.lang.Object` class defines and implements the behaviour that is common to all classes.
+> 	- $\exists$ a single hierarchy of classes, with `Object` as the topmost class.
+> <br> 
+> 5. **Keyword `extends`** indicates that one class inherits from another.
+
+**Bicycle Class**
+```java
+public class Bicycle {
+	public int speed;
+	public int gear;
+	
+	public Bicycle(int startSpeed, int startGear) {
+		speed = startSpeed;
+		gear = startGear;
+	}
+	
+	public void setGear(int newVal) {
+		gear = newVal;
+	}
+	
+	public void applyBreak(int decrement) {
+		speed -= decrement;
+	}
+	
+	public void speedUp(int increment) {
+		speed += increment;
+	}
+}
+```
+
+**MountainBike Class**
+- inherits all fields and methods from `Bicycle`, besides the constructor.
+- adds the field `seatHeight` and the method `setHeight()`
+```java
+public class MountainBike extends Bicycle {
+	public int seatHeight;
+	
+	public MountainBike(int startSpeed, int startGear, int startHeight) {
+		super(startSpeed, startGear);
+		seatHeight = startHeight;
+	}
+	
+	public void setHeight(int newVal) {
+		seatHeight = newVal;
+	}
+}
+```
+#### Accessing parent/superclass members
+If the subclass method overrides one of the superclass's methods, we can invoke the overridden superclass method through the use of the `super()` keyword.
+- `super()` can be used to refer to hidden field (i.e. superclass variables overshadow the subclass ones as they have same name)
+```java
+public class Subclass extends Superclass {
+	public void printMethod() {
+		super.printMethod();
+		// other stuff for subclass
+	}
+}
+```
+
+#### Calling superclass constructors
+A subclass constructor can invoke the superclass constructor through `super()` / `super(<params>)` in the *first line* of the subclass constructor.
+- Java automatically inserts `super()` when no superclass constructor is explicitly called $\implies$ will get compile-time error if $\not\exists$ *no-argument superclass constructor*
+- `Object` has such a no-argument constructor
+```java
+public MountainBike(int startSpeed, int startGear, int startHeight) {
+		// call superclass constructor
+		super(startSpeed, startGear);
+		seatHeight = startHeight;
+	}
+```
+
+#### Access modifiers (simplified)
+> [!note] Access level modifiers
+> **Access level modifiers** determine whether other classes can use a particular field or invoke a particular method for a given class.
+
+The access control levels below assume that classes are **not placed in different packages**.
+1. At class level $\textemdash$
+	- `public`: class is visible to *all other classes*
+	- no modifier $\implies$ treat as `public` access
+
+2. At member level $\textemdash$
+	- `public`: class is visible to *all other classes*
+	- `protected`: "same as public"
+	- no modifier $\implies$ treat as `public` access
+	- `private`: member is not visible to other classes, access restricted to class in which it is declared.
+
+#### Exercise
