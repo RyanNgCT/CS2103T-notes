@@ -1,4 +1,4 @@
-## Object-Oriented Programming
+## Object-Oriented Programming: Classes and Objects
 ### W1.1a Introduction
 > [!note] Object-Oriented Programming
 > **OOP** is a programming paradigm, which guides programmers to analyze programming problems and structure solutions in a specific way.
@@ -25,13 +25,17 @@ Programming languages can support more than one paradigm, such as procedural, fu
 
 > [!example] Properties of Objects
 >1. OOP views the world as a network of interacting objects.
+><br>
 >2. OOP solutions create a "virtual simulation" of real-world scenarios programmatically. It does not need to be an exact replica of the real-world object (i.e. no need to follow exactly).
 > 	  - i.e. `Highlighter` object can be replace by functionality `canHighlight()` or `highlights()` 
+> <br>
 > 3. Each object has state and behaviour.
+> <br>
 > 4. Every object has **an interface** where other objects can interact with it and **an implementation** that supports the interface but may not be accessible by the other objects.
 > 	- i.e. web interface for displaying request and responses. backend processing (implementation) to derive responses.
 > 	- interface specifies how other objects interact with said object.
 > 	- implementation is the internal facilitating interactions that are not exposed.
+> <br>
 > 5. Objects interact by **sending messages** to each other.
 > 	- result is `SenderObject` receive response and/or `ReceiverObject`'s state changed
 > 	- message can be somewhat thought of as an instruction to execute
@@ -61,9 +65,13 @@ Encapsulation has the connotation of **containing something**, *does not* have t
 ### W1.1f Defining Classes
 > [!example] Properties of Classes
 > 1. Defining a class introduces a *new object type*
+> <br>
 > 2. Every object has some object type $\iff$ every object is an instance of some class.
+> <br>
 > 3. A **class definition** is like a *template for object* that specifies the attributes and methods that the object has.
+> <br>
 > 4. The `new` operator creates new instances of a class.
+> <br>
 > 5. (Instance) methods operating on a given object type are defined in the class for the respective object.
 > 	- exceptions are inherited (in parent class) and `static` methods (take in `Person` object as a param and operate on it while being outside `Person` class).
 > 	
@@ -77,8 +85,11 @@ Encapsulation has the connotation of **containing something**, *does not* have t
 #### Constructors
 > [!example] Properties of Constructors
 > 1. Name of Constructor $=$ Name of Class.
+> <br>
 > 2. The keyword `static` is **omitted**, unlike other methods.
+> <br>
 > 3. Constructor does not `return` anything, besides a reference to the created object, by default.
+> <br>
 > 4. When `new` keyword is used, Java creates an object and calls the constructor to initialize instance variables and then a reference to the new object is returned by the constructor.
 >```java
 >public Time() {
@@ -144,3 +155,250 @@ Usage:
 Time t = new Time(0, 2, 5);
 System.out.println(t.secondsSinceMidnight() + " seconds since midnight!");
 ```
+##### Exercise
+```java
+public class Circle {
+	private int x;
+	private int y;
+	private double radius;
+
+	Circle() {
+		this(0, 0, 0.0);
+	}
+
+	Circle(int x, int y, double radius) {
+		this.x = x;
+		this.y = y;
+		this.radius = radius;
+	}
+
+	public int getArea() {
+		return (int)(Math.PI * Math.pow(this.radius, 2));
+	}
+}
+```
+
+### W1.1g Accessors $\textemdash$ Getters & setters
+We can only access attributes of a class within the class itself. We can provide methods to access attributes outside of the class.
+
+#### Getters
+- convention is to use `get<attribName>` for getters
+```java
+public int getHour() {
+    return hour;
+}
+
+public int getMinute() {
+    return minute;
+}
+
+public int getSecond() {
+    return second;
+}
+```
+
+#### Setters
+- convention is to use `set<attribName>` for setters
+- setters don't return anything (i.e. `void`)
+```java
+public void setHour(int hour) {
+	this.hour = hour;
+}
+
+public void setMinute(int minute) {
+	this.minute = minute;
+}
+
+public void setSecond(int second) {
+    this.second = second;
+}
+```
+
+##### Exercise
+- attributes cannot be `final` because need to be able to set their value
+```java
+public class Circle {
+	private int x;
+	private int y;
+	private double radius;
+
+	Circle() {
+		this(0, 0, 0.0);
+	}
+
+	Circle(int x, int y, double radius) {
+		setX(x);
+		setY(y);
+		setRadius(radius);
+	}
+
+	public int getArea() {
+		return (int)(Math.PI * Math.pow(this.radius, 2));
+	}
+
+	public int getX() {
+		return x;
+	}
+
+	public int getY() {
+		return y;
+	}
+
+	public double getRadius() {
+		return radius;
+	}
+
+	public void setX(int x) {
+		this.x = x;
+	}
+
+	public void setY(int y) {
+		this.y = y;
+	}
+
+	public void setRadius(double radius) {
+		this.radius = Math.max(radius, 0);
+	}
+}
+```
+
+### Q1.1h,i Class-level Members
+All objects of a class have the same attribute (types), but each object has it own value for the attributes.
+- i.e. each `Person`'s `name` attribute of type `String`, but the actual value differs.
+
+> [!note] Class-level attributes
+> Some attributes should be maintained centrally rather than by individual objects. These attributes are shared by all objects of the class, like **global variables specific to that class**, and are called **class-level attributes**.
+> - i.e. `totalPersons` (`int`) attribute is shared by all `Person` objects.
+> - should be used only when the value should be ***shared across all instances***.
+
+When a normal method is called, a message is sent to the receiving object and the result depends on the receiving object.
+- i.e. `Adam.getName()` $\rightarrow$ `Adam`; `Bob.getName()` $\rightarrow$ `Bob`
+
+> [!note] Class-level methods
+> Some methods belong to the class as a whole rather than to individual objects. These methods are called using the **class instead of a specific object** and are known as **class-level methods**.
+> - i.e. `getTotalPersons(): int` method in the `Person` class. A specific `Person` object, `Peter` should not have to know about the total number of `Person` objects.
+>   ```java
+> 	class Person {
+> 		private String name;
+> 		private int age;
+> 		private static int totalPersons = 0;
+> 		Person(String name, int age) {
+> 			this.name = name;
+> 			this.age = age;
+> 			totalPersons++;
+> 		}
+> 		static int getTotalPersons() {
+> 			return totalPersons;
+> 		}
+> 	}
+> 	// ...
+> 	Person adam = new Person("Adam", 20);
+> 	adam.getTotalPersons(); // ❌
+> 	Person.getTotalPersons(); // ✅
+>   ```
+
+> [!note] Class-level members / `static` members
+> Class-level attributes and members are collectively called **class-level members**. They are to be accessed using the class name rather than an instance of a class.
+
+Variables common to all objects are accomplished by using the `static` modifier. These fields that have the `static` modifier are known as *static fields* or *class variables* and are to be associated with the **class**.
+- each instance (object) shares the same class variable, which exists in one fixed memory location.
+- Class variables can be changed by objects of the class or directly through the class without creating an object.
+
+`static` + `final` modifiers are used to define constants.
+- `static`: no need to instantiate class
+- `final`: immutable object (i.e. value cannot be changed)
+##### Exercise
+```java
+public class Circle {
+	private int x;
+	private int y;
+	private double radius;
+
+	private static double maxRadius = 0;
+
+	Circle() {
+		this(0, 0, 0.0);
+	}
+
+	Circle(int x, int y, double radius) {
+		setX(x);
+		setY(y);
+		setRadius(radius);
+	}
+
+	// other accessors ...
+
+	public void setRadius(double radius) {
+		this.radius = Math.max(radius, 0);
+		if (this.radius > maxRadius) {
+			maxRadius = this.radius;
+		}
+	}
+
+	public static double getMaxRadius() {
+		return maxRadius;
+	}
+}
+```
+
+### Q1.1j,k Enumerations
+> [!note] Enumeration
+> An **enumeration** is a fixed set of values that can be considered as a data type (i.e. SQL Enum)
+> - useful when using a regular data types, i.e. `int` or `String` would allow for *invalid values* to be *assigned* to the variable.
+
+We want to limit values of `priority` variable to only: `high`, `medium` and `low`. Then can define `priority` as type `int` and make respective values `2`, `1` and `0` respectively, but this is subject to other "valid" integers which we don't want
+- Need to define enumeration type `PRIORITY` which only has three values of `HIGH`, `MEDIUM` and `LOW`.
+- Enum will not be assigned any other invalid value.
+
+> [!warning] Remarks
+> - can define an enumeration type by the `enum` keyword.
+> - enums are constants (names are all uppercase).
+>   ```
+>   public enum Day {
+>         SUNDAY, MONDAY, TUESDAY, WEDNESDAY,
+>         THURSDAY, FRIDAY, SATURDAY, SUNDAY
+>    }
+> 	```
+
+## Object-Oriented Programming: Inheritance
+### W1.2a Inheritance
+> [!note] Inheritance
+> **Inheritance** allows us to define a new class based on an existing class.
+> - We can define an `EvaluationReport` that inherits from the superclass `Report` so that it does not have to duplicate the data and behaviours already implemented.
+
+- Other names for Base class: _Parent_ class, _Superclass_
+- Other names for Derived class: _Child_ class, _Subclass_, _Extended_ class
+
+> [!example] Properties of inheritance
+> 1. Superclasses are *more general* than subclasses $\iff$ subclasses are more specialized than superclasses. 
+>   <br>
+> 2. Common or similar parts of classes can be extracted into a more general class when applying inheritance.
+> 	- `Man` and `Woman` have similar behaviours, but the two classes cannot be outright replaced with a more general `Person` class (need to distinguish some attributes and behaviours).
+> 	- instead can add `Person` as a superclass in $\exists$ some common code which `Man` and `Woman` inherit from.
+> <br>
+> 3. Inheritance implies that the derived class can be considered a subtype of the base class, resulting in a **is-a** relationship.
+> 	- for now, can assume inheritance $\implies$ subtype relationship
+> 	- `Woman` is a `Person`, `Man` is a `Person`
+> <br>
+> 4. Inheritance relationships through a chain of classes can result in inheritance hierarchies / trees.
+> 	- `Parrot` is a `Bird`, `Parrot` is an `Animal`.
+> 	![inheritance-is-a-rs|480](../assets/inheritance-is-a-rs.png)
+> <br>
+> 5. **Multiple Inheritance** occurs when a class inherits directly from other classes. It is allowed in some languages, but not in Java and C#.
+> 	- a class **can only extend one** other class
+
+### W1.2b Overloading
+> [!note] Method Overloading
+> **Method Overloading** is when there are multiple methods with the same name but different type signatures. Overloading is used to indicate the use of different parameters in similar operations.
+
+> [!note] Type Signature
+> The **type signature** of an operation is the type sequence of the parameters. The return type and parameter names are ***not*** part of the type signature. The order of parameters is important.
+> 
+> |Method|Type Signature|
+|---|---|
+|`int add(int X, int Y)`|`(int, int)`|
+|`void add(int A, int B)`|`(int, int)`|
+|`void m(int X, double Y)`|`(int, double)`|
+|`void m(double X, int Y)`|`(double, int)`|
+
+If we have two methods `calculate(String): void` and `calculate(int): void`, then `calculate` is overloaded since the methods have the same name but **differing type signatures**.
