@@ -908,5 +908,178 @@ Polymorphism is achieved by substitutability, operation overriding and dynamic b
 ## Java Collections
 
 ### 1.4a The collections framework
+> [!note] Collection
+> A **collection** (a.k.a. container) is an object that groups multiple elements into the same unit. Collections are used to store, retrieve, manipulate and communicate *aggregate data*.
+> - representation of data items forming a natural group
 
+> [!tip] Collections Framework
+> The collections framework is a unified architecture for representing and manipulating collections, consisting of:
+> - **Interfaces:** ADTs that represent collections and allow them to be manipulated independently of the details of their representation.
+> 	- i.e. Use `List<E>` interface to manipulate list-like collections, e.g. `ArrayList<E>`, `LinkedList<E>`
+> - **Implementations:** concrete implementations of collection interfaces; reusable data structures
+> 	- i.e. `ArrayList<E> implements List<E>` and `HashMap<K,V> implements Map<K,V>`
+> - **Algorithms:** methods to perform computations like searching on sorting on objects implementing collection interfaces.
+> 	- algorithms are polymorphic (same method for manipulating different implementations of collection interface)
+> 	- i.e. `sort(List<E>)` can sort a collection that implements `List<E>` interface.
 
+Example of collections framework: C++ Standard Template Library (STL).
+- $\exists$ implementation differences between  C++ STL and Java's collections framework.
+#### Core collection interfaces
+- **Collection**: Root interface for groups of objects; some collections allow duplicates and/or ordering.
+    
+- **Set**: No duplicate elements; models a mathematical set.
+    
+- **List**: Ordered collection; allows duplicates and index-based element access.
+    
+- **Queue**: Holds elements for processing, with insertion/removal-style operations.
+    
+- **Map**: Stores key–value pairs, cannot have duplicate keys.
+    
+- **Others**: `Deque`, `SortedSet`, and `SortedMap` are specialized collection interfaces.
+
+### 1.4b `ArrayList<E>` class
+- resizable implementation of `List` interface and is mutable in nature (can add/remove elements)
+- Elements need to be of wrapper classes, not primitive types
+
+**Key Methods**
+- `add(E)`: adds element to end of `ArrayList`
+- `add(int pos, E)`: adds element to specified index of `ArrayList`
+- `remove(E)`: remove specified element
+- `size()`, `indexOf(E)`
+- `get(int pos)`: retrieve element at specified position
+##### Exercise: Numbers list
+```java
+import java.util.ArrayList;
+
+public class Main {
+    //TODO: add your methods here
+    public static ArrayList<Integer> numList = new ArrayList<Integer>();
+    
+    public static void addNumber(Integer num) {
+        numList.add(Integer.valueOf(num));
+        printList();
+    }
+
+    public static void removeNumber(Integer num) {
+        numList.remove(Integer.valueOf(num));
+        printList();
+    }
+
+    public static int getTotal() {
+        int sum = 0;
+        for (Integer i: numList) {
+            sum += i;
+        }
+        return sum;
+    }
+
+    public static void printList() {
+       System.out.println(numList);
+    }
+
+    public static boolean isFound(Integer num) {
+        for (Integer i : numList) {
+            if (i == num) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Adding numbers to the list");
+        addNumber(3);
+        addNumber(8);
+        addNumber(24);
+        System.out.println("The total is: " + getTotal());
+        System.out.println("8 in the list : " + isFound(8) );
+        System.out.println("5 in the list : " + isFound(5) );
+        removeNumber(8);
+        System.out.println("The total is: " + getTotal());
+    }
+}
+```
+
+### 1.4c `HashMap<K,V>` class
+- implementation of `Map` interface, can store collections of key-value pairs
+##### Exercise: Weekly roster
+```java
+import java.util.HashMap;
+import java.util.Map; // Entry belongs to Map interface conceptually
+
+public class Main {
+    private static HashMap<String, Integer> roster = new HashMap<>();
+
+    //TODO: add your methods here
+    public static void addToRoster(String day) {
+        if (roster.containsKey(day)) {
+            Integer val = roster.get(day) + 1;
+            roster.put(day, Integer.valueOf(val));
+        }
+        else {
+            roster.put(day, Integer.valueOf(1));
+        }
+    }
+
+    public static void printRoster() {
+        for (Map.Entry<String, Integer> entry: roster.entrySet()) {
+            System.out.println(entry.getKey() + " => " + entry.getValue());
+        }
+    }
+
+    public static void main(String[] args) {
+        addToRoster("Monday"); // i.e., one person signed up for Monday
+        addToRoster("Wednesday"); // i.e., one person signed up for Wednesday
+        addToRoster("Wednesday"); // i.e., another person signed up for Wednesday
+        addToRoster("Friday");
+        addToRoster("Monday");
+        printRoster();
+    }
+}
+```
+
+## Exception Handling
+
+### 1.5a,b,c Exceptions and Exception Handling
+Ideally should have error-handling code to allow applications to recover gracefully from unexpected errors.
+
+> [!note] Exceptions
+> **Exceptions** are used to deal with **unusual** but **not entirely unexpected** situations that the program *may encounter at runtime*.
+> 
+> Exceptions are events that during the program's execution disrupts the normal flow of instructions. Some situations can include:
+> - network timeouts due to slow server
+> - file I/O read from hard disk fails because file is corrupted or no read perms
+#### Exception Types
+1. ==**Checked exceptions**:== exceptional conditions that a well-written app should anticipate and recover from. Includes all exceptions aside from `Error`, `RuntimeException` and their subclasses.
+	- i.e. supplying name of a non-existent file to `FileReader` object $\implies$ throw `java.io.FileNotFoundException`
+	- should catch and notify user about this
+
+2. Unchecked exceptions $\textemdash$ Errors and Runtime exceptions, per below.
+	1. ==**Errors:**== conditions *external* to the app that the app *usually* cannot anticipate and cannot recover from.
+		- indicated by `Error` and its subclasses
+		- i.e. open file for input, but unable to read file because of hardware failure $\implies$ throw `java.io.IOError`
+		- errors can be caught for user notification purposes or just print stack trace and exit
+	
+	2. ==**Runtime exceptions:**== conditions *internal* to the app that the app *usually* cannot anticipate and cannot recover from.
+		- indicated by `RuntimeException` and subclasses (for programming bugs, logical errors or improper API usage)
+		- i.e. logic error where null is passed to constructor $\implies$ throw `NullPointerException`
+		- bug should be fixed to eliminate the exception
+### 1.5d Error Handling
+We can opt for throwing or raising an exception object so that another piece of code can deal with it in most languages.
+$$
+\begin{align}
+\text{Error} \xrightarrow{ \text{ creates } } \boxed{\text{Exception Object}} \xrightarrow{ \text{ hands off } } \text{Runtime system}  \xrightarrow{ \text{ find appropriate handler in call stack } } \boxed{\text{Exception handler}} \\\\
+\boxed{\text{Exception Object}} \xrightarrow{ \text{ passed to } }  \boxed{\text{Exception handler}} \implies \text{Exception caught}
+\end{align}
+$$
+- **exception object** contains error **type** and **state** of program when error occurred
+- *throwing an exception* $=$ create runtime object $+$ handing it to runtime system
+<br>
+- runtime system searches for exception handler from method where error occurred (topmost callee) and previous callers in reverse order of function call.
+- exception is passed to *appropriate exception handler* when it is found. Exception handler is considered to be appropriate when `type(ExceptionObj)` matches that of what can be handled by the handler.
+
+> [!success] Advantages of handling exceptions
+> - able to propagate error info through call stack
+> - separation of code: exception handling deals with exceptions only, functionality code does the usual work.
+
+### 1.5e Using Exceptions
