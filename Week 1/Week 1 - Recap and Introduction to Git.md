@@ -307,7 +307,7 @@ Variables common to all objects are accomplished by using the `static` modifier.
 `static` + `final` modifiers are used to define constants.
 - `static`: no need to instantiate class
 - `final`: immutable object (i.e. value cannot be changed)
-##### Exercise
+##### Exercise: add `getMaxRadius` to `Circle`
 ```java
 public class Circle {
 	private int x;
@@ -509,7 +509,7 @@ The access control levels below assume that classes are **not placed in differen
 	- `protected`: "same as public"
 	- no modifier $\implies$ treat as `public` access
 	- `private`: member is not visible to other classes, access restricted to class in which it is declared.
-#### Exercise
+#### Exercise: inherit the `Task` class
 ```mermaid
 classDiagram
 	Task <|-- Todo
@@ -544,7 +544,7 @@ public class Todo extends Task {
 	public void setDone(boolean newVal) {
 		isDone = newVal;
 	}
-}
+},
 
 
 public class Deadline extends Todo {
@@ -604,3 +604,233 @@ public class PetShelter {
 
 > [!success] Advantages of Polymorphism
 > Code is shorter, simpler and more flexible (i.e. accommodate multiple `Animal` types).
+#### Exercise: print shape area
+Modifications made to `Main` include:
+- addition of `addShape()` and `printAreas()` methods
+- addition of `sList` and `shapeCount` class-level attributes to keep track of stuff within in `Main`
+```java
+public class Main {
+    // TODO: add your methods here
+    private static Shape[] sList = new Shape[100];
+    private static int shapeCount = 0;
+
+    public static void addShape(Shape s){
+        sList[shapeCount] = s;
+        shapeCount++;
+    }
+
+    public static void printAreas() {
+        for (Shape s : sList) {
+            // there exists null objects in the list because not all have been filled yet
+            if (s != null) {
+                System.out.println(s.area());
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        addShape(new Circle(5));
+        addShape(new Rectangle(3, 4));
+        addShape(new Circle(10));
+        printAreas();
+        addShape(new Rectangle(4, 4));
+        printAreas();
+    }
+}
+```
+
+### W1.3c,d Abstract classes and methods
+> [!note] Abstract Class
+> An **abstract class** is a class that cannot be instantiated, but can be subclassed.
+> 
+> An abstract class is merely a representation of commonalities amongst its subclasses and it does not make sense to instantiate objects of said class.
+> - i.e. `Animal` exists as an abstract generalization of subclasses `Cat`, `Dog` etc.
+
+> [!note] Abstract Method
+> An abstract method is a method signature ***without*** a method implementation.
+> - ⚠️defined with the keyword `abstract`
+> - i.e. `move()` method of `Animal` is likely to be abstract as $\not\exists$ a common movement type for all animals.
+
+> [!warning] Remark
+> A class that has an **abstract method** becomes an **abstract class** because:
+> 1. class definition is incomplete due to missing method implementation(s).
+> 2. not possible to create objects using incomplete definitions.
+>    
+> $\therefore$ class w defined abstract methods $\implies$ *abstract class*
+
+> [!example] Properties of abstract classes
+> 1. Declared with the keyword `abstract`.
+> <br>
+> 2. Can be used as reference types, but cannot be instantiated.
+> 	```java
+> 	public abstract class Animal {
+> 		private String birthDay;
+> 		public int getAge(String birthDay) {
+> 			// ...
+> 		}
+> 	}
+> 	Animal elephant;      // ✅
+> 	duck = new Animal();  // ❌ Compile error
+> 	```
+> 	<br>
+> 3. In Java, a class that **does not have** any abstract methods **can be declared** as `abstract`.
+> <br>
+> 4. When an abstract class is subclassed, the subclass **should provide implementations** for all `abstract` methods in said superclass, otherwise it must also be declared as `abstract`, per below.
+> 	```
+>	┌──────────────────────────────┐
+>	│         <<abstract>>         │
+>	│            Animal            │
+>	├──────────────────────────────┤
+>	│ - name : String              │
+>	├──────────────────────────────┤
+>	│ + Animal(name : String)      │
+>	│ + getName() : String         │
+>	│ + setName(newName : String)  │
+>	│ + speak() : String [abstract]│
+>	└──────────────▲───────────────┘
+> 	               │
+> 	               │
+>	┌──────────────┴───────────────┐
+>	│         <<abstract>>         │
+>	│            Feline            │
+>	├──────────────────────────────┤
+>	│                              │
+>	├──────────────────────────────┤
+>	│ + Feline(name : String)      │
+>	└──────────────▲───────────────┘
+> 	               │
+> 	               │
+>	┌──────────────┴───────────────┐
+>	│         DomesticCat          │
+>	├──────────────────────────────┤
+>	│                              │
+>	├──────────────────────────────┤
+>	│ + DomesticCat(name : String) │
+>	│ + speak() : String           │
+>	└──────────────────────────────┘
+> 	```
+> 	```java
+> 	Animal a = new DomesticCat("Garfield"); // ✅
+> 	```
+#### Exercise: print area with abstract `Shape`
+Add the missing shape class who has two abstract methods.
+```java
+public abstract class Shape {
+    public abstract int area();
+    public abstract void print();
+}
+```
+
+ >[!warning] Remarks
+ > - Concrete classes **cannot** contain even one single abstract method.
+ > <br>
+ > - Abstract classes can contain concrete methods.
+ > - Abstract classes can contain $\ge 0$ abstract method(s), per Property 3.
+ 
+### W1.3e,f Interfaces
+> [!note] Interface
+> An **interface** is a behavioural specification or collection of method specifications. When a class implements a certain interface, it supports behaviours specified by the interface.
+> - sort of like a contract that details how software interacts.
+> - methods specified **must** be implemented.
+> 
+> A class implementing an interface results in an **is-a relationship**, similar to inheritance.
+
+> [!tip] Example of interface
+> ```java
+> public interface SalariedStaff {
+> 	void setSalary(int sal);
+> 	double getSalary();
+> }
+> 
+> public class AcademicStaff implements SalariedStaff {
+> 	void setSalary(int sal) {
+> 		// implementation...
+> 	}
+> 	double getSalary() {
+> 		// implementation...
+> 	}
+> }
+> ```
+
+> [!example] Properties of interfaces
+> 1. An interface is a **reference type** (similar to a class) that mainly contains method signatures.
+> <br>
+> 2. Use the `interface` keyword to define one.
+> <br>
+> 3. Method signatures have **no braces, no method body** and are **semicolon-terminated**.
+> <br>
+> 4. Cannot be instantiated, only implemented by classes. Use the **`implements` keyword** to specify that a class implements said interface.
+> 	```java
+> 	public interface DrivableVehicle {
+> 	   void turn(Direction direction);
+> 	   void changeLanes(Direction direction);
+> 	   void signalTurn(Direction direction, boolean signalOn);
+> 	   // more method signatures
+>	}
+>		
+>		
+>	public class CarModelX implements DrivableVehicle {
+> 	   @Override
+> 	   public void turn(Direction direction) {
+> 	      // implementation
+> 	   }
+>	
+> 	   // implementation of other methods
+>	}
+> 	```
+> 	<br>
+> 5. Interfaces can be used as a type as well
+> 	```java
+> 	DrivableVehicle = new CarModelX();
+> 	```
+> <br>
+> 6. Interfaces can inherit from other interfaces, forming a chain (similar to chain of inheritance).
+> <br>
+> 7. Java allows for multiple inheritance (i.e. a single class can inherit from multiple interfaces).
+> 	- solid line with triangle: inheritance (`extends`)
+> 	- dashed line with triangle: interface implementation (`implements`)
+> 	![multiple-interface-implementation|420](../assets/multiple-interface-implementation.png)
+> 	- `Staff` inherits from both `TaxPayer` and `Citizen` classes
+> 	- `TA` implements methods from both `Student` and `Staff` interfaces (also `TaxPayer` and `Staff`)
+> 	- `TA` is a `Staff`, `TaxPayer`, `Citizen` and `Student`
+> <br>
+> 8. Interfaces can contain constants and static methods.
+> 	```java
+>	public interface DrivableVehicle {
+> 	   int MAX_SPEED = 150;
+> 	   static boolean isSpeedAllowed(int speed){
+> 	       return speed <= MAX_SPEED;
+> 	   }
+>	
+> 	   void turn(Direction direction);
+> 	   void changeLanes(Direction direction);
+> 	   void signalTurn(Direction direction, boolean signalOn);
+>	}
+>	```
+>	<br>
+>1. [Optional] Interfaces can contain default method implementations and nested types
+
+#### Exercise: print `Printable` items
+**Interface `Printable`**
+```java
+public interface Printable {
+    public void print();
+}
+```
+
+**Class `Person`**
+```java
+public class Person implements Printable {
+    private String name;
+
+    public Person(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public void print() {
+        System.out.println("Person of name " + name);
+    }
+}
+```
+### W1.3g Substitutability
