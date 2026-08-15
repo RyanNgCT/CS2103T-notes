@@ -1,5 +1,5 @@
 ## Object-Oriented Programming: Classes and Objects
-### W1.1a Introduction
+### 1.1a Introduction
 > [!note] Object-Oriented Programming
 > **OOP** is a programming paradigm, which guides programmers to analyze programming problems and structure solutions in a specific way.
 > - modelled after how objects are in the real world
@@ -17,7 +17,7 @@ Division of programming languages into two parts as follows:
 
 Programming languages can support more than one paradigm, such as procedural, functional, object-oriented and logical programming paradigms.
 - OOP is higher level than procedural as it works with objects, which are an abstraction over data related functions. Classes contain simple data structures (like a `struct`)
-### W1.1b,c Objects
+### 1.1b,c Objects
 > [!note] Object
 > An **object** in OOP has state and behaviour, similar to objects in the real world. It models real systems and fulfil their assigned roles.
 > - state comes in the form of data
@@ -42,14 +42,14 @@ Programming languages can support more than one paradigm, such as procedural, fu
 
 Objects in OOP is an abstraction mechanism as it abstracts away lower-level details and works with things at *larger units*.
 - i.e. don't need to know implementation when interacting with the services provided by interfaces.
-### W1.1d Encapsulation of Objects
+### 1.1d Encapsulation of Objects
 > [!note] Object Encapsulation
 > An **object** is an encapsulation of some data and related behaviour in two ways:
 > 1. **packaging** $\textemdash$ objects package data and related behaviour in one self-contained unit.
 > 2. **information hiding** $\textemdash$ data is usually hidden and only accessible via object's interface.
 
 Encapsulation has the connotation of **containing something**, *does not* have to do with abstraction (high versus low level).
-### W1.1e Classes
+### 1.1e Classes
 > [!note] Class
 > A **class** contains the instructions for creating a specific kind of object.
 > - Objects are instances of classes. We can use same instructions to instantiate the same kind of objects.
@@ -62,7 +62,7 @@ Encapsulation has the connotation of **containing something**, *does not* have t
 |`Main`|an object to represent you (i.e., the one who manages the whole operation)|
 `Person` class with objects `Alice`, `Beth`, `Charlie` and `Daisy`.
 - have the same properties (i.e. `name`, `dateOfBirth`) and behaviour (i.e. `getAge(date)`,`getName()`).
-### W1.1f Defining Classes
+### 1.1f Defining Classes
 > [!example] Properties of Classes
 > 1. Defining a class introduces a *new object type*
 > <br>
@@ -155,7 +155,7 @@ Usage:
 Time t = new Time(0, 2, 5);
 System.out.println(t.secondsSinceMidnight() + " seconds since midnight!");
 ```
-##### Exercise
+##### Exercise: Defining the `Circle` Class
 ```java
 public class Circle {
 	private int x;
@@ -178,7 +178,7 @@ public class Circle {
 }
 ```
 
-### W1.1g Accessors $\textemdash$ Getters & setters
+### 1.1g Accessors $\textemdash$ Getters & setters
 We can only access attributes of a class within the class itself. We can provide methods to access attributes outside of the class.
 
 #### Getters
@@ -214,7 +214,7 @@ public void setSecond(int second) {
 }
 ```
 
-##### Exercise
+##### Exercise: accessors for `Circle`
 - attributes cannot be `final` because need to be able to set their value
 ```java
 public class Circle {
@@ -262,7 +262,7 @@ public class Circle {
 }
 ```
 
-### Q1.1h,i Class-level Members
+### 1.1h,i Class-level Members
 All objects of a class have the same attribute (types), but each object has it own value for the attributes.
 - i.e. each `Person`'s `name` attribute of type `String`, but the actual value differs.
 
@@ -330,6 +330,8 @@ public class Circle {
 
 	public void setRadius(double radius) {
 		this.radius = Math.max(radius, 0);
+		
+		// update value if larger
 		if (this.radius > maxRadius) {
 			maxRadius = this.radius;
 		}
@@ -359,9 +361,36 @@ We want to limit values of `priority` variable to only: `high`, `medium` and `lo
 >         THURSDAY, FRIDAY, SATURDAY, SUNDAY
 >    }
 > 	```
+#### Exercise: show priority colour
+```java
+public class Main {
+    public enum Priority { HIGH, MEDIUM, LOW}
+    
+    public static void describe(String text, Priority p){
+        switch(p){
+        	case HIGH:
+        		System.out.println(text + " indicates high priority");
+        		break;
+        	case MEDIUM:
+        		System.out.println(text + " indicates medium priority");
+       			break;
+      		default:
+      			System.out.println(text + " indicates low priority");
+    			break;
+        }
+    }
+
+    public static void main(String[] args) {
+        describe("Red", Priority.HIGH);
+        describe("Orange", Priority.MEDIUM);
+        describe("Blue", Priority.MEDIUM);
+        describe("Green", Priority.LOW);
+    }
+}
+```
 
 ## Object-Oriented Programming: Inheritance
-### W1.2a Intro to Inheritance
+### 1.2a Intro to Inheritance
 > [!note] Inheritance
 > **Inheritance** allows us to define a new class based on an existing class.
 > - We can define an `EvaluationReport` that inherits from the superclass `Report` so that it does not have to duplicate the data and behaviours already implemented.
@@ -387,7 +416,7 @@ We want to limit values of `priority` variable to only: `high`, `medium` and `lo
 > 5. **Multiple Inheritance** occurs when a class inherits directly from other classes. It is allowed in some languages, but not in Java and C#.
 > 	- a class **can only extend one** other class
 
-### W1.2b Overloading
+### 1.2b Overloading
 > [!note] Method Overloading
 > **Method Overloading** is when there are multiple methods with the same name but different type signatures. Overloading is used to indicate the use of different parameters in similar operations.
 
@@ -403,7 +432,10 @@ We want to limit values of `priority` variable to only: `high`, `medium` and `lo
 
 If we have two methods `calculate(String): void` and `calculate(int): void`, then `calculate` is overloaded since the methods have the same name but **differing type signatures**.
 
-### W1.2c Overriding
+> [!warning] Remark
+> Overloaded methods can have the same or different return types. What matters is the **parameter list** instead.
+
+### 1.2c Overriding
 > [!note] Overriding
 > **Method Overriding** occurs when a subclass changes the behaviour of the parent class by re-implementing the parent's methods. Overridden methods have the *same name*, *same type signature* and the *same* (or a subtype of the original) *return type*.
 > 
@@ -413,7 +445,7 @@ If we have two methods `calculate(String): void` and `calculate(int): void`, the
 |`write(String)`|`write(String)`|Yes|
 |`read():String`|`read(int):String`|No. Reason: the two methods have **different signatures**; this is a case of _overloading_ (and <u>NOT</u> overriding) |
 
-### Q1.2d Basics of Inheritance
+### 1.2d Basics of Inheritance
 > [!example] Inheritance basic properties
 > 1. A class that is derived from another class is a subclass (a.k.a. derived, extended or child class). The class in which the subclass is derived is a superclass (a.k.a. base or parent class).
 > <br>
@@ -566,7 +598,7 @@ public class Deadline extends Todo {
 ```
 
 ## Object-Oriented Programming: Polymorphism
-### W1.3a,b Polymorphism Intro & Implementations
+### 1.3a,b Polymorphism Intro & Implementations
 > [!note] Polymorphism
 > **Polymorphism** is the ability of different objects to respond in their own ways to identical messages.
 > - ability to make many forms
@@ -639,7 +671,7 @@ public class Main {
 }
 ```
 
-### W1.3c,d Abstract classes and methods
+### 1.3c,d Abstract classes and methods
 > [!note] Abstract Class
 > An **abstract class** is a class that cannot be instantiated, but can be subclassed.
 > 
@@ -727,7 +759,7 @@ public abstract class Shape {
  > - Abstract classes can contain concrete methods.
  > - Abstract classes can contain $\ge 0$ abstract method(s), per Property 3.
  
-### W1.3e,f Interfaces
+### 1.3e,f Interfaces
 > [!note] Interface
 > An **interface** is a behavioural specification or collection of method specifications. When a class implements a certain interface, it supports behaviours specified by the interface.
 > - sort of like a contract that details how software interacts.
@@ -833,4 +865,48 @@ public class Person implements Printable {
     }
 }
 ```
-### W1.3g Substitutability
+### 1.3g Substitutability
+Every instance of a subclass is an instance of a superclass, but **not vice-versa**.
+> [!note] Substitutability
+> **Substitutability** is the ability to substitute a child class object wherever a parent class object is expected.
+
+> [!example] Properties of Substitutability
+> ![Staff-hierarchy|160](../assets/Staff-hierarchy.png)
+> Can substitute an `Staff` for either an `AdminStaff` or an `AcademicStaff`, since `AdminStaff` **is-a** `Staff`.
+> ```java
+> Staff stf = new AcademicStaff();
+> ```
+> ⚠️But, cannot assign a more general `Staff` object to an `AdminStaff` 
+> 
+
+### 1.3h Dynamic & static binding
+> [!note] Dynamic Binding
+> **Dynamic Binding** (a.k.a. late binding) is the mechanism in which the method calls code which is resolved at runtime and not during compile time.
+> - overridden methods (*same signature across superclass/subclass*) use the object's actual type at runtime to determine the appropriate method implementation to run.
+##### Example
+Referring to the earlier example in [[#1.3g Substitutability]], we can have a method`adjustSalary(int)`, taking in the salary list of all staffs (i.e. not found in `Staff` or any of its subclasses).
+```java
+void adjustSalary(int byPerct) {
+	for (Staff s: staff) {
+		s.adjustSalary(byPerct);
+	} 
+}
+```
+- at runtime, `s` can be an object for any subclass of `Staff` $\implies$ `adjustSalary()` will depend on the subclass's implementation (if it overrides `Staff`'s `adjustSalary()` implementation).
+
+> [!note] Static Binding
+> **Static Binding** (a.k.a. early binding) is the mechanism in which the method call is resolved at compile time.
+> - overloaded methods (*same method name, different parameter list*) are resolved at compile time using static binding.
+##### Example
+- overloaded constructor (one with 0 arguments and one with multiple)
+- `void calculateGrade(int[])` and `void calculateGrade(String)`
+### 1.3h Achieving Polymorphism
+Polymorphism is achieved by substitutability, operation overriding and dynamic binding.
+- ==**substitutability:**== can write code that expects parent objects but substitute these for child objects $\implies$ treating objects of different types as one (i.e. `Staff`, `AdminStaff` and `AcademicStaff` are all of type `Staff` ultimately)
+- ==**overriding methods**== in subclasses can allow objects of different subclasses to display different behaviours in response to the same method call.
+- ==**dynamic binding:**==  implementation of overridden methods are chosen at runtime based on the object's runtime type.
+## Java Collections
+
+### 1.4a The collections framework
+
+

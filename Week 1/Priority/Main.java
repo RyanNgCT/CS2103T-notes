@@ -1,5 +1,4 @@
 public class Main {
-
     // Add your method here
     public enum Priority {
         HIGH,
