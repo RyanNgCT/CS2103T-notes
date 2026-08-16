@@ -15,7 +15,7 @@ Division of programming languages into two parts as follows:
 > 
 > OOP (re)structures operations and data into modular `Objects` at a higher level (i.e. abstraction)
 
-Programming languages can support more than one paradigm, such as procedural, functional, object-oriented and logical programming paradigms.
+Programming languages can *support more than one paradigm*, such as (a combination of) procedural, functional, object-oriented and logical programming paradigms.
 - OOP is higher level than procedural as it works with objects, which are an abstraction over data related functions. Classes contain simple data structures (like a `struct`)
 - Java is statically typed, so checking of types is done at compile time.
 ### 1.1b,c Objects
@@ -298,8 +298,8 @@ When a normal method is called, a message is sent to the receiving object and th
 > 	Person.getTotalPersons(); // ✅
 >   ```
 
-> [!note] Class-level members / `static` members
-> Class-level attributes and members are collectively called **class-level members**. They are to be accessed using the class name rather than an instance of a class.
+> [!warning] Remark on Class-level members / `static` members
+> Class-level attributes and members are collectively called **class-level members**. They are to be accessed using the **class name** *rather than an instance* of a class.
 
 Variables common to all objects are accomplished by using the `static` modifier. These fields that have the `static` modifier are known as *static fields* or *class variables* and are to be associated with the **class**.
 - each instance (object) shares the same class variable, which exists in one fixed memory location.
@@ -308,6 +308,10 @@ Variables common to all objects are accomplished by using the `static` modifier.
 `static` + `final` modifiers are used to define constants.
 - `static`: no need to instantiate class
 - `final`: immutable object (i.e. value cannot be changed)
+
+> [!example] Example: `System.out.println()`
+> - `out` is a class-level public attribute of the `System` class.
+> - `println` is an instance level method of the `out` object.
 ##### Exercise: add `getMaxRadius` to `Circle`
 ```java
 public class Circle {
@@ -417,7 +421,7 @@ public class Main {
 > <br>
 > 5. **Multiple Inheritance** occurs when a class inherits directly from other classes. It is allowed in some languages, but not in Java and C#.
 > 	- a class **can only extend one** other class
-
+> 6. Every instance of a subclass is also an instance of its superclass (i.e. a child object is also an instance of its parent).
 ### 1.2b Overloading
 > [!note] Method Overloading
 > **Method Overloading** is when there are multiple methods with the same name but different type signatures. Overloading is used to indicate the use of different parameters in similar operations.
@@ -909,7 +913,7 @@ Polymorphism is achieved by substitutability, operation overriding and dynamic b
 - ==**dynamic binding:**==  implementation of overridden methods are chosen at runtime based on the object's runtime type.
 ## Java Collections
 
-### 1.4a The collections framework
+### 1.4a The Java Collections framework
 > [!note] Collection
 > A **collection** (a.k.a. container) is an object that groups multiple elements into the same unit. Collections are used to store, retrieve, manipulate and communicate *aggregate data*.
 > - representation of data items forming a natural group
@@ -1151,11 +1155,12 @@ if (size == 0) {
 }
 ```
 
-Checked exceptions (which program should recover from) **must conform to** the *catch or specify requirement* per below.
-- either catch the checked exception using a `try`-`catch` (requirement for exception handler), **or**
-- have a method specifying the ability to throw the exception; the method must provide a `throws` clause that lists the exception.
-
-Unchecked exceptions (i.e. Errors and Runtime Exceptions) not subject to *catch and specify requirement*.
+> [!warning] Remarks
+> Checked exceptions (which program should recover from) **must conform to** the *catch or specify requirement* per below.
+>- either catch the checked exception using a `try`-`catch` (requirement for exception handler), **or**
+>- have a method specifying the ability to throw the exception; the method must provide a `throws` clause that lists the exception.
+>
+>Unchecked exceptions (i.e. Errors and Runtime Exceptions) **not subject** to *catch and specify requirement*.
 ##### Example: Callee-Caller exception throwing
 **Callee**
 ```java
@@ -1227,12 +1232,12 @@ SWE turns human needs into *dependable software* while dealing with real-world l
 
 **Difficulty of software development**
 Accidental complexity arising from imperfect tools and essential complexity arising from problems being solved.
-- essential complexity takes up most of the work
+- essential complexity takes up most of the work as compared to accidental complexity
 
 AI helps with the entire SWE lifecycle such as studying user needs, designing the system, testing/reviewing, deployment and security, fixing failures and iteratively improving the system.
 
 > [!note] Vibe coding
-> Vibe coding is accepting agent-generated code without checking it carefully.
+> **Vibe coding** is accepting agent-generated code *without checking* it carefully.
 
 Generating code faster doesn't automatically produce better software $\implies$ finding small mistakes in generated code require great amount of skill and time.
 - AI improves speed, but still uncertain from studies how large the improvement is.
@@ -1434,7 +1439,7 @@ Git commits form a timeline of snapshots of the tracked files in the staging are
 The Git data model consists of **objects** and **refs** (references).
 
 > [!note] Revision Graph
-> A Git commit graph (a.k.a. revision graph) is a visualization of a repo's revision history, consisting of one or more branches.
+> A Git commit graph (a.k.a. ***revision graph***) is a visualization of a repo's revision history, consisting of one or more branches.
 > - edges in the revision graph represent the links between a commits and its parent(s). We can have both arrows or lines showing how each commit points to its parent.
 
 <b><u>Object types</u></b>
