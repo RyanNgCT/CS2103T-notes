@@ -1079,6 +1079,7 @@ $$
 \end{align}
 $$
 - **exception object** contains error **type** and **state** of program when error occurred
+
 - *throwing an exception* $=$ create runtime object $+$ handing it to runtime system
 <br>
 - runtime system searches for exception handler from method where error occurred (topmost callee) and previous callers in reverse order of function call.
