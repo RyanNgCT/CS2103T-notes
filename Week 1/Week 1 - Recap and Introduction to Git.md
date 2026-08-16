@@ -17,6 +17,7 @@ Division of programming languages into two parts as follows:
 
 Programming languages can support more than one paradigm, such as procedural, functional, object-oriented and logical programming paradigms.
 - OOP is higher level than procedural as it works with objects, which are an abstraction over data related functions. Classes contain simple data structures (like a `struct`)
+- Java is statically typed, so checking of types is done at compile time.
 ### 1.1b,c Objects
 > [!note] Object
 > An **object** in OOP has state and behaviour, similar to objects in the real world. It models real systems and fulfil their assigned roles.
@@ -343,10 +344,11 @@ public class Circle {
 }
 ```
 
-### Q1.1j,k Enumerations
+### 1.1j,k Enumerations
 > [!note] Enumeration
-> An **enumeration** is a fixed set of values that can be considered as a data type (i.e. SQL Enum)
+> An **enumeration** is a fixed set of values that can be considered as a *data type*
 > - useful when using a regular data types, i.e. `int` or `String` would allow for *invalid values* to be *assigned* to the variable.
+> - can have fields, constructors and methods
 
 We want to limit values of `priority` variable to only: `high`, `medium` and `low`. Then can define `priority` as type `int` and make respective values `2`, `1` and `0` respectively, but this is subject to other "valid" integers which we don't want
 - Need to define enumeration type `PRIORITY` which only has three values of `HIGH`, `MEDIUM` and `LOW`.
@@ -1050,7 +1052,7 @@ Ideally should have error-handling code to allow applications to recover gracefu
 > - network timeouts due to slow server
 > - file I/O read from hard disk fails because file is corrupted or no read perms
 #### Exception Types
-1. ==**Checked exceptions**:== exceptional conditions that a well-written app should anticipate and recover from. Includes all exceptions aside from `Error`, `RuntimeException` and their subclasses.
+1. ==**Checked exceptions**:== exceptional conditions that a well-written app should ***anticipate and recover from***. Includes all exceptions aside from `Error`, `RuntimeException` and their subclasses.
 	- i.e. supplying name of a non-existent file to `FileReader` object $\implies$ throw `java.io.FileNotFoundException`
 	- should catch and notify user about this
 
@@ -1081,5 +1083,176 @@ $$
 > [!success] Advantages of handling exceptions
 > - able to propagate error info through call stack
 > - separation of code: exception handling deals with exceptions only, functionality code does the usual work.
+### 1.5e,f Using Exceptions
+We can catch exceptions with `try` and `catch` blocks
+- `try` identifies a block of code where an exception can occur
+- `catch` identifies the exception handler to handle said exception
+- `finally` is used to execute code regardless of whether the exception occurs.
 
-### 1.5e Using Exceptions
+**Use cases**
+- use exceptions only for unusual conditions.
+- otherwise should use normal return statements to pass back control to caller methods.
+
+##### Example
+- in the below there can be three cases $\textemdash$ no exceptions, `IOException` caught or `IndexOutOfBoundsException` caught.
+```java
+public void writeList() {
+    print("starting method");
+    try {
+        print("starting process");
+        process();
+        print("finishing process");
+
+    } catch (IndexOutOfBoundsException e) {
+        print("caught IOOBE");
+
+    } catch (IOException e) {
+        print("caught IOE");
+
+    }
+    print("finishing method");
+}
+```
+
+- `finally` used for clean up, regardless of the presence of the exception (i.e. will run for all three cases)
+```java
+public void writeList() {
+    print("starting method");
+    try {
+        print("starting process");
+        process();
+        print("finishing process");
+
+    } catch (IndexOutOfBoundsException e) {
+        print("caught IOOBE");
+
+    } catch (IOException e) {
+        print("caught IOE");
+
+    } finally {
+        // clean up
+        print("cleaning up");
+    }
+    print("finishing method");
+}
+```
+#### Catching Exceptions
+> [!example] Properties of catching exceptions
+> 1. `try` statement should contain:
+> 	- $\geq 1$ catch blocks, or
+> 	- a `finally` block, or
+> 	- $\geq 1$ catch blocks $+$ a `finally` block
+> 2. The class of the exception object indicates the type of exception thrown. The exception object can contain additional error information like an error message.
+#### Throwing Exceptions
+We can use the `throw` keyword to throw an exception, which requires a `Throwable` object or any of its subclasses as the argument.
+```java
+if (size == 0) {
+	throw new EmptyStackException();
+}
+```
+
+Checked exceptions (which program should recover from) **must conform to** the *catch or specify requirement* per below.
+- either catch the checked exception using a `try`-`catch` (requirement for exception handler), **or**
+- have a method specifying the ability to throw the exception; the method must provide a `throws` clause that lists the exception.
+
+Unchecked exceptions (i.e. Errors and Runtime Exceptions) not subject to *catch and specify requirement*.
+##### Example: Callee-Caller exception throwing
+**Callee**
+```java
+public void writeList() throws IOException, IndexOutOfBoundsException {
+    print("starting method");
+    process();
+    print("finishing method");
+}
+```
+
+**Caller** (has the exception handler)
+```java
+public void caller() {
+    try {
+        writeList();
+    } catch (IOException e) {
+        System.out.println("IOException handled here");
+    }
+}
+```
+##### Exercise: parse rectangle descriptor
+```java
+public class Main {
+    public static void printArea(String descriptor){
+        try {
+            System.out.println(descriptor + "=" + calculateArea(descriptor));
+        }
+        catch (NumberFormatException e) {
+            System.out.println("WIDTH or HEIGHT is not a number: " + descriptor);
+        }
+        catch (IndexOutOfBoundsException e) {
+            System.out.println("WIDTH or HEIGHT is missing: " + descriptor);
+        }
+        catch (IllegalShapeException e) {
+            System.out.println("Too many dimensions: " + descriptor);
+        }
+    }
+
+    private static int calculateArea(String descriptor) throws IllegalShapeException {
+        String[] dimensions = descriptor.split("x");
+        if (dimensions.length > 2) {
+            throw new IllegalShapeException();
+        }
+        return Integer.parseInt(dimensions[0]) * Integer.parseInt(dimensions[1]);
+    }
+
+    public static void main(String[] args) {
+        printArea("3x4");
+        printArea("3xy");
+        printArea("3x");
+        printArea("3");
+        printArea("3x4x5");
+    }
+}
+```
+
+## Software Engineering: An Introduction
+### 1.6 SWE
+> [!note] Software Engineering
+> **SWE** is the application of a systemic, disciplined and quantifiable approach to the development, operation and maintenance of software.
+
+SWE turns human needs into *dependable software* while dealing with real-world limitations.
+- limitations include scarce resources like time, money, manpower and incomplete information.
+- SWE includes programming, what to build, testing/verification and relevance as requirements change.
+- joys of participating in SWE draw people $\textemdash$ building products that help people, solving problems that feel like puzzles and turning ideas into working software without high overheads.
+
+> [!tip] Software Crisis
+> Software had become larger and grew in importance in the late 1960s. Projects were late, costly, failed after released (unreliable) or were not finished.
+
+**Difficulty of software development**
+Accidental complexity arising from imperfect tools and essential complexity arising from problems being solved.
+- essential complexity takes up most of the work
+
+AI helps with the entire SWE lifecycle such as studying user needs, designing the system, testing/reviewing, deployment and security, fixing failures and iteratively improving the system.
+
+> [!note] Vibe coding
+> Vibe coding is accepting agent-generated code without checking it carefully.
+
+Generating code faster doesn't automatically produce better software $\implies$ finding small mistakes in generated code require great amount of skill and time.
+- AI improves speed, but still uncertain from studies how large the improvement is.
+
+AI amplifies both strengths and weaknesses of the engineering process around SWE.
+- clear goals, good tests, effective reviews and fast feedback to AI models.
+- humans still need to decide what to build and come up with metrics to measure if it has been built well.
+
+**Future**
+> [!note] AI-native Software Engineering
+> **AI-native Software Engineering** involves designing the workflows for ongoing collaboration between humans and AI.
+> - AI works inside processes directed by humans
+>   
+> **Agentic Software Engineering** involves humans providing the AI tasks with several steps.
+> - Humans need to record goals, constraints, designs and acceptance criteria in forms where agents can use.
+> - Humans set goals, make difficult decisions and decide suitability for deployment.
+> 	- designing food benchmarks for AI is similar to designing the software itself (requires gathering requirements, design, testing and validation etc.).
+
+##### Tips
+- understand the work at hand before directing, evaluating or fixing it
+- deciding what should/should not be built, how to divide work into clear parts, designing with maintainability in mind, spotting and rectifying mistakes becomes more important
+- important to also take responsibility for agent-generated code
+## Git Mastery Tour 1
