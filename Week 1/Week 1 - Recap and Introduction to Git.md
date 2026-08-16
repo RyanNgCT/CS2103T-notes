@@ -1256,3 +1256,200 @@ AI amplifies both strengths and weaknesses of the engineering process around SWE
 - deciding what should/should not be built, how to divide work into clear parts, designing with maintainability in mind, spotting and rectifying mistakes becomes more important
 - important to also take responsibility for agent-generated code
 ## Git Mastery Tour 1
+
+### T1L1: Intro to Revision Control
+> [!note] Revision Control
+> Revision Control is the process of managing versions of artifacts (i.e. source files, build scripts, logs and configs etc.) as they evolving, tracking the versions of a project's files.
+> - doing this automatically saves time and is not error-prone unlike doing it manually.
+
+> [!note] Revision Control Software (RCS)
+> Revision Control Software (RCS) automates revision control. RCS tools can handle large teams working together on projects with thousands of files.
+> - a.k.a. version control software, source control management
+
+> [!tip] Revision versus Version
+> **Revision** ("how it changed") is a *discrete change* made to an artifact at a specific point in time 
+> - i.e. edit that fixes a typo in `README.md`
+>   
+> **Version** ("what it is") is a *specific state of an artifact* and is usually the result of one or more revisions.
+> 
+> ![revision-version|450](../assets/revision-version.png)
+
+RCS tools can be used to:
+- **track project history:** who changed what when. Why it changed (commit message).
+- **make collaboration easier:** spotting and resolving conflicts
+- **recover from mistakes:** pinpoint where problem was introduced, revert to earlier (stable) version.
+- **work on multiple versions at once** and **manage drift** between them.
+
+GitHub is the web-based platform for hosting projects that use Git for revision control.
+
+### T1L3: Putting folder under Git's control
+We can use Git to manage revision history of a specific folder $\textemdash$ provides ability to revision-control any file or subfolder within a folder.
+
+> [!tip] Repository
+> To put a folder under Git's control, *initialize a repository* in the folder.
+> - we can create different repos in different folders $\implies$ enables revision-control of clusters of files independently
+
+##### Repo Initialization
+```bash
+$ git init .
+```
+1. Git recognizes this folder as a repository, which can help in tracking version history of files inside the folder
+2. Git creates a hidden subfolder `.git` inside `things`, which is used by Git to store repository metadata.
+
+##### Repo Removal
+```bash
+$ git status       # check repo present
+$ git rm -rf .git  # remove tracking folder
+$ git status       # error message as not tracking alr
+```
+
+### T1L4: Specifying what to include in a Snapshot
+> [!note] Staging area
+> The **staging area** (or ***index***) is an internal space which is used to built the next snapshot.
+#### Staging a file
+By default, git treats new files added to the working directory as *untracked* (i.e. not in Git's control).
+- applies to files existing in the working directory **at point of repo initialization**
+- can **stage** an untrack file $\implies$ tells Git that we want to include the current version of said file in next snapshot / commit.
+	- process of staging: *copy untracked file* from *working directory* to *staging area*
+	- results in the file becoming ***tracked*** (under Git's control)
+- i.e. `U` flag in VSCode badge
+
+![staging-area|500](../assets/staging-area.png)
+
+#### Modifying a staged file
+We just need to modify the staged file and then add the new version to the staging area again for it to be included in the next snapshot.
+- i.e. `M` flag in VSCode badge
+![modifying-staged-file|500](../assets/modifying-staged-file.png)
+
+> [!example] Properties of Staging
+> 1. Staging applies regardless if whether a file is currently being tracked.
+> 	- staging an untracked file $\textemdash$ file will be tracked $+$ file will be included in next commit. Copy of file is now created in staging area.
+> 	- staging an already tracked file $\textemdash$ marks current changes for inclusion is next commit. Current version of file in staging area is overridden with one from the working directory.
+> 2. Git support for fine-grained selective staging (covered later) $\textemdash$ staging only specific changes in a file.
+> 3. Git does not tracked empty folders, only folders with tracked files.
+
+> [!tip] Change staging tips
+> `pathspecs` are patterns that tell Git about the files and directories to operate on.
+> - specifying multiple files, space-delimited
+> ```bash
+> git add f1.txt f2.txt data/lists/f3.txt  # stages the specified three files
+> ```
+> - glob pattern (placed within quotes to avoid shell from expanding the pattern)
+> ```bash
+> git add '*.txt'
+> ```
+> - period indicating all in current working directory and subdirectories
+> ```bash
+> git add .
+> ```
+> - negated `pathspecs` (stage all excluding `.log` files)
+> ```bash
+> git add . ':!*.log'
+> ```
+
+### T1L5 Saving a Snapshot
+> [!note] Commit
+> Saving a snapshot of a repo is known as **committing** and the saved snapshot is called a **commit**.
+> - commits are constructed based on staging area
+#### Staging area
+The index / staging area is a complete record of the exact version of every tracked file that would be written into the next commit.
+- ⚠️ it is not a record of staged changes (or delta captured)
+
+Staging area is only empty of changes after a commit. Still contains record of **all tracked files**.
+#### Commit
+- **full snapshot** of all tracked files in the staging area at the moment (***includes files not changed*** since previous commit) $\implies$ can recreate the "full" snapshot of tracked files
+- has metadata like author, data and an *optional* commit message to describe the change
+	- add optional commit message using `-m` flag
+- diagram below has `git add fruits.txt` ran
+
+	![staging-area-2|600](../assets/staging-area-2.png)
+
+> [!note] Repository
+> A repository usually refers to the disk area of the `.git` folder and has three internal zones:
+> 1. **working directory** (a.k.a. ***working tree***) which is the local folder containing the repo files or the workspace for editing files.
+> 2. **staging area** (a.k.a. **index**) which contains a copy of the exact versions of all tracked files (modified $+$ unmodified) that will be written into next commit. Resides within `.git` folder.
+> 3. **committed history** which stores commits and other metadata related to revision history. Also resides within `.git`
+> ![repository|100](../assets/repository.png)
+#### Git Operations
+Mostly are for transferring information from one internal zone to another.
+- staging: copy current version from working directory to staging area.
+- committing: save staged versions of all tracked files in staging area to commit history.
+	![git-operations|500](../assets/git-operations.png)
+
+#### Staging File Deletions
+We need to stage deletions explicitly since Git doesn't automatically assume deletions are wanted in the next commit. This can be done in two ways.
+1. Delete file $+$ stage deletion $\textemdash$ use of `git rm <pathspec>`
+```bash
+git rm data/list.txt plan.txt
+```
+
+2. Remove manually, then run `stage` or its synonym `add`
+```bash
+git stage data/list.txt # same as: git add data/list.txt
+```
+#### Unstaging Changes
+Unstaging a change **removes it from staging area**, but **changes in working directory's** file(s) are **kept**.
+- useful when we actually want to stage file for subsequent / later commits after the next one.
+
+1. When there are already commits present.
+	- "modern way" of unstaging files because it is more intuitive
+	- fails with `fatal: could not resolve HEAD` if $\not\exists$ commits
+```bash
+git restore --staged data/list.txt plan.txt
+```
+
+2. When there are no commits yet present $\textemdash$ using `git reset <pathspec>`
+	- alternative way to unstage files whether there are commits or not (serves more purposes than unstaging changes).
+```bash
+git reset plan.txt
+```
+
+#### `restore` command
+Can accept multiple files or paths as inputs (i.e. `pathspec`).
+```bash
+git restore --staged .  # unstages all changes in cwd and subdirectories
+```
+
+To unstage file deletions staged using `git rm`, we can use `git restore --staged <pathspec>`.
+
+To rid all staged and unstaged changes to *tracked files*, we can add `--worktree` to the command.
+```bash
+git restore --staged --worktree . # nuke all changes in current folder and subfolders
+```
+
+#### Related detours
+- able to amend most recent commit, like fixing a typo in a commit message or excluding an unwanted change from commit.
+- able to reset (get rid of ) uncommitted changes so that we can have a fresh start for new commit
+- able to undo or delete the last few commits as well
+
+### T1L6 Examining Revision History
+Git commits form a timeline of snapshots of the tracked files in the staging area.
+- each commits links to $\ge 1$ previous / parent commit (except the initial one). Some commits can have multiple parent commits.
+
+> [!note] Branch
+> A named timeline of commits is called a **branch**.
+> - default to the name `master`, but now `main`.
+
+#### Git data model
+The Git data model consists of **objects** and **refs** (references).
+
+> [!note] Revision Graph
+> A Git commit graph (a.k.a. revision graph) is a visualization of a repo's revision history, consisting of one or more branches.
+> - edges in the revision graph represent the links between a commits and its parent(s). We can have both arrows or lines showing how each commit points to its parent.
+
+<b><u>Object types</u></b>
+- **commits** $\textemdash$ nodes in the revision graph, a snapshot of the repo's state
+- **blob** (binary large object) $\textemdash$ stores file contents
+- **tree** $\textemdash$ represents a directory and records hierarchy of contents by referencing other blobs and trees
+- (annotated) **tag** $\textemdash$ label-like object that can store additional metadata and point to a specific commit
+
+> [!warning] Remark: Commits and SHA
+> Commits are identified by its SHA value, a 40 character hexadecimal string that acts like a **fingerprint**.
+> - property: every commit has a unique hash value such that it can be reference unambiguously.
+
+<b><u>Refs</u></b>
+References are used to name and track various points in a repository's history (i.e. they are pointers to serve as bookmarks).
+![revision-graph-sample|117](../assets/revision-graph-sample.png)
+- *`main`* is a branch ref that points to the **latest commit** on a branch. When we create new commits, the ref moves along to the new commit
+- *`HEAD`* is a special ref typically pointing to the current branch and moves along with that of branch ref.
+	- in some cases, *`HEAD`* can point to a specific commit instead of a branch (i.e. a detached *`HEAD`*)
