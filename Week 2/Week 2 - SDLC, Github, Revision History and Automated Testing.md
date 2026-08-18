@@ -44,7 +44,7 @@ User feedback and defect reporting goes back into development process (spends th
 > 	- progress within a long stage, where overruns are common is harder to see
 
 > [!error] Disadvantages of waterfall model
-> 1. Real-world projects have problems which are no*t always well-understood* (at the beginning)
+> 1. Real-world projects have problems which are *not always well-understood* (at the beginning)
 > 	- if users cannot state requirements accurately if they have not used a similar product previously
 > <br>
 > 2. Feedback arrives late: output of each stage is checked by the stage directly succeeding it. Integration and contact with actual users are delayed to near the end.
@@ -276,7 +276,40 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 ### T2L6: Omitting files from Revision Control
 > [!note] `.gitignore`
 > **`.gitignore`** is a *repo-specific file ignore list*. We can specify which files that Git should ignore when deciding what to track. In this way, Git will simply not stage these files that are not suited for revision control or files that you want to avoid accidentally committing.
+> - stored in the root of the repo folder (should not be contained within subfolders)
 
+#### The `.gitignore` file
+> [!example]  Properties of `.gitignore`
+> 1. `.gitignore` can either be tracked or ignored
+> 	- add it to revision control, per committing any other file $\textemdash$ can track `.gitignore` changes over time.
+> 	- ignore it by simply adding its name to the `.gitignore` file itself.
+> 
+> 2. supports file patterns to prevent or allow Git from tracking stuff
+> 	- **blank lines** are **ignored**
+> 	- **comments** begin with `#`
+> 	- **wildcards:** 
+> 		- `*` (match any character besides one forward slash `/`), 
+> 		- `**` (match any number of characters including `/`), 
+> 		- `?` (match a single character), 
+> 		- `[<pattern>]` (matches a specified character pattern)
+> 	- **directories**: 
+> 		- `logs/` (add trailing forward slash to match directories)
+> 		- patterns starting with `/` are relative to location of `.gitignore` $\implies$ relative pathing
+> 	- **negations:** use of `!` to ignore something, i.e. `*.log\n!important.txt` means ignore all log files besides important.
+> 
+> 3. is a hidden file that is not shown usually. Need to enable hidden files to locate it.
+
+> [!warning] Tip: recommended files to omit from version control
+> 1. Binary build files (i.e. `*.class`, `*.jar`, `*.exe`) $\textemdash$ can be generated again by compiling, RCS are not optimized for binary files
+> 2. Temporary files (i.e. logs when testing product)
+> 3. Local files (i.e. local `.idea` settings)
+> 4. Auto-fetched files by build tools and package managers
+> 5. Sensitive content
+
+> [!tip] Optional: Ignoring previously tracked files
+> Adding a file to `.gitignore` is **not enough** if the file was already tracked in previous commits. We need to do the following:
+> 1. Untrack the file, i.e. remove from staging area and stop tracking in future using `git rm --cached <file>`
+> 2. Add it to `.gitignore` as usual.
 ## IDE Features
 IDEs support most development-related work within the same tool (hence they are integrated). IDEs consist of:
 - **source code editor** with syntax colouring, auto-complete, code navigation, error highlighting and code-snippet generation.
