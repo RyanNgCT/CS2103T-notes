@@ -1353,7 +1353,7 @@ We just need to modify the staged file and then add the new version to the stagi
 > git add . ':!*.log'
 > ```
 
-### T1L5 Saving a Snapshot
+### T1L5: Saving a Snapshot
 > [!note] Commit
 > Saving a snapshot of a repo is known as **committing** and the saved snapshot is called a **commit**.
 > - commits are constructed based on staging area
@@ -1381,6 +1381,11 @@ Mostly are for transferring information from one internal zone to another.
 - staging: copy current version from working directory to staging area.
 - committing: save staged versions of all tracked files in staging area to commit history.
 	![git-operations|500](../assets/git-operations.png)
+##### File States in Git
+Files can have one of three states in Git:
+- **committed** $\textemdash$ The current version of the file has been added to a commit, and Git has stored it in committed history
+- **staged** $\textemdash$ The file has been marked for inclusion in the next commit, but hasn't been committed yet (and Git hasn't stored it yet). 
+- **modified** $\textemdash$ The file has been modified since the last commit, but *isn't staged yet*.
 
 #### Staging File Deletions
 We need to stage deletions explicitly since Git doesn't automatically assume deletions are wanted in the next commit. This can be done in two ways.
@@ -1428,7 +1433,7 @@ git restore --staged --worktree . # nuke all changes in current folder and subfo
 - able to reset (get rid of ) uncommitted changes so that we can have a fresh start for new commit
 - able to undo or delete the last few commits as well
 
-### T1L6 Examining Revision History
+### T1L6: Examining Revision History
 Git commits form a timeline of snapshots of the tracked files in the staging area.
 - each commits links to $\ge 1$ previous / parent commit (except the initial one). Some commits can have multiple parent commits.
 
@@ -1455,7 +1460,14 @@ The Git data model consists of **objects** and **refs** (references).
 
 <b><u>Refs</u></b>
 References are used to name and track various points in a repository's history (i.e. they are pointers to serve as bookmarks).
-![revision-graph-sample|117](../assets/revision-graph-sample.png)
+![revision-graph-sample|120](../assets/revision-graph-sample.png)
 - *`main`* is a branch ref that points to the **latest commit** on a branch. When we create new commits, the ref moves along to the new commit
 - *`HEAD`* is a special ref typically pointing to the current branch and moves along with that of branch ref.
 	- in some cases, *`HEAD`* can point to a specific commit instead of a branch (i.e. a detached *`HEAD`*)
+
+#### Useful Commands
+```bash
+git log --oneline --graph    # one line per commit w message in graph view
+git log --stat               # more verbose log with number of inserts and deletes
+git show <SHA_value>         # show the detailed changes, even more verbose
+```
