@@ -115,7 +115,7 @@ Before starting, define **how success will be measured** (i.e. a test or user de
 >   
 >   
 
-Iterative approach is better suited for *fuzzy and evolving requirements*.
+Iterative approach is better suited for projects with ***fuzzy and evolving requirements***, unlike the Waterfall approach.
 
 > [!warning] Remark: use of models in industry
 > Both process models are used in industry
@@ -310,6 +310,150 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 > Adding a file to `.gitignore` is **not enough** if the file was already tracked in previous commits. We need to do the following:
 > 1. Untrack the file, i.e. remove from staging area and stop tracking in future using `git rm --cached <file>`
 > 2. Add it to `.gitignore` as usual.
+>    
+
+### T3L1: Duplicating a remote repo on the Cloud
+> [!note] Fork
+> GitHub allows one to create a remote copy of another repo through the process of **forking**.
+> 
+> A **fork** is the copy of a remote repository (owned by another user or organization in one's space) created *on the same hosting service*.
+> - requires a certain level of access.
+> - useful when we want to experiment with a repo but don't have write permissions to the original.
+> - forking is not only a feature of GitHub, but also provided by other hosted Git services.
+
+ > [!warning] Remark: Forking
+ > We are not allowed to fork the same repo more than once to the same definition. We will need to delete previous forks as such.
+
+### T3L2: Create a local copy of a repo
+> [!note] Clone
+> We can **clone** a repository to create a local copy of it on our computer. A normal clone downloads the repo history and populates the working directory with files from the latest commit of the default branch, providing us with a local working copy.
+> 
+> Cloning a repo automatically creates a remote named `origin`, which points to the remote repository.
+
+> [!example] Cloning Conventions
+> Here are some conventions when cloning repos:
+> 1. `origin` $\textemdash$ repo which we **clone from** is usually named `origin`, which is *set by Git automatically* (but can be changed to something else).
+> 2. `upstream` $\textemdash$ refers to the repo that we **forked from**. This repo is added as a second remote named `upstream` and is a convention chosen by developers (i.e. not set by Git).
+
+> [!note] Upstream
+> Separate from remote names, `upstream` can  describe the *relationship between an original repo and its duplicates*.
+> 
+> The original repository is an `upstream` of a new repository **created by cloning or forking** it.
+> 
+> ![upstream-diagram|360](../assets/upstream-diagram.png)
+> - fork $R1$ to create $R2$, then clone $R2$ to create $R3$ (local on computer), then:
+> 	- $R1$ is upstream of $R2$
+> 	- $R1$ and $R2$ are upstream of $R3$
+
+Clone remote repo into a specifically named folder with the following syntax
+```bash
+git clone <url>.git <name-of-folder>
+```
+
+We can add a remote after cloning using the `git remote add <remote-name> <url>`.
+### T3L3: Downloading data into a local repo
+Pulling new commits allows us to retrieve changes in the remote repo down to the local repo.
+
+> [!note] Fetch and Merge
+> There are two steps in bringing changes from a remote repository down into a local repository.
+> - **`fetch`** is the act of downloading the latest changes from the remote, but **without** applying them into one's current branch. 
+> 	- `fetch` updates metadata in the local repo so that Git knows what has changed in the remote repo (i.e. remote tracking branches), but one's local branch remains untouched.
+> <br>
+> - **`merge`** incorporates the fetched changes into one's local branch. It combines the local branch with changes from the corresponding branch in the remote repo.
+
+To fetch changes (i.e. update remote metadata locally), we run the `fetch` command.
+```bash
+git fetch <remote-name>
+```
+
+After fetching the changes, we can use the `git status` command to verify that the local repo is behind the remote and then merge in the remote branch.
+- `git status` only reports that we are behind if upstream tracking has been set up using `git push -u`
+```bash
+git status     # shows that we are x number of commits behind
+...
+
+git merge <remote-name>/<branch/name>   # assuming no new local commits
+```
+We can then verify all the changes have been retrieved with `git status`
+```bash
+git status
+On branch main
+Your branch is up to date with 'origin/main'.
+```
+#### Pulling
+> [!note] Pull
+> `Pull` is a shortcut combining `fetch` and `merge` as it downloads the latest changes from the remote and immediately merges them into the current branch.
+> - usually used in practice instead of doing `fetch` and `merge` separately.
+> - able to configure how `pull` behaves aside from the default behaviour mentioned above.
+
+We can use the `pull` command in the following ways:
+```bash
+git pull <remote-name> <branch-name>
+
+# or
+
+git pull
+```
+
+#### Pulling from multiple remote repos*
+One is able to pull from multiple remote repos as long as they have a shared history.
+- use case when we previously forked a repo and would like to bring upstream changes made by the other author downstream to both
+	- fork on GitHub (remote) and
+	- local repository
+
+> [!example] Steps for pulling from multiple remotes
+> 1. Add the GitHub repo URL as repo with a suitable name using `git remote add <remote-name> <url>`
+> 2. Pull (or fetch) from that remote by selecting it (i.e. `git pull <remote-name> <branch-name>`).
+#### Fork Syncing
+
+> [!tip] Fork Syncing steps
+> The following describes the steps required to sync the fork, i.e. to pull from upstream + update remote repo.
+> 1. Fetch from upstream (to check if behind)
+> ```bash
+> git fetch <upstream-name>
+> ```
+> 2. Pull changes from upstream repo
+> ```bash
+> git pull <upstream-name> <branch-name>
+> ```
+> 3. Push to remote fork
+> ```bash
+> git push <remote-name> <branch-name>
+> ```
+
+### T3L3a: Distributed vs Centralized Revision Control
+Revision control can follow one of two models $\textemdash$ centralized or distributed.
+- Git is a distributed revision control system since it maintains multiple copies of a repository.
+
+> [!note] Centralized RCS
+> **Centralized RCS** uses a single central server-hosted repository shared by the team.
+> - devs check out **working copy**, make local changes and commit directly to the central repository.
+> - devs **don't have a copy of the entire repo history**, only a working copy of the files.
+> - implemented by older RCS tools like CVS, Subversion and Perforce
+>   
+>   ![centralized-rcs|300](../assets/centralized-rcs.png)
+
+> [!success] Advantage of Centralized RCS
+> One single source of truth.
+
+> [!error] Disadvantage of Centralized RCS
+> Central server is a single point of failure. Commits and history queries beyond the local copy are blocked if it is down.
+
+> [!note] Distributed RCS
+> **Distributed RCS** (or *decentralized RCS*) allows multiple remote and local repositories to work together. The workflows will vary by team.
+> - i.e. each team member have their own remote repo + local repo
+> - implemented by Git and Mercurial
+> 
+> ![distributed-rcs|300](../assets/distributed-rcs.png)
+
+> [!success] Advantages of Distributed RCS
+> - enables offline work, fast local operations and more flexible workflows
+> - supports multiple integration points (i.e. forks or alternative remotes) and use of checksums to ensure integrity.
+
+> [!error] Disadvantages of Distributed RCS
+> - more conceptual complexity (multiple repos, remotes and sync patterns)
+> - requirement to establish conventions for authoritative integration flow
+
 ## IDE Features
 IDEs support most development-related work within the same tool (hence they are integrated). IDEs consist of:
 - **source code editor** with syntax colouring, auto-complete, code navigation, error highlighting and code-snippet generation.
