@@ -143,14 +143,14 @@ Iterative approach is harder to manage
 >   
 >  One can setup the remote repo on one's server or use a remote hosting service like GitHub.
 
+Enables us to create a backup of the repository on Git servers and enables both repos to be in sync.
 ### T2L2: Preparing to use GitHub
 > [!note] GitHub
 > **GitHub** is a web-based service that hosts Git repositories and adds collaboration features on top of Git.
 > - used to access additional features like shared access to repositories, issue tracking, code reviews and permission controls
 > - widely used for open-source software (OSS) and closed source software projects
-
 #### Ownership of Repositories
-Can be either owned by
+Can be either owned by:
 - **GitHub user account** (i.e. individual user) $\textemdash$ created when users sign up for GitHub. Includes username, profile page and personal settings.
 	- creating and contributing to repos, managing collaboration settings for repos that one owns
 	- must have their own user account, even if they are added to an organisation (see below)
@@ -166,11 +166,13 @@ The other parts of this section are practical work (i.e. trying to create an emp
 
 ### T2L4: Linking a local repo with a remote repo
 Linking the local repo to the remote one on GitHub is the second step of backing it up.
+- a local repo can sync with a remote repo on a service like GitHub
 
 > [!note] Git Remote
 > A **Git remote** is a reference to a repository hosted elsewhere, usually on a server such as GitHub, GitLab or BitBucket.
 > - allows local Git repo to communicate with its remote copy (i.e. upload local commits that are missing in the remote copy).
-
+> - it is a pointer to the remote repo and not the remote repo itself.
+#### Authentication
 By adding a remote, we provide the local repo with details required to communicate with the remote repo (i.e. location and name for the remote repo). We can do so in two ways:
 - HTTPS
 ```bash
@@ -182,7 +184,7 @@ git@github.com:username/repo-name.git
 ```
 
  > [!warning] Remark: Remotes
- > A single Git repo can have ***multiple remotes***. We just need to specify different names to uniquely identify each of the remotes.
+ > A single Git repo can have ***multiple remotes***. We just need to specify different **names** and **locations** (usually in the form or URLs) to uniquely identify each of the remotes.
  > 
  > We can add remotes using the command: `git remote add <remote-name> https://github.com/<owner>/<remote-repo>.git`.
  > ```bash
@@ -215,12 +217,16 @@ Pushing local commits to a branch in a remote repo is the third step of backing 
 
 > [!note] Git push
 > **Git push** allows us to send commits and update a branch in a remote repository. It only pushes **recorded Git history**, so unstaged changes and untracked files are not sent.
+> - pushing is done one branch at a time.
 #### Requirements for pushing
 - write access to the remote repository
 - a branch being specified, since pushing is perform on a per-branch basis
 #### Configuring Git
 Able to configure Git to **remember** which remote corresponds to which local branch that pushing should occur (don't have to respecify subsequently).
 - i.e. configure local `main` branch to use `main` on the remote `origin` as its corresponding branch (i.e. `main` $\rightarrow$ `main`)
+
+> [!note] Remote-tracking branch
+> A **remote-tracking branch** represents the last known state of a corresponding branch in a remote repository. An example is *`origin/main`*.
 
 | Refs on local only                                                   | Refs after connecting to remote (and no changes)                                                                                                                                                                                                                                      |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -316,8 +322,8 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 > [!note] Fork
 > GitHub allows one to create a remote copy of another repo through the process of **forking**.
 > 
-> A **fork** is the copy of a remote repository (owned by another user or organization in one's space) created *on the same hosting service*.
-> - requires a certain level of access.
+> A **fork** is a copy of a remote repository (owned by another user or organization in one's space) created *on the same hosting service* and on one's own account
+> - allows one to create a new remote and then local repo with full access to it (including `push` rights).
 > - useful when we want to experiment with a repo but don't have write permissions to the original.
 > - forking is not only a feature of GitHub, but also provided by other hosted Git services.
 
@@ -326,9 +332,10 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 
 ### T3L2: Create a local copy of a repo
 > [!note] Clone
-> We can **clone** a repository to create a local copy of it on our computer. A normal clone downloads the repo history and populates the working directory with files from the latest commit of the default branch, providing us with a local working copy.
+> We can **clone** a repository to create a local copy of it on our computer. A normal clone *downloads the repo history* and *populates the working directory with files from the latest commit of the default branch*, providing us with a local working copy.
 > 
-> Cloning a repo automatically creates a remote named `origin`, which points to the remote repository.
+> Cloning a repo automatically **creates a remote named `origin`**, which points to the remote repository.
+> - cloned repo is only aware of one's forked remote and not the original (but we can add this as a second remote).
 
 > [!example] Cloning Conventions
 > Here are some conventions when cloning repos:
@@ -362,6 +369,7 @@ Pulling new commits allows us to retrieve changes in the remote repo down to the
 > - **`merge`** incorporates the fetched changes into one's local branch. It combines the local branch with changes from the corresponding branch in the remote repo.
 
 To fetch changes (i.e. update remote metadata locally), we run the `fetch` command.
+- will create **new remote-tracking branch** locally *if* fetching from a **new remote**.
 ```bash
 git fetch <remote-name>
 ```
@@ -408,7 +416,7 @@ One is able to pull from multiple remote repos as long as they have a shared his
 
 > [!tip] Fork Syncing steps
 > The following describes the steps required to sync the fork, i.e. to pull from upstream + update remote repo.
-> 1. Fetch from upstream (to check if behind)
+>  1. *Optional:* Fetch from upstream (to check if behind)
 > ```bash
 > git fetch <upstream-name>
 > ```
@@ -420,6 +428,8 @@ One is able to pull from multiple remote repos as long as they have a shared his
 > ```bash
 > git push <remote-name> <branch-name>
 > ```
+
+Can also be done using GitHub's sync fork feature (provided by GitHub and not GIt)
 
 ### T3L3a: Distributed vs Centralized Revision Control
 Revision control can follow one of two models $\textemdash$ centralized or distributed.
@@ -442,7 +452,7 @@ Revision control can follow one of two models $\textemdash$ centralized or distr
 > [!note] Distributed RCS
 > **Distributed RCS** (or *decentralized RCS*) allows multiple remote and local repositories to work together. The workflows will vary by team.
 > - i.e. each team member have their own remote repo + local repo
-> - implemented by Git and Mercurial
+> - implemented by Git and Mercurial RCS
 > 
 > ![distributed-rcs|300](../assets/distributed-rcs.png)
 
@@ -453,6 +463,212 @@ Revision control can follow one of two models $\textemdash$ centralized or distr
 > [!error] Disadvantages of Distributed RCS
 > - more conceptual complexity (multiple repos, remotes and sync patterns)
 > - requirement to establish conventions for authoritative integration flow
+
+## Doing more with Revision History
+### T4L1: Examining a commit
+When we look at a commit, what we typically see is a diff of the changes made when compared with the previous commit (as revealed by tools used for commit examination, as these changes are the most informative).
+- changes shown in a commit are calculated dynamically based on the differences between the target commit and its parent, since Git stores full snapshots of the working directory.
+
+However, the commit can contain other changes.
+#### Space Optimization
+Git uses space efficiently by:
+- **reusing unchanged data:** if file is unchanged since previous commit, the new commit simply points to the already stored version of the file instead of making a copy $\implies$ only newly tracked or modified files take up extra space
+- **compression:** Git compresses all data and files using the `zlib` algorithm $\implies$ all objects stored take up less disk space than they would uncompressed.
+#### SHA and diffing
+We can address a specific commit using:
+1. its **SHA value** or the first first characters of the hash (or **partial SHA**).
+2. any **ref that points to it** (i.e. `HEAD`, `main`, `origin/main` etc.)
+3. We can also use the **commit's relative reference offsets**, i.e. *`<ref>~<n>` notation* to address a commit that is positioned $n$ commits before the reference `<ref>`.
+	- `HEAD~` $=$ `HEAD~1` $=1$  commit before `HEAD`
+	- `HEAD~~` $=$ `HEAD~2` $=2$ commits before `HEAD`
+		![commit-relative-offsets|400](../assets/commit-relative-offsets.png)
+
+> [!note] Git diff
+> Git uses the `diff` format to show file changes in a commit, containing metadata about the commits.
+> 
+> A Git diff consists of multiple file diffs (one diff per changed file). Each file diff can contain one or more hunks which are localized groups of changes within the file (i.e. line additions, deletions and unchanged)
+##### Example of hunk changes
+
+| Hunk Header         | Description                                                                                                       |
+| ------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `@@ -20,2 +20,3 @@` | Hunk header showing that lines 20-21 in the old file were compared with lines 20-22 in the new file.              |
+| `@@ -0,0 +1 @@`     | Hunk header, which says: "0 lines in the old file were replaced with 1 line in the new file, starting at line 1." |
+
+#### `git show`
+We can use `git show` to view specific details of commits (defaults to the latest)
+```bash
+git show <commit-SHA>
+
+git show HEAD~2   # show two commits before HEAD
+```
+
+### T4L2: Tagging Commits
+> [!note] Tagging Commits
+> We can tag commits with custom names to make them easy to reference later on.
+> - useful for **marking specific commits** like releases or key milestones
+> - can use tags as a reference instead of SHA hashes
+> - unlike refs, tags don't move automatically as new commits are made.
+>   
+>   | Before Commit                                                          | After Commit                                                                                     |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| ![tag-before-commit\|250](../assets/tag-before-commit.png) | ![tag-after-commit\|210](../assets/tag-after-commit.png) |
+#### Tag Types
+1. **Lightweight tag** $\textemdash$ ref that points directly to a commit, like a branch that does not move
+	- preferred for informal purposes (i.e. way for self to reference a commit)
+
+2. **Annotated tag** $\textemdash$ Git object storing a reference to a commit together with metadata like tagger's name, data and a message.
+	- generally the preferred option for versioning and public releases
+
+#### Adding tags
+**Lightweight tag**
+Add a lightweight tag for the most recent commit with:
+```bash
+git tag <tag-name>
+```
+
+Or for a specific commit, use `git tag <tag-name> [reference]`
+```bash
+git tag <tag-name> HEAD~1
+git tag <tag-name> <SHA-value>
+```
+
+Verify the tag has been added using:
+```bash
+git tag  # shows all tags
+
+# or
+
+git log --oneline --decorate --graph --all  # use the gloga alias
+```
+
+Then use  `git show <tag-name>` to show the commit referred to by the tag.
+
+**Annotated tag**
+Add an annotated tag using: `git tag -a <tag-name> <reference> -m <message>`.
+- `-a` indicates an annotated tag is to be added.
+```bash
+git tag -a v0.9 HEAD~2 -m "First beta release"
+```
+
+Again we can use `git show <tag-name>` to show the details of the commit.
+
+#### Moving or Deleting tags
+We can delete tags with the `-d` flag as follows:
+```bash
+git tag -d <tag-name>
+```
+
+To move a tag, delete the existing tag and recreate it pointing to the desired commit with `git tag <tag-name> [reference]`.
+
+> [!warning] Remark: Tags vs Commit Messages
+> Tags **differ** from commit messages, in both purpose and form. A commit message is a description of the commit that is *part of the commit itself*. Meanwhile, a tag is a short name for a commit used to reference said commit.
+
+#### Pushing tags
+Pushing commits to a remote (repository) doesn't push tags automatically.
+1. Pushing a specific tag using `git push <remote-name> <tag-name>`
+```bash
+git push origin v1.0
+```
+
+2. Verify the tag's presence using either **GitHub GUI** or the **`ls-remote` command**
+```bash
+git ls-remote --tags <remote-name>
+de97f08164f04ff1910a9ff7df80b110f596b93c        refs/tags/v1.0  # sample output
+```
+
+3. Delete a tag from remote using `git push --delete <remote-name> <tag-name>`
+```bash
+git push --delete origin v1.0
+```
+
+4. Pushing all tags to remote repo using `git push <remote-name> --tags`
+```bash
+git push origin --tags
+```
+
+### T4L3: Comparing points of history
+We can use Git's `diff` feature to compare changes between two points in the revision history. Some use cases include:
+- comparing two commits
+- examining staged and unstaged changes
+- examining changes to a specific file between two points in version history
+
+#### Comparing two commits
+Use the `git diff <commit1> <commit2>` command to compare the two commits.
+- can use any other valid way to refer to commits (i.e. SHA, tags, `HEAD~n`)
+- can also use the `..` notation to specify the commit range (i.e. `0023cdd..fcd6199`, `HEAD~2..HEAD`).
+
+> [!warning] Remark: directionality of `diff`
+> `diff` is directional as `git diff <commit1> <commit2>` as it shows the changes to get from `<commit1>` to `<commit2>`. If we swap this around, the lines previously shown as added will now be shown as deleted.
+> - to see forward history, then the older commit should come first.
+> - to see what you will lose by reverting to an older commit, then the newer commit should come first.
+#### Examining changes in the working directory
+Useful when we want to verify that the next commit will include exactly what we want to include.
+
+**Unstaged changes**
+```bash
+git diff
+```
+
+**Staged Changes** (using the `--staged` or `--cached` flag)
+```bash
+git diff --staged  # or git diff --cached
+```
+#### Examining changes to a specific file
+We can use the `-- <path/to/file>` to narrow down the output to a specific file only.
+- `--` tells git that the following argument should be interpreted as a file path.
+```bash
+git diff -- andy/history.txt          # unstaged changes to andy/history.txt
+git diff --staged -- list.txt         # staged changes to list.txt
+git diff HEAD~2..HEAD -- list.txt     # changes to list.txt between commits
+```
+### T4L4: Traversing to a specific commit
+Good for determining the moment that an old feature has broken / was still working so that we can fix it.
+
+> [!note] Check out
+> To view the working directory at a specific point in history, we can **check out** the commit create at that point.
+
+When doing a check out, Git
+- **updates the working directory** to match the snapshot in that commit (i.e. overwrites current files).
+- **moves the `HEAD` ref** to **that commit** to mark it as the current state being viewed.
+
+| Checkout commit (detached `HEAD`)                                                                                                                                                                                                                                                                                                              | Checkout `<branch-name>` (reattached `HEAD`)                     |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![git-detached-HEAD\|450](../assets/git-detached-HEAD.png)                                                                                                                                                                                                                                                                                     | ![git-reattached-head\|575](../assets/git-reattached-head.png)   |
+| `HEAD` no longer points to a branch, but directly at the commit being checked out.<br><br>Any commits made in this state can be lost unless there are follow-up actions <br>- i.e. creating branch pointing to commits so $\exists$ a ref pointing to them<br><br>Fine if we just use it to examine state of working directory at said commit. | Reattaches the `HEAD` to the (current) branch being checked out. |
+Able to checkout commits with either commit hash, tag or relative offset from `HEAD`.
+- replace `<commit>` with the corresponding item.
+```bash
+git checkout <commit>
+```
+
+We can verify that new commits made after the target are still in the repo using the `--all` and `--date-order` flags.
+- `--all`: show commits from all refs, not just those reachable by `HEAD`
+- `--date-order`: order commits by commit date and ensure a child commit doesn't appear before its parent (chronological order)
+```bash
+git log --oneline --decorate --all --date-order
+```
+#### Uncommitted changes
+If there are uncommitted changes, Git only proceeds with the `checkout` action if doing so will not overwrite or remove the changes.
+
+If $\exists$ a new uncommitted file in working directory
+- **unstaged (or untracked) file** $\textemdash$ Git proceeds with checkout and keeps that file (since file does not conflict with staged files in previous commits)
+- **staged file** $\textemdash$  Git only proceeds if the checkout will not overwrite or remove this staged version of the uncommitted file.
+	- no conflict, no overwrite: proceed
+	- conflict, will overwrite: abort checkout
+
+> [!warning] Remark: Key Idea
+> `checkout` is allowed as long as Git can switch commits/branches without destroying your uncommitted work.
+
+>[!note] Stashing*
+>We can stash uncommitted changes using the commands.
+> - `git stash`: stash both staged and unstaged changes
+> - `git stash pop`: reapply latest stashed changes
+
+> [!tip] Dealing with uncommitted conflicting changes at checkout
+> To proceed with checkout when there are uncommitted conflicting changes, we can either:
+> - commit the changes (so $\exists$ a ref)
+> - stash the changes (for use later)
+> - discard the changes
 
 ## IDE Features
 IDEs support most development-related work within the same tool (hence they are integrated). IDEs consist of:

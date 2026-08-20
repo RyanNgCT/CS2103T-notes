@@ -1300,8 +1300,15 @@ We can use Git to manage revision history of a specific folder $\textemdash$ pro
 $ git init .
 ```
 1. Git recognizes this folder as a repository, which can help in tracking version history of files inside the folder
-2. Git creates a hidden subfolder `.git` inside `things`, which is used by Git to store repository metadata.
+2. Git creates a hidden subfolder `.git` inside `things` folder (which is the local repo), which is used by Git to store repository metadata.
 
+
+> [!warning] Remark: working directory
+> The **working directory contains the current versions of all checked-out files**, including:
+>
+>- files that are unchanged
+>- files with unstaged changes
+>- files whose current changes have been staged
 ##### Repo Removal
 ```bash
 $ git status       # check repo present
