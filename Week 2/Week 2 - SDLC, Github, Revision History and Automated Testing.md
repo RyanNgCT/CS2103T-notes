@@ -72,11 +72,11 @@ Sequential model is preferred for a beginner Software Engineering course, but we
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Division of project by: | *==Activity:==* stages are discrete (i.e. `requirements` or `testing`) and end when activity is fully complete for full product. | *==Bounded cycles:==* iteration runs through several activities that ends in a result the team can learn from.<br><br>Each iteration is usually **slice of functionality**, or may instead target a particular component, risky assumption or level of completeness across the product. |
 #### Iterative Approaches
-| Breadth-first                                                                                                                                                                                                                | Depth-first                                                                                                                                                                                                                                           |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| A little progress across everything                                                                                                                                                                                          | Substantial progress in certain areas                                                                                                                                                                                                                 |
-| Evolves all major components and all functionality areas concurrently to produce a **working product** at the end of each iteration.<br><br>Each subsequent iteration becomes closer and closer to the actual final product. | Creating certain components or functionality areas (i.e. build a while, then the chassis etc.).  Each iteration ***may not*** always produce working products, but rather a **complete component**.<br><br>We keep adding to the existing components. |
-| ![iterative-breadth-first-approach\|500](../assets/iterative-breadth-first-approach.png)                                                                                                                                     | ![iterative-depth-first-approach\|300](../assets/iterative-depth-first-approach.png)                                                                                                                                                                  |
+| Breadth-first                                                                                                                                                                                                                                                                                    | Depth-first                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A little progress across everything                                                                                                                                                                                                                                                              | Substantial progress in certain areas                                                                                                                                                                                                                 |
+| Evolves all major components and all functionality areas concurrently to produce a **working product** at the end of each iteration.<br><br>Each subsequent iteration becomes closer and closer to the actual final product.<br><br>At every stage, we have the flexibility to change direction. | Creating certain components or functionality areas (i.e. build a while, then the chassis etc.).  Each iteration ***may not*** always produce working products, but rather a **complete component**.<br><br>We keep adding to the existing components. |
+| ![iterative-breadth-first-approach\|500](../assets/iterative-breadth-first-approach.png)                                                                                                                                                                                                         | ![iterative-depth-first-approach\|300](../assets/iterative-depth-first-approach.png)                                                                                                                                                                  |
 #### Iterating vs Incrementing
 Most projects do both iterating and incrementing in what is an *iterative and incremental* approach.
 
@@ -112,17 +112,18 @@ Before starting, define **how success will be measured** (i.e. a test or user de
 
 > [!error] Disadvantages of iterative model
 > - higher wastage and overhead for intermediate efforts, not very efficient
->   
->   
+> 	- breadth first it the model with the most wastage (we throw away everything)
 
 Iterative approach is better suited for projects with ***fuzzy and evolving requirements***, unlike the Waterfall approach.
 
 > [!warning] Remark: use of models in industry
 > Both process models are used in industry
 > - first version built using sequential approach, then subsequent versions can be built using the iterative approach
+> - there is no best case for which is better, the answer is that **it depends**.
 ### 2.1(extra) Greenfield vs Brownfield
 Greenfield (`iP`) is building a new system from the ground up.
 - iterative breadth-first chatbot application. Slowly add features, working at all stages
+- even though code was given for `iP` to give structure, in spirit, it is a Greenfield project.
 
 Brownfield (`tP`) is building on an existing system, but it is harder since it has a steeper learning curve.
 - iterative breadth-first as well
@@ -185,6 +186,8 @@ git@github.com:username/repo-name.git
 
  > [!warning] Remark: Remotes
  > A single Git repo can have ***multiple remotes***. We just need to specify different **names** and **locations** (usually in the form or URLs) to uniquely identify each of the remotes.
+ > 
+ > Adding remote essentially allows us to communicate with new remote repositories.
  > 
  > We can add remotes using the command: `git remote add <remote-name> https://github.com/<owner>/<remote-repo>.git`.
  > ```bash
@@ -429,7 +432,7 @@ One is able to pull from multiple remote repos as long as they have a shared his
 > git push <remote-name> <branch-name>
 > ```
 
-Can also be done using GitHub's sync fork feature (provided by GitHub and not GIt)
+Can also be done using GitHub's **sync fork feature** (provided by GitHub and not GIt)
 
 ### T3L3a: Distributed vs Centralized Revision Control
 Revision control can follow one of two models $\textemdash$ centralized or distributed.
@@ -613,6 +616,11 @@ git diff
 ```bash
 git diff --staged  # or git diff --cached
 ```
+
+For both **staged and unstaged changes**, use the following:
+```bash
+git diff HEAD
+```
 #### Examining changes to a specific file
 We can use the `-- <path/to/file>` to narrow down the output to a specific file only.
 - `--` tells git that the following argument should be interpreted as a file path.
@@ -669,6 +677,208 @@ If $\exists$ a new uncommitted file in working directory
 > - commit the changes (so $\exists$ a ref)
 > - stash the changes (for use later)
 > - discard the changes
+### T4L5: Rewriting history to start over
+> [!note] Reset
+> Git **`reset`** moves the tip of the current branch to a specific commit, with the option to adjust staged and unstaged changes to match.
+> - effectively rewrites the branch's history by discarding any commits after that specific commit / point.
+> - unlike *checkout*, we **rewrite history and start over from a past state** by moving the branch ref to a new location.
+>   
+>   ![git-reset-diagram|550](../assets/git-reset-diagram.png)
+#### Types of `reset`
+| Command                   | `HEAD` / branch  | Staging area (index)    | Working directory       | Result                                                                                            | Use Case                                                                                                                  |
+| ------------------------- | ---------------- | ----------------------- | ----------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `git reset --soft <ref>`  | Moves to `<ref>` | Unchanged               | Unchanged               | Changes from discarded commits remain staged. Existing staged and unstaged changes are preserved. | To change recent commit message or combine multiple commits.                                                              |
+| `git reset --mixed <ref>` | Moves to `<ref>` | Resets to match `<ref>` | Unchanged               | Changes between the working directory and `<ref>` become unstaged.<br><br>No staged changes here. | To unstage changes and make new commits.                                                                                  |
+| `git reset --hard <ref>`  | Moves to `<ref>` | Resets to match `<ref>` | Resets to match `<ref>` | Discards tracked staged and unstaged changes.                                                     | Completely discard uncommitted work to start afresh                                                                       |
+| `git reset [HEAD]`        | Stays at `HEAD`  | Resets to `HEAD`        | Unchanged               | Equivalent to `git reset --mixed HEAD`; usually unstages staged changes.                          | Unstage all currently staged changes while preserving working-directory changes, so files or hunks can be selected again. |
+
+- **Soft reset** $\textemdash$ moves the cumulative changes from all discarded commits into the staging area. Any *staged and unstaged changes* before the `reset` remain unchanged.
+	- as if we did the changes in discarded commits and staged but never committed them.
+	- both  staging area and working directory files are unchanged.
+
+```bash
+git reset --soft <commit-reference>
+```
+
+- **Mixed reset** $\textemdash$ *cumulative changes from discarded changes* and *existing staged changes are moved into the working directory*. All changes become **unstaged** (i.e. $\not\exists$ staged changes).
+	- as if we did the changes in the discarded commits, but neither staged nor committed them.
+	- resets the index (staging area) but leaves the working directory unchanged.
+
+```bash
+git reset --mixed <commit-reference>
+```
+
+> [!warning] Remark: no arguments
+> Mixed reset is the **default** when we run `git reset` *without arguments*.
+> ```bash
+> git reset         # equiv to git reset --mixed HEAD
+> 
+> git reset HEAD~2  # equiv to git reset --mixed HEAD~2
+> ```
+
+- **Hard reset**  $\textemdash$ all staged and unstaged commits are discarded. Both the working directory and staging area are aligned with the target commit
+	- as if no changes were made after target commit.
+
+```bash
+git reset --hard <commit-reference>
+```
+#### Repository divergence and force push
+Resetting history can cause the local repo to **diverge** from its remote counterpart.
+- discarding earlier commits + adding new ones causes local branch to not match the corresponding remote branch $\implies$ have **diverged history**. 
+- Git will reject attempts to push to a diverged branch using a normal `push` command. We need to **use a `force push`** to **overwrite the remote history** with our local version.
+
+| Command                                   | Behavior                                                              | Risk                                       |
+| ----------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------ |
+| `git push origin main`                    | Normal push; rejects non-fast-forward updates                         | Safe, but fails after history was reset    |
+| `git push --force origin main`            | Overwrites the remote branch                                          | Unsafe; may discard other people’s commits |
+| `git push --force-with-lease origin main` | Force-pushes only if the remote branch is still at the expected state | Safer, but still rewrites remote history   |
+**Force push command (unsafe):**  `git push --force <remote-name> <branch-name>` or with `-f` flag
+```bash
+git push -f origin main
+```
+
+**Force push command (safer):** `git push --force-with-lease <remote-name> <branch-name>`
+- overwrites `remote` only if it has not changed since the last fetch (i.e. doesn't have new commits made by teammates).
+```bash
+git push --force-with-lease origin main
+```
+#### Resetting the reset
+We can recover stuff using `reflog`, which tells us where `HEAD` was before.
+- git commits are read-only
+- orphaned commits are kept for 30 days (using `reflog`)
+```bash
+git reflog
+
+git reset --hard HEAD@{<number>}
+```
+#### Resetting uncommitted changes*
+We can use `git reset` to rid uncommitted changes such that we have a fresh start for the next commit.
+- `git reset [--mixed]`: unstages staged changes (staging area is empty, working directory files preserved)
+- `git reset --hard`: rids all staged and unstaged changes (nothing in staging area and working directory). Untracked files usually remain.
+#### Undoing recent commits*
+**hard** $\textemdash$ Delete recent `n` commits and discard changes entirely
+```bash
+git reset --hard HEAD~n
+```
+
+**mixed** $\textemdash$ Undo recent `n` commits, move changes to working directory (i.e. unstage everything)
+```bash
+git reset HEAD~n
+```
+
+**soft** $\textemdash$ Undo recent `n` commits, keep changes staged
+```bash
+git reset --soft HEAD~n
+```
+#### Resetting a remote-tracking branch ref
+Making the local repo "forget" about commits.
+```bash
+git reset --hard HEAD~n          # reset to n commands before head
+
+git update-ref refs/remotes/<remote-name>/<branch-name> HEAD    # reset tracking of remote branch
+```
+
+`update-ref` command resets the remote-tracking branch to follow the current `HEAD` in the local repo.
+- `update-ref` is a **plumbing command** that is used internally by Git to do low level work
+
+> [!warning] Remark: Porcelain Commands
+> Day-to-day commands that users interact with (i.e. `commit`, `log` and `push`) are **porcelain commands** unlike the lower level plumbing commands.
+### T4L6: Reverting a specific commit
+> [!note] Revert
+> We can **revert** a past commit that introduced a bug or unwanted change, but don't want to modify that commit.
+> 
+> Reverting creates a new commit and cancels out the changes of the earlier one by computing the opposite of changes introduced by said commit and applies the new opposing commit on the top of the current branch.
+> - allows us to preserve full history, including the bad commit and the fix.
+>
+> 	![git-revert|350](../assets/git-revert.png)
+
+We can specify a particular commit to revert to.
+- can be more than `1` commit before `HEAD`.
+```bash
+git revert <commit-reference>
+```
+
+> [!warning] Remark: conflicts
+> A `revert` can result in a **conflict** if the new changes that reverse the previous commit conflicts with later changes. We will need to address the conflict before the `revert` can proceed (taught later).
+
+### T5L1: Controlling what goes into a commit
+Crafting a commit has two aspects.
+1. **What to include in the commit** $\textemdash$ deciding which changes belong in a single commit, relates to **commit granularity** to ensure that each commit represents a *meaningful, self-contained change*.
+2. **How to include the changes** $\textemdash$ carefully and precisely staging just the changes to be included.
+
+> [!tip] Commit Best Practices
+> A good commit represents a single, logical unit of change that can be described clearly in one sentence. Each commit tells a clear storage of changes made and what it achieves
+> - fixing a specific bug
+> - adding a specific new feature
+> - refactoring a specific function
+> 1. **No more than one change per commit** $\textemdash$ avoid lumping unrelated changes together since it makes commit history harder to understand, review or revert (make sure reverting one change doesn't affect any of the other parts)
+> 2. **Make the commit standalone** $\textemdash$ avoid splitting a single logical change across commits.
+> 3. **Small enough to review easily, but large enough to stand on its own** $\textemdash$ can do $5$ files in one commit if they relate to a single feature or fix. Break down a big feature into a series of smaller meaningful steps to the final goal (i.e. implement the feature).
+
+Git allows one to choose specific files and specific changes within those files to include in a commit.
+- able to select hunks or even individual lines of a file (being part of a single logical change) to stage
+- able to separate unrelated changes and avoid committing unnecessary edits.
+
+This level of control is useful when:
+- fixing small, unrelated issue while working on another feature
+- only want to commit the final clean solution after various experiments
+- want commit history to have separation of concerns, even when edits touch the same files
+#### `add patch`
+Command that enables us to stage specific hunks by going through sort of a menu with all the hunks listed.
+```bash
+git add --patch
+
+# or
+
+git add -p
+```
+- to remove lines from the edited hunk, we can simply remove the line in Vim with `ESC-dd`
+
+Some GUI tools do selective staging better than CLI tools.
+
+### T5L2: Writing good commit messages
+> [!note] Commit Message
+> Every commit made in Git includes a **commit message** explaining the change made.
+> 
+> A commit message is meant to *explain the intent* behind the changes, not just what was changed. A complete commit message can include a **subject** (short summary line / concise description of change) and a more detailed **body** (context, rationale, side effect elaboration) where required.
+
+> [!example] Properties of Well-written commit messages
+> - are an important source of information to help others understand the rationale behind a specific change.
+> - makes collaboration, code reviews, debugging and future maintenance easier $\implies$ enables you and other devs to quickly understand the project's history. 
+
+Structure of a commit message:
+```bash
+Subject line
+<blank line>
+Body
+
+# lines starting with '#' are ignored (they will not be included in the commit message)
+```
+
+Example:
+```shell
+Find command: make matching case-insensitive
+
+Find command is case-sensitive.
+
+A case-insensitive find is more user-friendly because users cannot be
+expected to remember the exact case of the keywords.
+
+Let us:
+* update the search algorithm to use case-insensitive matching
+* add a script to migrate stress tests to the new format
+```
+
+Running `git commit` without arguments opens up the default text editor to enter a commit message.
+
+> [!warning] Style Guide for commit messages
+> - keep the subject line under $72$ characters
+> - write the subject in the imperative mood
+> - leave a blank line between the subject and the body (if $\exists$ a body)
+> - wrap the body at $\sim 72$ characters per line for readability
+
+### (Opt.) T5L3: Reorganizing commits*
+Git hash a powerful tool called interactive rebasing.
 
 ## IDE Features
 IDEs support most development-related work within the same tool (hence they are integrated). IDEs consist of:

@@ -1232,8 +1232,10 @@ SWE turns human needs into *dependable software* while dealing with real-world l
 > Software had become larger and grew in importance in the late 1960s. Projects were late, costly, failed after released (unreliable) or were not finished.
 
 **Difficulty of software development**
-Accidental complexity arising from imperfect tools and essential complexity arising from problems being solved.
-- essential complexity takes up most of the work as compared to accidental complexity
+*Accidental complexity* arising from *imperfect tools* and *essential complexity* arising from *problems being solved*.
+- essential complexity takes up most of the work as compared to accidental complexity.
+- essential complexity comes from the domain.
+- we should try to get rid of accidental complexity.
 
 AI helps with the entire SWE lifecycle such as studying user needs, designing the system, testing/reviewing, deployment and security, fixing failures and iteratively improving the system.
 
