@@ -948,3 +948,70 @@ IDEs support most development-related work within the same tool (hence they are 
 - **compiler / interpreter** (w build automation support) facilitating compilation, linking, running and deployment of programs
 - **debugger** to execute and step through the program and observe the runtime to locate bugs.
 - other aids to support various aspects like automated testing, drag/drop construction of UI elements, version management support, peer development, documentation, code analysis etc.
+
+## Introduction to Automated Testing
+### 2.5a Definitions
+> [!note] Testing
+> **Testing** involves operating a system or component under specified condition, then observing or recording the results and makingan evaluation of some aspect of said system or component.
+
+> [!note] Test cases and Software under test
+> We execute a set of **test cases** which specifies how to perform a given test.
+> 
+> *At a minimum* the test case specifies the **input** to the **software under test (SUT)** and the **expected behaviour**.
+> - input: load `longfile.html` in the `data` folder using an opened browser page.
+> - expected behaviour: scroll bar should be automatically enabled after loading said html file.
+> - test can can also contain unique id, description, objectives, classification and cleanup information.
+
+Test cases can be derived from the specification, reviewing similar existing systems or comparing to past behaviour of the SUT.
+
+> [!note] Test case failure
+> A **test case failure** is a mismatch between the expected behaviour and the actual behaviour *(and vice versa)*. A failure indicates a potential defect or bug.
+> - potential only because there could instead be an issue with the test case itself.
+
+> [!example] Some properties of software testing
+> - dynamic $\textemdash$ testing involves dynamically executing the software. not just static analysis
+> - finite, selected $\textemdash$ resource constraints mean that we can only test a finite number of scenarios and so we should choose which to test
+> - expected $\textemdash$ testing requires some knowledge of how the software is expected to behave.
+
+### 2.5b,c Regression and Automated Testing
+> [!note] Regression
+> A **regression** arises from modifications to a system, which may result in certain unintended and undesirable effects to said system.
+
+> [!note] Regression Testing
+> **Regression Testing** is the re-testing of software (and all of its components) to detect regressions (regardless of if they have been tested before).
+> - is more effective when done frequently and after each small change
+> - more practical when automated (*which is recommended*), though can be done manually
+
+> [!tip] Automated Testing
+> An *automated test case* can be run programmatically and its result can also be determined programmatically.
+> - reduces effort required to run tests repeatedly and increase precision (due to lower susceptibility to human error).
+> 	- test data entered automatically
+> 	- comparison of actual vs expected (if $\exists$ a test case failure)
+> 	- generate detailed test reports
+> <br>
+> - involves using automation software or tools to run test cases.
+
+Cases where *Manual $\gt$ Automated*
+- Newly designed test cases
+- Test cases for which requirements frequently change
+- Test cases automated on ad-hoc basis
+
+> [!success] Benefits of Automated Testing
+> - reduction in time and monetary resources (from manual testing)
+> - does not require human intervention (can be done overnight)
+> - increase test coverage and execution speed
+> - reduction of errors due to human error
+
+### 2.5d Automated testing of CLI apps
+1. AI greatly reduces the effort needed to automate tasks including the steps needed to:
+	- draft test cases and write test code
+	- set up supporting mechanisms
+
+2. AI agent cannot however know the expected behaviour unless it is defined
+	- the expected behaviour must come from someone who understands what the software should do $\implies$ prone to mistakes if agent both writes code and test cases (false sense of correctness)
+
+3. Regression testing becomes even more valuable
+	- since AI agents don't automatically know which behaviours matter most
+	- use of automated regress test suite provides the confidence in accepting changes not written by hand.
+
+
