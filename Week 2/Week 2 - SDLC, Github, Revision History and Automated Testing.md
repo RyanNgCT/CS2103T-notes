@@ -840,7 +840,7 @@ Some GUI tools do selective staging better than CLI tools.
 > [!note] Commit Message
 > Every commit made in Git includes a **commit message** explaining the change made.
 > 
-> A commit message is meant to *explain the intent* behind the changes, not just what was changed. A complete commit message can include a **subject** (short summary line / concise description of change) and a more detailed **body** (context, rationale, side effect elaboration) where required.
+> A ***commit message*** is meant to *explain the intent* behind the changes, not just what was changed. A complete commit message can include a **subject** (short summary line / concise description of change) and a more detailed **body** (context, rationale, side effect elaboration) where required.
 
 > [!example] Properties of Well-written commit messages
 > - are an important source of information to help others understand the rationale behind a specific change.
@@ -876,9 +876,71 @@ Running `git commit` without arguments opens up the default text editor to enter
 > - write the subject in the imperative mood
 > - leave a blank line between the subject and the body (if $\exists$ a body)
 > - wrap the body at $\sim 72$ characters per line for readability
-
 ### (Opt.) T5L3: Reorganizing commits*
-Git hash a powerful tool called interactive rebasing.
+> [!note] Rebase
+> Git has a powerful tool called **interactive rebasing** to review and reorganize commits.
+> - reword commit messages
+> - change order of commits
+> - delete commits
+> - combine several commits into one (squash)
+> - split a single commit into pieces
+
+> [!warning] Remark: Rebasing rewrites history
+> Do not rebase commits that one has already shared with others! (i.e. only commits that have not been pushed).
+
+When rebasing, we specify the bottommost commit in which we wish to have changes to have with the `-i` or `--interactive` flag.
+```bash
+git rebase -i <commit-reference>
+```
+
+Then when we edit the file, we specify the **earliest** commit at the **top** and the **latest** commit at the **bottom**. We can also perform actions like dropping commits with `drop`, renaming with `reword` and merging commits with `merge`.
+
+An example:
+```bash
+pick 774f636 # C2: Add Stuart.txt  (earliest commit)
+pick 60ec907 # C3: Add Sheldon.txt
+drop c1b3752 # X: Incorrectly update Stuart.txt
+reword a9c1870 # C4: Add Howard.txt  (latest commit)
+```
+Once we save and exit the file, we will be displayed with the message:
+```bash
+Successfully rebased and updated refs/heads/main.
+```
+
+#### Combining commits with `squash`*
+We can meld a commit into the commit right before it in the list using `squash`.
+- i.e. if `X: Incorrectly update Stuart.txt` had been an unfinished part of `C2: Add Stuart.txt` rather than a mistake, we can squash it into C2.
+```
+pick 60bd28d C2: Add Stuart.txt
+squash 8b9a36f X: Incorrectly update Stuart.txt
+pick 97a8c4a C3: Add Sheldon.txt
+reword 8ab6941 C4: Adddd Howard.txt
+```
+#### Splitting commits into smaller ones using `edit`*
+We can mark the commit to split with `edit`, then when the rebase pauses on it, we can undo the commit with `git [--mixed] reset HEAD~1` and restage the commit in smaller pieces before continuing to rebase with:
+```bash
+git rebase --continue
+```
+
+#### Updating the last commit
+The last commit can be updated if we need to change something.
+
+**Updating the commit message**
+- changing the commit message subject only
+```bash
+git commit --amend -m "<new commit message>"
+```
+
+- changing the entire commit message (subject + body)
+```bash
+git commit --amend
+# <opens up text editor for changes>
+```
+
+**Updating the commit itself**
+Perform a soft reset so that the staging area and working directory are restored.
+- can update the staging area and then commit again.
+- by updating, we mean creating a new commit and "throwing away" the old one in the repo for garbage collection.
 
 ## IDE Features
 IDEs support most development-related work within the same tool (hence they are integrated). IDEs consist of:
