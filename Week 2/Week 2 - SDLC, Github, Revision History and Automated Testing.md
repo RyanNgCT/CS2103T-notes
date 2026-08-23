@@ -30,6 +30,12 @@ User feedback and defect reporting goes back into development process (spends th
 > 
 > 	![waterfall-model|450](../assets/SDLC-waterfall-model.png)
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
+
 > [!example] Properties of waterfall model
 > 1. After a stage is complete, it produces artifacts that flow into the next stage
 > 	- i.e. requirements stage produces comprehensive requirements list for use in the design stage
@@ -101,6 +107,11 @@ Before starting, define **how success will be measured** (i.e. a test or user de
 - depth-first iteration: full UI without game logic or just the logic for a specific functionality
 	- neither is a playable version but can be used to collect early feedback
 	- feedback guides the development of future iterations
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 
 > [!tip] Tips
 > - Projects can use a mixture of breath-first and depth-first iterations, up to us to order them.
@@ -129,10 +140,15 @@ Brownfield (`tP`) is building on an existing system, but it is harder since it h
 - iterative breadth-first as well
 - start with existing codebase Address Book Level 3 (AB3) then we improve that code iteratively
 
-Iterative approach requires more prior knowledge.
+Iterative approach requires ***more prior knowledge***.
 - each topic is taught iteratively rather than at one shot.
 
-Iterative approach is harder to manage
+Iterative approach is harder to manage in general.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ## Getting started with GitHub
 
 ### T2L1: Remote Repositories
@@ -145,6 +161,7 @@ Iterative approach is harder to manage
 >  One can setup the remote repo on one's server or use a remote hosting service like GitHub.
 
 Enables us to create a backup of the repository on Git servers and enables both repos to be in sync.
+
 ### T2L2: Preparing to use GitHub
 > [!note] GitHub
 > **GitHub** is a web-based service that hosts Git repositories and adds collaboration features on top of Git.
@@ -173,6 +190,12 @@ Linking the local repo to the remote one on GitHub is the second step of backing
 > A **Git remote** is a reference to a repository hosted elsewhere, usually on a server such as GitHub, GitLab or BitBucket.
 > - allows local Git repo to communicate with its remote copy (i.e. upload local commits that are missing in the remote copy).
 > - it is a pointer to the remote repo and not the remote repo itself.
+
+$$
+\begin{align}
+\\\\\\\\\\\\\
+\end{align}
+$$
 #### Authentication
 By adding a remote, we provide the local repo with details required to communicate with the remote repo (i.e. location and name for the remote repo). We can do so in two ways:
 - HTTPS
@@ -224,6 +247,11 @@ Pushing local commits to a branch in a remote repo is the third step of backing 
 #### Requirements for pushing
 - write access to the remote repository
 - a branch being specified, since pushing is perform on a per-branch basis
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 #### Configuring Git
 Able to configure Git to **remember** which remote corresponds to which local branch that pushing should occur (don't have to respecify subsequently).
 - i.e. configure local `main` branch to use `main` on the remote `origin` as its corresponding branch (i.e. `main` $\rightarrow$ `main`)
@@ -308,17 +336,23 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 > 
 > 3. is a hidden file that is not shown usually. Need to enable hidden files to locate it.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\
+\end{align}
+$$
+
 > [!warning] Tip: recommended files to omit from version control
-> 1. Binary build files (i.e. `*.class`, `*.jar`, `*.exe`) $\textemdash$ can be generated again by compiling, RCS are not optimized for binary files
-> 2. Temporary files (i.e. logs when testing product)
-> 3. Local files (i.e. local `.idea` settings)
-> 4. Auto-fetched files by build tools and package managers
-> 5. Sensitive content
+> 1. Binary **build files** (i.e. `*.class`, `*.jar`, `*.exe`) $\textemdash$ can be generated again by compiling, RCS are not optimized for binary files
+> 2. **Temporary** files (i.e. logs when testing product)
+> 3. **Local files** (i.e. local `.idea` settings)
+> 4. **Auto-fetched files** by build tools and package managers
+> 5. **Sensitive content**
 
 > [!tip] Optional: Ignoring previously tracked files
 > Adding a file to `.gitignore` is **not enough** if the file was already tracked in previous commits. We need to do the following:
-> 1. Untrack the file, i.e. remove from staging area and stop tracking in future using `git rm --cached <file>`
-> 2. Add it to `.gitignore` as usual.
+> 6. Untrack the file, i.e. remove from staging area and stop tracking in future using `git rm --cached <file>`
+> 7. Add it to `.gitignore` as usual.
 >    
 
 ### T3L1: Duplicating a remote repo on the Cloud
@@ -345,6 +379,11 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 > 1. `origin` $\textemdash$ repo which we **clone from** is usually named `origin`, which is *set by Git automatically* (but can be changed to something else).
 > 2. `upstream` $\textemdash$ refers to the repo that we **forked from**. This repo is added as a second remote named `upstream` and is a convention chosen by developers (i.e. not set by Git).
 
+$$
+\begin{align}
+\\\\\\\\\\\\\
+\end{align}
+$$
 > [!note] Upstream
 > Separate from remote names, `upstream` can  describe the *relationship between an original repo and its duplicates*.
 > 
@@ -381,8 +420,7 @@ After fetching the changes, we can use the `git status` command to verify that t
 - `git status` only reports that we are behind if upstream tracking has been set up using `git push -u`
 ```bash
 git status     # shows that we are x number of commits behind
-...
-
+...            # some more actions
 git merge <remote-name>/<branch/name>   # assuming no new local commits
 ```
 We can then verify all the changes have been retrieved with `git status`
@@ -432,8 +470,12 @@ One is able to pull from multiple remote repos as long as they have a shared his
 > git push <remote-name> <branch-name>
 > ```
 
-Can also be done using GitHub's **sync fork feature** (provided by GitHub and not GIt)
-
+Can also be done using GitHub's **sync fork feature** (provided by GitHub and not Git).
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### T3L3a: Distributed vs Centralized Revision Control
 Revision control can follow one of two models $\textemdash$ centralized or distributed.
 - Git is a distributed revision control system since it maintains multiple copies of a repository.
@@ -504,7 +546,11 @@ git show <commit-SHA>
 
 git show HEAD~2   # show two commits before HEAD
 ```
-
+$$
+\begin{align}
+\\\\\\\\\\\\\
+\end{align}
+$$
 ### T4L2: Tagging Commits
 > [!note] Tagging Commits
 > We can tag commits with custom names to make them easy to reference later on.
@@ -617,6 +663,11 @@ git diff
 git diff --staged  # or git diff --cached
 ```
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 For both **staged and unstaged changes**, use the following:
 ```bash
 git diff HEAD
@@ -655,10 +706,15 @@ We can verify that new commits made after the target are still in the repo using
 ```bash
 git log --oneline --decorate --all --date-order
 ```
+$$
+\begin{align}
+\\\\\\\\\\\\\
+\end{align}
+$$
 #### Uncommitted changes
 If there are uncommitted changes, Git only proceeds with the `checkout` action if doing so will not overwrite or remove the changes.
 
-If $\exists$ a new uncommitted file in working directory
+If $\exists$ a new uncommitted file in working directory, Git will perform the following based on the state of the file.
 - **unstaged (or untracked) file** $\textemdash$ Git proceeds with checkout and keeps that file (since file does not conflict with staged files in previous commits)
 - **staged file** $\textemdash$  Git only proceeds if the checkout will not overwrite or remove this staged version of the uncommitted file.
 	- no conflict, no overwrite: proceed
@@ -691,7 +747,6 @@ If $\exists$ a new uncommitted file in working directory
 | `git reset --mixed <ref>` | Moves to `<ref>` | Resets to match `<ref>` | Unchanged               | Changes between the working directory and `<ref>` become unstaged.<br><br>No staged changes here. | To unstage changes and make new commits.                                                                                  |
 | `git reset --hard <ref>`  | Moves to `<ref>` | Resets to match `<ref>` | Resets to match `<ref>` | Discards tracked staged and unstaged changes.                                                     | Completely discard uncommitted work to start afresh                                                                       |
 | `git reset [HEAD]`        | Stays at `HEAD`  | Resets to `HEAD`        | Unchanged               | Equivalent to `git reset --mixed HEAD`; usually unstages staged changes.                          | Unstage all currently staged changes while preserving working-directory changes, so files or hunks can be selected again. |
-
 - **Soft reset** $\textemdash$ moves the cumulative changes from all discarded commits into the staging area. Any *staged and unstaged changes* before the `reset` remain unchanged.
 	- as if we did the changes in discarded commits and staged but never committed them.
 	- both  staging area and working directory files are unchanged.
@@ -736,13 +791,22 @@ Resetting history can cause the local repo to **diverge** from its remote counte
 ```bash
 git push -f origin main
 ```
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 
 **Force push command (safer):** `git push --force-with-lease <remote-name> <branch-name>`
 - overwrites `remote` only if it has not changed since the last fetch (i.e. doesn't have new commits made by teammates).
 ```bash
 git push --force-with-lease origin main
 ```
-#### Resetting the reset
+#### Resetting the reset: `reflog`
+> [!note] `reflog` 
+> Reference log or `reflog` tracks the changes of a branch and other references, i.e. `HEAD`.
+> - used to look at how `HEAD` has transitioned over time.
+
 We can recover stuff using `reflog`, which tells us where `HEAD` was before.
 - git commits are read-only
 - orphaned commits are kept for 30 days (using `reflog`)
@@ -820,9 +884,14 @@ Git allows one to choose specific files and specific changes within those files 
 - able to separate unrelated changes and avoid committing unnecessary edits.
 
 This level of control is useful when:
-- fixing small, unrelated issue while working on another feature
-- only want to commit the final clean solution after various experiments
-- want commit history to have separation of concerns, even when edits touch the same files
+- *fixing small, unrelated issues* while working on another feature
+- only want to *commit the final clean solution* after various experiments
+- want commit history to have *separation of concerns*, even when edits touch the same files.
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### `add patch`
 Command that enables us to stage specific hunks by going through sort of a menu with all the hunks listed.
 ```bash
@@ -921,7 +990,6 @@ We can mark the commit to split with `edit`, then when the rebase pauses on it, 
 ```bash
 git rebase --continue
 ```
-
 #### Updating the last commit
 The last commit can be updated if we need to change something.
 
@@ -958,8 +1026,8 @@ IDEs support most development-related work within the same tool (hence they are 
 > We execute a set of **test cases** which specifies how to perform a given test.
 > 
 > *At a minimum* the test case specifies the **input** to the **software under test (SUT)** and the **expected behaviour**.
-> - input: load `longfile.html` in the `data` folder using an opened browser page.
-> - expected behaviour: scroll bar should be automatically enabled after loading said html file.
+> - *input:* load `longfile.html` in the `data` folder using an opened browser page.
+> - *expected behaviour:* scroll bar should be automatically enabled after loading said html file.
 > - test can can also contain unique id, description, objectives, classification and cleanup information.
 
 Test cases can be derived from the specification, reviewing similar existing systems or comparing to past behaviour of the SUT.
@@ -969,13 +1037,20 @@ Test cases can be derived from the specification, reviewing similar existing sys
 > - potential only because there could instead be an issue with the test case itself.
 
 > [!example] Some properties of software testing
-> - dynamic $\textemdash$ testing involves dynamically executing the software. not just static analysis
-> - finite, selected $\textemdash$ resource constraints mean that we can only test a finite number of scenarios and so we should choose which to test
-> - expected $\textemdash$ testing requires some knowledge of how the software is expected to behave.
+> - **dynamic** $\textemdash$ testing involves dynamically executing the software. not just static analysis
+> - **finite, selected** $\textemdash$ resource constraints mean that we can only test a finite number of scenarios and so we should choose which to test
+> - **expected** $\textemdash$ testing requires some knowledge of how the software is expected to behave.
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 ### 2.5b,c Regression and Automated Testing
 > [!note] Regression
-> A **regression** arises from modifications to a system, which may result in certain unintended and undesirable effects to said system.
+> A **regression** is an undesirable side-effect of modifications made to the code.
+> - i.e. when a bug fix breaks some other code.
+> - should be avoided, detected and fixed
 
 > [!note] Regression Testing
 > **Regression Testing** is the re-testing of software (and all of its components) to detect regressions (regardless of if they have been tested before).

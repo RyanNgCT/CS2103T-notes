@@ -45,8 +45,8 @@ Objects in OOP is an abstraction mechanism as it abstracts away lower-level deta
 - i.e. don't need to know implementation when interacting with the services provided by interfaces.
 ### 1.1d Encapsulation of Objects
 > [!note] Object Encapsulation
-> An **object** is an encapsulation of some data and related behaviour in two ways:
-> 1. **packaging** $\textemdash$ objects package data and related behaviour in one self-contained unit.
+> An **object** is an *encapsulation* of some data and related behaviour in two aspects:
+> 1. **packaging** $\textemdash$ objects package data and related behaviour in one self-contained unit $\implies$ packaging is an aspect of encapsulation
 > 2. **information hiding** $\textemdash$ data is usually hidden and only accessible via object's interface.
 
 Encapsulation has the connotation of **containing something**, *does not* have to do with abstraction (high versus low level).
@@ -1367,7 +1367,7 @@ We just need to modify the staged file and then add the new version to the stagi
 > Saving a snapshot of a repo is known as **committing** and the saved snapshot is called a **commit**.
 > - commits are constructed based on staging area
 #### Staging area
-The index / staging area is a complete record of the exact version of every tracked file that would be written into the next commit.
+The **index / staging area** is a complete record of the exact version of every tracked file that would be written into the next commit.
 - ⚠️ it is not a record of staged changes (or delta captured)
 
 Staging area is only empty of changes after a commit. Still contains record of **all tracked files**.
