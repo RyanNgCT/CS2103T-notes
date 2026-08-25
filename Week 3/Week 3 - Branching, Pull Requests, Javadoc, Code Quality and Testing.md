@@ -384,6 +384,8 @@ To remove branch, use the syntax:
 ```bash
 git branch -d <branch-name>
 ```
+
+## 3.1b Keeping Branches in Sync
 ### T7L1: Merging to Sync Branches
 > [!tip] Merging
 > Merging is the simplest way to synchronize branches.
@@ -456,6 +458,151 @@ git switch <dest-branch>
 
 git cherry-pick <SHA-value>
 ```
+
+## 3.1c Working with Remote Branches
+### T8L1: Pushing branches to a remote
+> [!tip] Pushing branches to a remote repo
+> Pushing a copy of local branches to the corresponding remote repo make those branches available remotely.
+> 
+> Pushing any other local branch to a remote works in the same way as pushing the default branch $\textemdash$ we just specify the target branch in question.
+
+By pushing another (local) branch to the remote repo, we set up a **new remote-tracking branch** corresponding to said local branch.
+- new remote tracking branch ref is also created.
+```bash
+git push <remote-name> -u <branch-name>
+```
+
+### T8L2: Pulling branches from a remote
+> [!tip] Pulling branches from a remote repo
+> Branches in a repo can be replicated with the local repo and maintained in sync with each other.
+#### Use case 1: working with branches already existed in remote repo when we cloned it
+Git checks out the **default branch** of the repo **by default**. The (local) default branch is tracking and corresponds to the default branch in the remote $\implies$ able to easily sync changes by pushing / pulling.
+
+Git also **fetches other branches** from the remote, but they are **not immediately available** as local branches (i.e. only visible as remote-tracking branches).
+- *remote-tracking branches* are *"read-only references"* to the state of branches on remote at the time of cloning. Need to make local copies of them to see the work done.
+- Can create a new local branch corresponding to the remote-tracking branch $\textemdash$ local branch should be configured to track the remote.
+
+**Listing all branches** (where `*` indicates the active branch)
+```bash
+git branch -a
+```
+
+**Creating a local copy of a remote branch** (and switching to it)
+- specifying the remote branch corresponding to the new local branch associates the two, enabling `push` and `pull` operations to be done w/o specifying the remote.
+- can also run `git switch <local-branch-name>` provided we have not fetched anything, the remote exists and the local branch does not exist.
+```bash
+# git switch -c <local-branch-name> <remote-tracking-branch>
+git switch -c track-sales origin/track-sales
+```
+
+#### Use case 2: working with branches added to remote repo after cloning
+Case where someone pushed a new branch to the remote.
+1. Simply fetch to update local repo with information about new branch
+2. Create a local branch corresponding to the new remote branch.
+
+```bash
+git pull
+
+git switch <local-branch-name>
+```
+
+Syncing the remote branch with the local branch (i.e. remote has new commits that local does not have).
+1. `pull` the changes on the remote branch down to the local branch
+2. if there are differences between local and remote's commits $\implies$ Git will try to *combine the two by creating a merge commit* by default (although the behaviour can be changed, to use rebasing for instance)
+### T8L3: Deleting branches from a remote
+Git can delete a branch in a remote repo by simply removing the reference to that branch from the remote.
+- **does not delete the branch from the local repo**, only *removes it on the remote*
+
+**Deleting a branch on remote**
+- can be reverted by re-pushing the branch with `-u` (provided we have the branch checked out locally)
+```bash
+git push origin --delete <branch-name>
+```
+
+- deleting a branch on a remote repo is possible without even checking it out locally. We just need to know its name.
+### T8L4: Renaming branches in a remote
+Git does not have a way to rename branches in place, instead we can create a new branch with the desired name and delete the old one.
+
+**Steps**
+- pull a local copy if not already present
+
+- rename local branch to new name
+```bash
+git branch -m <old-branch-name> <new-branch-name>
+```
+
+- pushing the remote (with set upstream)
+```bash
+git push <remote-name> -u <new-branch-name>
+```
+
+- deleting the old branch from the remote.
+```bash
+git push <remote-name> --delete <old-branch-name>
+```
+
+> [!tip] Renaming a branch on GitHub
+> GitHub allows renaming a branch, while Git does not. Even so, the local repo still needs to be updated to reflect this change.
+> - rename local branch
+> - fetch changes from the remoye
+> - set upstream to be the newly named branch
+> - update local cache pointer (re-sync it to the new `<remote-name>/HEAD` value)
+
+## 3.2 RCS: Creating Pull Requests
+
+### T9L1: Creating Pull Requests
+> [!note] Pull Request
+> A **Pull Request** (or PR) is a mechanism for contributing code to a remote repo (i.e. a request for the main author to pull proposed changes that one has written into their repo). It is a feature provided by RCS platforms like GitHub.
+> - the two repos **must have a shared history**
+
+Most common example is to send a PR from a fork to its upstream repo to request to "update the code".
+
+**Steps to create**
+1. Fork and clone a repo
+2. Commit some changes and push the repo to the remote fork.
+3. Go to the repo on GitHub (remote fork) and click `Pull requests` > `New pull request`.
+4. On the compare changes pane, ensure `base repo` is set to the upstream and the `head repo` is set to your own fork.
+	- able to select the branches that correspond to each other.
+5. Verify the proposed changes
+6. Submit the PR after entering a name and description
+	- can also create a draft pull request if the work is still a WIP.
+
+> [!example] Properties of PRs
+> 1. After submitting, the next step is PR review where members of the repo that received the PR.
+> 	- if they like the changes, can merge changes into the repo, which automatically closes the PR
+> 	- if they don't like the changes can close the PR to reject changes
+> 	- in most cases, they will add comments to the PR to suggest further changes $\implies$ get notification from GitHub as such.
+> <br>  
+> 2. One can update their PR while it is under review.
+>	- PR will update with new commits as long as we commit the code to the same branch as before and push it to one's remote fork.
+><br>
+> 3. Sending PRs on `main` is less common as compared with sending PRs on seperate branches.
+> 	- if we were to send two unrelated bugfixes, it would be more appropriate to have two separate PRs which can be reviewed, refined and then merged independently (on different branches)
+> 	- every change on `main` get mixed together in one branch (bad to have unrelated issues grouped together).
+> <br>
+> 4.  We can create PRs within the same repo (i.e. for different branches).
+
+#### Creating new PRs from other branches
+We can create another PR while one that we have is currently still under review by:
+- creating a new branch
+- adding the proposed changes to the branch and committing it
+- creating a new PR for that branch
+#### Resolving merge conflicts in PRs
+Occurs when the receiving branch of the upstream repo has been updated such that the PR code conflicts with the latest version of that branch. We can fix it by:
+1. Pulling the `main` branch from upstream repo to one's local repo.
+	```bash
+	git switch main
+	git pull upstream main    # not to be confused with fork remote
+	```
+2. In local repo, attempt a merge of the `main` branch into the PR branch to bring the new code present in `main` into the PR branch
+	```bash
+	git checkout <pr-branch-name>
+	git merge main
+	```
+
+3. The merge attempted will run into a merge conflict. Resolve the conflict manually and complete the merge.
+
+4. Push the PR branch to your fork $\implies$ merge conflict in the upstream's PR will go away automatically.
 
 ## 3.3 Automating the Build process
 > [!note] Integration
