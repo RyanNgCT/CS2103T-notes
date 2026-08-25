@@ -49,7 +49,7 @@ $$
 > 	- each stage has a well defined and measurable outcome $\textemdash$ easy to track and transparency is present (know exactly about current state)
 > 	- progress within a long stage, where overruns are common is harder to see
 
-> [!error] Disadvantages of waterfall model
+> [!fail] Disadvantages of waterfall model
 > 1. Real-world projects have problems which are *not always well-understood* (at the beginning)
 > 	- if users cannot state requirements accurately if they have not used a similar product previously
 > <br>
@@ -121,7 +121,7 @@ $$
 > [!success] Advantage of iterative model
 > - risk of overrunning the deadline is lower as compared with sequential model
 
-> [!error] Disadvantages of iterative model
+> [!fail] Disadvantages of iterative model
 > - higher wastage and overhead for intermediate efforts, not very efficient
 > 	- breadth first it the model with the most wastage (we throw away everything)
 
@@ -491,7 +491,7 @@ Revision control can follow one of two models $\textemdash$ centralized or distr
 > [!success] Advantage of Centralized RCS
 > One single source of truth.
 
-> [!error] Disadvantage of Centralized RCS
+> [!fail] Disadvantage of Centralized RCS
 > Central server is a single point of failure. Commits and history queries beyond the local copy are blocked if it is down.
 
 > [!note] Distributed RCS
@@ -505,7 +505,7 @@ Revision control can follow one of two models $\textemdash$ centralized or distr
 > - enables offline work, fast local operations and more flexible workflows
 > - supports multiple integration points (i.e. forks or alternative remotes) and use of checksums to ensure integrity.
 
-> [!error] Disadvantages of Distributed RCS
+> [!fail] Disadvantages of Distributed RCS
 > - more conceptual complexity (multiple repos, remotes and sync patterns)
 > - requirement to establish conventions for authoritative integration flow
 
