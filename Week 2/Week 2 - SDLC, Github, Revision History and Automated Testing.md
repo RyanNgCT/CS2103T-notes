@@ -958,11 +958,15 @@ Running `git commit` without arguments opens up the default text editor to enter
 > Do not rebase commits that one has already shared with others! (i.e. only commits that have not been pushed).
 
 When rebasing, we specify the bottommost commit in which we wish to have changes to have with the `-i` or `--interactive` flag.
+- commit reference should point to the commit *directly before* the one to be changed
 ```bash
 git rebase -i <commit-reference>
 ```
 
-Then when we edit the file, we specify the **earliest** commit at the **top** and the **latest** commit at the **bottom**. We can also perform actions like dropping commits with `drop`, renaming with `reword` and merging commits with `merge`.
+Then when we edit the file, we specify the **earliest** commit at the **top** and the **latest** commit at the **bottom**. 
+- `pick` is the default, meaning that the commit will not be changed
+
+We can also perform actions like dropping commits with `drop`, renaming with `reword` and merging commits with `merge`.
 
 An example:
 ```bash
@@ -975,7 +979,6 @@ Once we save and exit the file, we will be displayed with the message:
 ```bash
 Successfully rebased and updated refs/heads/main.
 ```
-
 #### Combining commits with `squash`*
 We can meld a commit into the commit right before it in the list using `squash`.
 - i.e. if `X: Incorrectly update Stuart.txt` had been an unfinished part of `C2: Add Stuart.txt` rather than a mistake, we can squash it into C2.
@@ -985,6 +988,8 @@ squash 8b9a36f X: Incorrectly update Stuart.txt
 pick 97a8c4a C3: Add Sheldon.txt
 reword 8ab6941 C4: Adddd Howard.txt
 ```
+> [!success] Advantage of interactive rebasing's squash
+> - preserves commit history in feature branch while allowing us to "tidy up" history in the `main` branch
 #### Splitting commits into smaller ones using `edit`*
 We can mark the commit to split with `edit`, then when the rebase pauses on it, we can undo the commit with `git [--mixed] reset HEAD~1` and restage the commit in smaller pieces before continuing to rebase with:
 ```bash

@@ -1299,11 +1299,16 @@ We can use Git to manage revision history of a specific folder $\textemdash$ pro
 
 ##### Repo Initialization
 ```bash
-$ git init .
+git init .
 ```
-1. Git recognizes this folder as a repository, which can help in tracking version history of files inside the folder
+1. Git recognizes this folder as a repository, which can help in tracking the **version history** of files inside the folder
 2. Git creates a hidden subfolder `.git` inside `things` folder (which is the local repo), which is used by Git to store repository metadata.
 
+*Alternative:* to initialize repo with branch `main`
+- note that branch only shows up in `git branch` when commit changes to it.
+```bash
+git init -b main
+```
 
 > [!warning] Remark: working directory
 > The **working directory contains the current versions of all checked-out files**, including:
@@ -1313,9 +1318,9 @@ $ git init .
 >- files whose current changes have been staged
 ##### Repo Removal
 ```bash
-$ git status       # check repo present
-$ git rm -rf .git  # remove tracking folder
-$ git status       # error message as not tracking alr
+git status       # check repo present
+git rm -rf .git  # remove tracking folder
+git status       # error message as not tracking alr
 ```
 
 ### T1L4: Specifying what to include in a Snapshot

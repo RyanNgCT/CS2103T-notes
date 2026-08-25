@@ -41,10 +41,10 @@ When switching branches, Git updates the staging area and working directory to m
 #### Behaviour of branches
 | Step                            | Diagram                                      | Description                                                                                                                                                                                                                                                                                           |
 | ------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **1. Repo Initialization**      | ![T6L1-Step1\|400](../assets/T6L1-Step1.png) | Git has a `HEAD` ref pointing to a branch ref, which is:<br>- `master`: Git's default name for initial branch<br>- `main`: Git's other more popular default branch name (default for GitMastery)<br><br>We have a branch with **no commits on it**.                                                   |
+| **1. Repo Initialization**      | ![T6L1-Step1\|400](../assets/T6L1-Step1.png) | Git has a `HEAD` ref pointing to a branch ref, which is:<br>- `master`: Git's default name for initial branch<br>- `main`: Git's other more popular default branch name (default for GitMastery)<br><br>⚠️ When we have a branch with **no commits on it**, there is **no branch ref** created yet.   |
 | **2. Create first commit**      | ![T6L1-Step2\|400](../assets/T6L1-Step2.png) | `main` branch ref points to the commit `a`, making it the tip of main<br><br>`HEAD` points to `main` which points to `a` as a result.                                                                                                                                                                 |
 | **3. Add new commit**           | ![T6L1-Step3\|500](../assets/T6L1-Step3.png) | 1. new commit `b` uses the commit that `HEAD` points to as its parent (i.e. commit `a`).<br><br><br>2. branch ref that `HEAD` points to moves to the new commit (i.e. `b`)<br>- `main` branch ref moves to `b`<br>- `HEAD` continues to point to `main`, and so `main` is still the **active branch** |
-| **4. Add new branch**           | ![T6L1-Step4\|400](../assets/T6L1-Step4.png) | Git **adds a branch ref** pointing to a commit (default to tip of current branch, unless specified otherwise).<br>- adds `fix1` branch ref<br>- `fix1` points to the same commit as `main` (i.e. commit `c`)                                                                                          |
+| **4. Add new branch**           | ![T6L1-Step4\|400](../assets/T6L1-Step4.png) | Git **adds a branch ref** pointing to a commit (default to tip of current branch, unless specified otherwise).<br>- adds `fix1` branch ref<br>- `fix1` points to the same commit as `main` (i.e. commit `c`)<br>- can use `git branch` or `git switch` depending on our use case.                     |
 | **5. Switched to new branch**   | ![T6L1-Step5\|400](../assets/T6L1-Step5.png) | We need to make the new branch active by switching to it, so that `HEAD` points to the new branch ref (i.e. `fix1`).<br>- `fix1` is now active after the switch                                                                                                                                       |
 | **6. New commit on new branch** | ![T6L1-Step6\|400](../assets/T6L1-Step6.png) | When we add new commit `d1` to `fix1` branch, the `fix1`ref is moved and along with it, since `HEAD` points to `fix1`, it moves along as well.<br><br>`main` branch ref remains as it was.                                                                                                            |
 #### Adding and switching
@@ -171,7 +171,7 @@ This compares the two branches' states immediately before the merge: `HEAD^1` is
 >   
 > ![fast-fwd-merge](../assets/fast-fwd-merge.png)
 
-> [!error] Disadvantage of fast-forward
+> [!fail] Disadvantage of fast-forward
 >  Revision graph **does not show** when the source branch was merged into the destination (or current) branch as there was no merge commit made.
 >  - makes revision history *harder* to understand.
 ##### Forcing Git to create commit
@@ -265,7 +265,7 @@ git branch -m <current-name> <new-name>
 Branch names can contain: *lowercase letters, numbers, forward slashes, dashes, underscores and dots*.
 - try to **avoid uppercase letters** for consistency.
 - forward slashes in prefixes can create a new folder (but not in Git), as some tools treat it as a path $\implies$ allows for grouping of related branches.
-	- i.e. happens in Sourcetree
+	- i.e. happens in SourceTree
 
 Common branch naming convention is to prefix branch names with `<category>/`, i.e.
 - `feature/login-form`: login form feature, which can correspond to `origin/feature/login-form` as its remote-tracking branch
@@ -273,7 +273,189 @@ Common branch naming convention is to prefix branch names with `<category>/`, i.
 - `hotfix/payment-crash`: for urgent production fixes
 - `release/2.0`: for preparing a release
 - `experiment/ai-chatbot`: experimental features
+### T6L5: Deleting Branches
+> [!note] Deleting Branches
+> **Deleting** a branch deletes the corresponding branch reference from revision history, but not the commits.
 
+> [!tip] Deleted Branch consequences
+> Impact of the loss of branch ref depends on whether the branch has been merged.
+> - ***merged:*** commits of branch remain in history and only the branch ref is lost.
+> 	- some prefer to delete branches after merging them to reduce clutter.
+> <br>
+> - ***unmerged:*** loss of the branch ref can render some commits unreachable (still recoverable or reachable if commit ID is known)
+> 	- if commit SHA is known, still can recover for some period
+> 	- commits that are lost are at risk of being lost eventually
+#### Unreachable commits
+![deleting-branches|450](../assets/deleting-branches.png)
+
+> [!note] Reachability
+> A commit is considered **reachable** if one get get to it by starting at a branch, tag or other ref and walking backwards through parent commits.
+> - reachable if the normal state for commits.
+> 
+> A commit is considered **unreachable** if no branch, tag or ref in the repo can be used as a starting point to reach it.
+> - occurs when we (a) delete a branch or (b) rewrite history with `reset` or `rebase` which leaves some commits as **orphaned** or **dangling**
+>   
+> Unreachable commits are kept for a period of at least 30 days before they are garbage-collected and lost for good.
+
+Branches can be deleted using the following commands
+- normal deletion `-d` (for merged branches)
+```bash
+git branch -d <branch-name>
+```
+
+- forced deletion `-D` (for unmerged branches): commit history will be "gone" as well.
+```bash
+git branch -D <branch-name>
+```
+
+To show changes of unreachable commits, use:
+```bash
+git show <SHA-value>
+```
+
+### T6L6: Working on multiple branches with Worktrees
+#### Motivation and Use cases
+ - switching between branches can alter the working directory, so there is a need for worktrees.
+	 - otherwise, we will need to keep stashing things or commit changes (which make history rather messy)
+
+ - coordinating multiple AI agents to work on different tasks in parallel, with each agent working on its own branch.
+
+> [!note] Git Worktree
+> **Git Worktree** allows one to *create additional working directories* (i.e. have multiple of such working directories) in the same local repository.
+> 
+> Worktrees are lightweight and share the same underlying repo data, which makes it easy to bring changes from one worktree to another.
+#### Differences in terminology
+Working directory is a folder on local machine containing local repo files. 
+- it is a filesystem idea
+- typically, `.git` directory lives in the top-level working directory and contains repo metadata.
+
+Working tree is Git's view of checked out project files in the working directory, excluding Git's metadata.
+- Git compares the working tree with the staging area and `HEAD` to determine modifications
+
+Worktree is a working directory managed by Git's worktree feature of managing linked working directories.
+#### Worktrees
+Local repos start with one worktree checked out in a single working directory.
+- files in the working directory is updated when we switch branches
+
+> [!note] Linked worktree
+> A **linked worktree** is an additional checkout connected to the same local repo and has its own working directory, staging area and current `HEAD` ref, while sharing the same repo data.
+
+> [!example] Properties of worktrees
+> - Each worktree can be on a different branch as each have its own `HEAD`.
+> 
+> - Changes made to one worktree **don't appear as uncommitted changes** on other worktrees (can verify using `git status --short`).
+> 
+> - Commits and branch refs updated worktree are immediately visible in all other worktrees using commands like `git log --all`, but each worktree's checked out files remain separate.
+>   
+> - worktrees can be located anywhere in the filesystem. A common convention is to created it in the same parent directory as the original working directory and name it as `<project name><branch name>`
+
+Git generally allows a branch to be checked out in only one worktree at a time to prevent independent worktrees from moving the same branch ref.
+
+We cannot switch back to a branch on another worktree.
+#### Adding and remove worktrees
+###### Adding
+- by default, the current `HEAD` ref is the start of the new worktree
+```bash
+git worktree add -b <new-worktree-name> <path-to-worktree>
+```
+
+- to create a worktree starting from a commit on a tip of a branch:
+```bash
+git worktree add -b <new-worktree-name> <path-to-worktree> <branch-name>
+```
+
+###### Listing
+To display all current worktrees attached to the repo:
+```bash
+git worktree list
+```
+
+###### Deleting
+- By default, Git refuses to remove worktrees with uncommitted changes, so we can **add the `--force` option** to **remove worktrees with uncommitted changes**.
+- remove command deletes the folder where the worktree is situated, but **does not delete the branch**
+- ⚠️ If we deleted a worktree folder manually without using `git worktree remove` (i.e. using `rm -rf`), then Git may keep a style entry until we run `git worktree prune`.
+```bash
+git worktree remove <worktree-name>
+
+git worktree remove <worktree-name> --force
+```
+
+To remove branch, use the syntax:
+```bash
+git branch -d <branch-name>
+```
+### T7L1: Merging to Sync Branches
+> [!tip] Merging
+> Merging is the simplest way to synchronize branches.
+> - can periodically merge `main` into feature branches to keep in sync with the changes introduced in `main`
+> ![merge-to-sync](../assets/merge-to-sync.png)
+
+```bash
+<merged other branches into main>
+...
+git switch feature
+git merge main
+```
+### T7L2: Rebasing to Sync Branches
+> [!tip] Rebasing
+> **Rebasing** is another way to synchronize one branch with another, while keeping the history cleaner and more linear.
+> - moves the entire sequence of commits from one branch to the tip of the other *instead of creating a new merge commit*
+> - useful when we want to update the feature branches with latest changes from a `main` branch with less clutter
+>   
+>   ![rebase-to-sync](../assets/rebase-to-sync.png)
+
+Changes from the `main` branch are more visible to the `feature` branch.
+- after the rebase, the commits from `feature` branch have new SHA values (i.e. `f1` $\neq$ `f1a` and `f2` $\neq$ `f2a`).
+
+> [!warning] Remark: Don't rebase published branches
+> We should **avoid** rebasing branches that are **already published** that others may be using because it can rewrite published history and cause confusion and conflicts.
+
+> To rebase a `<src-branch>` (i.e. `feature`) onto a `<dst-branch>` (i.e. `main`), run
+> ```bash
+> # git switch <src-branch>
+> git switch feature
+> 
+> # git rebase <dst-branch>
+> git rebase main
+> ```
+> or
+> ```bash
+> # git rebase <dst-branch> <src-branch>
+> git rebase main feature
+> ```
+
+Then the resultant output is as follows.
+```bash
+gloga
+* 806526d (HEAD -> feature) f2: continue feature
+* ee857ce f1: start feature
+* 9140464 (main) m2: fix a bug
+* dd801c1 m1: initial commit
+```
+
+> [!warning] Remark: conflict on rebase
+> If Git cannot automatically combine a replayed commit, i.e. $\exists$ a conflict, then it pauses the rebase and marks the conflict in the files, similar to a merge conflict. 
+> - Resolve the conflict
+> - Stage the filles using `git add`
+> - Run `git rebase --continue` to resume (or `--abort` to return `feature` branch to its pre-rebased state $\implies$ esp. if too messy then we might want to try a merge instead)
+
+### T7L3: Copying specific commits
+> [!note] Cherry-picking
+> **Cherry-picking** is a Git operation that copies a specific commit from one branch to another. It is another way to synchronize branches by applying specific commits from one branch onto another.
+> - creates new commits on the branch with the *same changes* but ***different SHA values***.
+> ![cherry-pick-to-sync](../assets/cherry-pick-to-sync.png)
+
+> [!success] Advantages of cherry-picking
+> - more granularity in picking individual commits and apply just those one at a time.
+> - useful for bringing over a bug fix / small feature from one branch to another.
+
+Cherry-picking can result in conflicts (i.e. changes from the cherry-picked commit conflict with other commits on receiving branch).
+
+```bash
+git switch <dest-branch>
+
+git cherry-pick <SHA-value>
+```
 
 ## 3.3 Automating the Build process
 > [!note] Integration
@@ -786,11 +968,12 @@ We want to catch bugs in the code
 ### 3.7e Stubs
 > [!tip] Motivation for Stubs
 > A proper unit test requires the unit to be tested in isolation such that bugs in dependencies cannot influence the test.
+> - use test doubles to shield the unit being tested from classes they depend on and external 3rd party libraries.
 > 
 > **Stubs** can be used to isolate the SUT from its dependencies.
 
 > [!note] Stubs
-> A **stub** has the same interface as the component it replaces but it has a implementation so *simple that is unlikely to have bugs*.
+> A **stub** (*is a type of test double that*) has the same interface as the component it replaces but it has a implementation so *simple that is unlikely to have bugs*.
 > 
 > The stub mimics the responses of the component for a limited set of predefined inputs (and not respond to others), which are  hard-coded in the stub rather than computed or retrieved from elsewhere.
 
@@ -811,7 +994,7 @@ class DatabaseStorage implements Storage {
 ```
 
 - `StorageStub` has the same interface (i.e. `Storage`) as `DatabaseStorage`
-- preconfigured with hardcoded response
+- preconfigured with hardcoded response for certain method calls
 ```java
 class StorageStub implements Storage {
 
