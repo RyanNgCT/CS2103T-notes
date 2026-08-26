@@ -568,20 +568,19 @@ Most common example is to send a PR from a fork to its upstream repo to request 
 	- can also create a draft pull request if the work is still a WIP.
 
 > [!example] Properties of PRs
-> 1. After submitting, the next step is PR review where members of the repo that received the PR.
+> 1. After submitting, the next step is **PR review** where members of the repo that received the PR.
 > 	- if they like the changes, can merge changes into the repo, which automatically closes the PR
 > 	- if they don't like the changes can close the PR to reject changes
 > 	- in most cases, they will add comments to the PR to suggest further changes $\implies$ get notification from GitHub as such.
 > <br>  
-> 2. One can update their PR while it is under review.
+> 2. One can **update their PR** while it is under review.
 >	- PR will update with new commits as long as we commit the code to the same branch as before and push it to one's remote fork.
 ><br>
-> 3. Sending PRs on `main` is less common as compared with sending PRs on seperate branches.
-> 	- if we were to send two unrelated bugfixes, it would be more appropriate to have two separate PRs which can be reviewed, refined and then merged independently (on different branches)
+> 3. Sending PRs on `main` is less common as compared with **sending PRs on seperate branches**.
+> 	- if we were to send two unrelated bugfixes, it would be more appropriate to have two separate PRs which can be reviewed, refined and then merged independently (on different branches) $\implies$ is the preferred method.
 > 	- every change on `main` get mixed together in one branch (bad to have unrelated issues grouped together).
 > <br>
 > 4.  We can create PRs within the same repo (i.e. for different branches).
-
 #### Creating new PRs from other branches
 We can create another PR while one that we have is currently still under review by:
 - creating a new branch
@@ -603,6 +602,48 @@ Occurs when the receiving branch of the upstream repo has been updated such that
 3. The merge attempted will run into a merge conflict. Resolve the conflict manually and complete the merge.
 
 4. Push the PR branch to your fork $\implies$ merge conflict in the upstream's PR will go away automatically.
+
+### T9L2: Reviewing Pull Requests
+> [!tip] Reviewing Pull Requests
+> **Reviewing Pull Requests** is *another way to contribute* to a GitHub project. PR Reviews are a collaborative process where project members examine and provide feedback on PRs submitted to a remote repo.
+> - *review-refine-update*: reviewers may suggest improvements or identify issues, prompting the submitter to refine and update their code in the PR (goes through several cycles of this)
+> - once all feedback is address and the code meets the team's expectations, the PR is merged to make the changes part of the official codebase.
+#### Steps
+1. Locate the PR
+2. Read the PR description
+3. Click on the `Files changed` tab to see the diff view
+4. Add review comments (hover over lines and click on the `+` icon appearing on the left margin)
+	- best to phrase comments as questions
+	- feel free to ask for more info from the author
+	- can suggest alternatives for the author to consider
+
+5. Submit the review
+	- use `Review Changes` button to add a review summary
+	- Choose the appropriate radio (i.e. `Approve`, `Comment` or `Request Changes`).
+
+### T9L3: Merging Pull Requests
+> [!note] Merging Pull Requests
+> **Merging a PR** is performing a merge on a remote repository (somewhat similar to what happens for a local repo). A project member with the appropriate level of access to the remote repo can merge a PR.
+#### Steps
+1. Locate the PR
+2. Click on the `Conversation` tab and scroll to the bottom. There will be a panel containing the PR status summary.
+3. If the PR is not mergeable in the current state, then `Merge pull request` will not be *green*.
+	- **PR code is out of date** (indicated by *this branch is out-of-date with the base branch*)
+		- if PR author has allowed reviewer to update the PR and reviewer has sufficient permissions, then he can update using the `Update branch` button.
+		- if not available, then post a message in the PR requesting for the PR author to update the PR (i.e. pull branch + merge into own PR branch)
+
+	- **There are merge conflicts** (indicated by *this branch has conflicts that must be resolved*)
+		- PR code conflicts with the `main` branch of the repo
+		- If conflicts are simple, GitHub may allow one to resolve conflicts using web interface
+		- If not, post a message in the PR requesting the author to update the PR and resolve them.
+
+4. Merge the PR by clicking on `Merge pull request`, followed by `Confirm merge`
+	- output should be a "Pull request successfully merged and closed" message.
+	- can choose between the three merging options (though creating a new merge commit is recommended for beginners)
+
+> [!warning] Remark
+> After a PR is merged, we need to **sync other related repos**. Merging a PR only updates the upstream remote repository where it was merged.
+> - PR author and other repo members need to pull the merged code from upstream to local repos and then push it to their (remote) forks to sync them.
 
 ## 3.3 Automating the Build process
 > [!note] Integration
