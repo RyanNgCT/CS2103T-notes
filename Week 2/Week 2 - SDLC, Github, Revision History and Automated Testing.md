@@ -788,12 +788,13 @@ Resetting history can cause the local repo to **diverge** from its remote counte
 | `git push --force origin main`            | Overwrites the remote branch                                          | Unsafe; may discard other people’s commits |
 | `git push --force-with-lease origin main` | Force-pushes only if the remote branch is still at the expected state | Safer, but still rewrites remote history   |
 **Force push command (unsafe):**  `git push --force <remote-name> <branch-name>` or with `-f` flag
+- ⚠️ force push is required when we need to **change the history** (i.e. for a squash commit)
 ```bash
 git push -f origin main
 ```
 $$
 \begin{align}
-\\\\\\
+\\\\
 \end{align}
 $$
 

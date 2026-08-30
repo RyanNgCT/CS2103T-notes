@@ -21,7 +21,7 @@
 
 > [!example] Properties of branches
 > 1. All commits **reachable from the branch ref** are considered to be **part of the branch**.
-> 	- reachability depends on each commits parent link (i.e. `c`, `b`, and `a` are on `main` and `f1`, `e1`, `d1`, `c`, `b`, and `a` are on `fix1`
+> 	- reachability depends on *each commits parent link* or the **parent pointer** (i.e. `c`, `b`, and `a` are on `main` and `f1`, `e1`, `d1`, `c`, `b`, and `a` are on `fix1`
 > 	  ![parts-of-branch|350](../assets/parts-of-branch.png)
 > <br>
 > 2. *Start of a branch*: A branch technically does not have a start point since it can start from any of its commits (since all commits are reachable by a branch ref). However, we often call the **point that a branch diverges from another** to be the **start point**.
@@ -277,6 +277,9 @@ Common branch naming convention is to prefix branch names with `<category>/`, i.
 > [!note] Deleting Branches
 > **Deleting** a branch deletes the corresponding branch reference from revision history, but not the commits.
 
+> [!warning] Remark
+> Deleting branches only remove the branch tracking pointer, all the commits are still there.
+
 > [!tip] Deleted Branch consequences
 > Impact of the loss of branch ref depends on whether the branch has been merged.
 > - ***merged:*** commits of branch remain in history and only the branch ref is lost.
@@ -319,6 +322,8 @@ git show <SHA-value>
 	 - otherwise, we will need to keep stashing things or commit changes (which make history rather messy)
 
  - coordinating multiple AI agents to work on different tasks in parallel, with each agent working on its own branch.
+
+Instead of using worktrees, we can clone the repo separately and get AI and oneself to work on different branches.
 
 > [!note] Git Worktree
 > **Git Worktree** allows one to *create additional working directories* (i.e. have multiple of such working directories) in the same local repository.
@@ -602,7 +607,9 @@ Occurs when the receiving branch of the upstream repo has been updated such that
 3. The merge attempted will run into a merge conflict. Resolve the conflict manually and complete the merge.
 
 4. Push the PR branch to your fork $\implies$ merge conflict in the upstream's PR will go away automatically.
-
+#### Patches
+A file detailing changes (a changelog) that one can use to propose changes before Pull Requests were popularised.
+- patches are alternatives to pull requests that Git can create
 ### T9L2: Reviewing Pull Requests
 > [!tip] Reviewing Pull Requests
 > **Reviewing Pull Requests** is *another way to contribute* to a GitHub project. PR Reviews are a collaborative process where project members examine and provide feedback on PRs submitted to a remote repo.
@@ -645,7 +652,7 @@ Occurs when the receiving branch of the upstream repo has been updated such that
 > After a PR is merged, we need to **sync other related repos**. Merging a PR only updates the upstream remote repository where it was merged.
 > - PR author and other repo members need to pull the merged code from upstream to local repos and then push it to their (remote) forks to sync them.
 
-## 3.3 Automating the Build process
+## 3.3 Automating the build process
 > [!note] Integration
 > **Integration** is combining parts of a software product to form a whole one.
 > - one of the most troublesome tasks and rarely goes smoothly.
@@ -666,9 +673,7 @@ Occurs when the receiving branch of the upstream repo has been updated such that
 > 
 > Some build tools also serve as dependency management tools.
 > - dependency management is important  part of build automationsince software often depends on 3rd party libraries which constantly have new versions.
-> 
 
-==Insert Gradle Tutorial==
 
 > [!note] Continuous Integration
 > **Continuous Integration** is an extreme application of build automation, where integration, building and testing occur *automatically after each code change*.
@@ -676,6 +681,28 @@ Occurs when the receiving branch of the upstream repo has been updated such that
 > [!note] Continuous Deployment
 > **Continuous Deployment** is a natural extension of CI, where changes are not only integrated continuously, but also deployed to end-users at the same time.
 > - CI/CD tools: Travis, Jenkins, Appveyor, CircleCI, GitHub Actions
+#### Gradle
+Gradle is a **build automation tool** used to automate build processes and a **dependency manager** used to manage external dependencies as well.
+
+> [!example] Gradle Components
+> We use the build file `build.gradle` to describe how Gradle should behave for a project by using the following three mechanisms.
+> 1. **Plugins** which extend the functionality of Gradle (i.e. `java` plugin adds support for Java projects).
+> 2. **Tasks** are reusable block of logic (i.e. task `clean` to delete the project build directory)
+> 	- tasks can be composed of subtasks or dependent on other tasks
+> 3. **Properties** can change the behaviour of tasks.
+> 	- i.e. using `application` plugin requesires the `mainClass` property to tell Gradle which class is the program's entry point
+> 	- Gradle favours convention over configuration (*design paradigm*)  $\implies$ not much config required once you follow the recommended directory structure.
+
+- Projects require an existing JDK on the system to run Gradle builds.
+##### `build.gradle`
+- JUnit Jupiter engine is required to run JUnit tests.
+- adding new dependencies with  `Alt+Insert` or use code completion (need to be reloaded to apply changes)
+##### Gradle Source Sets
+- are where sources live (i.e. Java has one called source main Java)
+##### Gradle wrapper
+- Gradle `wrapper`folder is used by IntelliJ when creating projects
+- consists of `gradle/`,`gradlew` and `gradlew.bat`
+- `settings.gradle` state which modules make up the Gradle project
 
 ## 3.4 JavaDoc, file I/O, packages and JARs
 ### 3.4a,b JavaDoc
@@ -790,7 +817,7 @@ public class FileReadingDemo {
 We can use a `java.io.FileWriter` object to write to a file.
 - `writeToFile()` uses `FileWriter` object to perform write operations on a file.
 	- ⚠️ write operation overrides whatever file contents there are.
-- `appendToFile()` uses uses `FileWriter` object to append additional contents to the file
+- `appendToFile()` uses the `FileWriter` object to append additional contents to the file
 - the `close()` method is invoked for the write operation to be completed.
 ```java
 import java.io.FileWriter;
