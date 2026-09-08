@@ -68,3 +68,6 @@ Square brackets indicate a collection of objects (i.e. array, list etc.)
 
 Association labels $\textemdash$ to describe the association
 
+
+Get AI to detect stuff that linters do not detect.
+

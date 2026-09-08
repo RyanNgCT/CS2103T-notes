@@ -15,8 +15,11 @@ Identification of requirements is often ***not easy*** as stakeholders may not b
 - aware of their precise needs
 - able to communicate requirements correctly
 - willing to spend effort to identify requirements.
+In more situations, we get it wrong rather than right.
 
 Stakeholders can include users (of the application), sponsors, developers, interest groups and government agencies etc.
+
+Two aspects we need to address $\textemdash$ establishing and specifying requirements.
 
 > [!example] Requirement Types
 > 1. **Functional requirements** specify what the system should do.
@@ -26,7 +29,7 @@ Stakeholders can include users (of the application), sponsors, developers, inter
 > 	- consists of ***data requirements*** (i.e. size, data volatility, persistence), ***environmental requirements*** (i.e. technical env which system would operate in or need to be compatible with), ***performance, security, usability, interoperability, maintainability, compliance with regulations*** etc.
 > 	- i.e. search should return results within *two seconds*.
 
-It is always better to clarify requirements than assume.
+It is always **better to clarify requirements** than assume.
 ### Non-Functional Requirements (NFRs)
 ##### Examples
 1. Business or domain rules $\textemdash$ size of the minefield cannot be $\lt 5$
@@ -37,8 +40,8 @@ It is always better to clarify requirements than assume.
 
 > [!warning] Remark: Extra effort in identifying NFRs
 > **Extra effort** needs to be spent identifying NFRs because:
-> - they are easy to miss (stakeholders may prioritize functional requirements).
-> - they may be critical to the success of the software (i.e. application with good functionality but is too laggy is unlikely to succeed).
+> - they are ***easy to miss*** (stakeholders may prioritize functional requirements).
+> - they may be ***critical to the success of the software*** (i.e. application with good functionality but is too laggy is unlikely to succeed).
 ### Prioritizing Requirements
 Requirements can be prioritized based of **urgency and importance.**
 - need to keep in mind constraints in schedule (time), budget (money), staff (human) and quality goals.
@@ -68,7 +71,6 @@ For a set of well-defined *requirements*, they should **together** be:
 - consistent
 - non-redundant
 - complete
-
 ### Changing Requirements
 Requirements are bound to keep changing while the product is being built because:
 - stakeholders work out what they want by **seeing something concrete** (i.e. describe what they like and don't want in a feature).
@@ -177,11 +179,12 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 1. The `{benefit}` can be omitted if it is obvious, but it is recommended to confirm that there is a concrete benefit even if omitted.
 <br>
 2. Can **add more characteristics** to the `{user role}` (i.e. **adjectives**) to *provide more context* to the user story.
+	- helps to categorize various user groups.
 	- As a ==forgetful== user, I can view a password hint, so that I can recall my password.
 	- As an ==expert== user, I can tweak the underlying formatting tags of the document, so that I can format the document exactly as I need.
 <br>
 3. Stories can be written at **different levels**.
-	- Epics (or themes) are high-level user stories that cover bigger functionality that can be broken down into multiple user stories f a normal size.
+	- **Epics** (or ***themes***) are **high-level user stories** that cover bigger functionality that can be broken down into multiple user stories f a normal size.
 
 	```
 	As a lecturer, I can monitor student participation levels
@@ -207,7 +210,7 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 > [!warning] Other useful info for user stories
 > - **Priority**: how important the user story is.
 > - **Size**: estimated effort to implement the user story.
-> - **Urgency** of features.
+> - **Urgency** of features (scheduling).
 
 #### Using User Stories
 1. User stories capture user requirements in a way convenient for **scoping** (i.e. features to include in product), **estimation** (of effort per feature) and **scheduling** (of when to deliver features).
@@ -232,9 +235,9 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 3. Define the **problem scope**
 	- decide the exact problem being solved from the target user
 	- also state related problems that the solution would not solve to clarify the scope.
-	- *i.e.* ProductX helps Jean to track her school contacts. It does not cover communicating with other contacts.
+	- *i.e.* `ProductX` helps Jean to track her school contacts. It does not cover communicating with other contacts.
 
-4. List scenarios to form a narrative.
+4. List **scenarios** to form a narrative.
 	- think of various scenarios where target user is likely to go through while using the app (chronologically, where possible).
 	- creating scenarios of 1st, 2nd, $\ldots$ , 10th, $\ldots$ , 100th use etc. (from being a complete novice to a frequent or expert user).
 
@@ -246,7 +249,6 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 > - don't be **hasty to discard** *unusual user stories* as they may become a USP
 > - don't go into too much **details** (which can be worked out later)
 > - don't discuss **implementation details** or if it is **feasible** to implement
-
 ### Feature Lists
 > [!note] Feature Lists
 > Feature lists are a list of features of a product *grouped according to some criteria* such as aspect, priority and order of delivery.
@@ -276,98 +278,349 @@ Glossary can be useful to
 Used to capture requires that don't fit in the rest of the gathering types.
 - most non-functional requirements (NFRs) fall under here.
 ## 5.4 Code Quality
+
 > [!tip] Readability 
 > **Readability** is one of the most important dimensions of code quality, aside from others like run-time efficiency, security and robustness. It is crucial because any non-trivial software needs to be read, understood and modified by other future developers later on.
 > 
 > Readability is subjective and opinion-based.
 ### Basic Rules
-1. **Avoid long methods** $\textemdash$ which often contain too much info, so it is hard for reader to process it
-	- limit method bodies to 30 Lines of Code.
 
-2. **Avoid deep nesting** $\textemdash$ it is harder to keep track of logic the more nesting there is
-	- avoid the arrowhead style of code
-	- use `else if`s instead where necessary
+#### 1. Keep methods short
+- Aim for method bodies of **30 Lines of Code (LOC) or fewer**.
+- Long methods often handle too many responsibilities, making them harder to read and maintain.
+- Extract helper methods for distinct tasks.
 
-	![arrowhead-style-code|280](../assets/arrowhead-style-code.png)
+#### 2. Avoid deep nesting
+- Avoid deeply nested conditional logic and the “arrowhead” style.
+- Use guard clauses, early returns, and `else if` statements where they make the flow clearer.
 
-3. **Avoid complicated expressions**, especially those with many negations and nested parentheses.
-	- if we need to evaluate complex expressions, use multiple steps and intermediate values
-	- one's brain has a limited size or one has a context window as well $\implies$ attempt to simplify code to make it easier to understand (summary of what Edgar Dijkstra said).
+![arrowhead-style-code|300](../assets/arrowhead-style-code.png)
 
-	```java
-	// turn
-	return ((length < MAX_LENGTH) || (previousSize != length))
-	```
-	
-	```java
-	// into
-	boolean isWithinSizeLimit = length < MAX_LENGTH;
-	boolean isSameSize = previousSize != length;
-	
-	return isWithinLimit || isSameSize
-	```
+#### 3. Simplify complicated expressions
+- Avoid expressions with many negations or nested parentheses.
+- Break complex conditions into intermediate variables with meaningful names.
 
-4. **Avoid magic numbers and literals**  $\textemdash$ instead define these as **named constants** (which gives it a more meaningful name)
-	- magic literals don't explain the meaning of the value stored within them.
-	- don't necessarily need to replace every single literal with a constant
-	- if magic numbers are defined as a *named constant*, it reduces the risk for typos and places required updates only in a single place.
+```java
+// Less clear
+return ((length < MAX_LENGTH) || (previousSize != length));
+```
 
-	```java
-	static final double PI = 3.14236;
-	static final int MAX_SIZE = 10;
-	
-	public double someMethod() {
-		// stuff
-		return PI;
-	}
-	
-	public int someOtherMethod() {
-		// some other stuff
-		return MAX_SIZE - 1;
-	}
-	```
+```java
+// Clearer to break them up
+boolean isWithinSizeLimit = length < MAX_LENGTH;
+boolean hasSizeChanged = previousSize != length;
 
-5. **Make the code obvious,** even if the language syntax allows it to be implicit.
-	- use explicit type conversions instead of implicit type conversions
-	- use parentheses to show groupings even when they can be skipped
-	- use enumerations when a certain value can take only a small number of finite values, instead of using integer values `0`, `1` and `2`.
+return isWithinSizeLimit || hasSizeChanged;
+```
+
+#### 4. Replace meaningful literals with named constants
+- Avoid magic numbers and literals whose purpose is unclear.
+- Use named constants for values with a specific meaning or values used in multiple places.
+- Do not replace every literal unnecessarily; simple values such as `0` and `1` may be clear in context.
+
+```java
+private static final double PI = 3.14236;
+private static final int MAX_SIZE = 10;
+```
+
+#### 5. Make intent explicit
+- Prefer obvious code over implicit code.
+- Use explicit type conversions when clarity benefits.
+- Add parentheses to show intended grouping where useful.
+- Use enums for a small, fixed set of possible values instead of integers such as `0`, `1`, and `2`.
 
 ### Intermediate Rules
-1. **Structure the code logically**, such that it reads like a story.
-	- use classes, methods, indentations and line spacing in code to logically group segments of code.
-	- Sometimes, while correctness of code does not depend on code placement (and order), it may affect the clarity and readability of code.
+#### 1. Structure code like a story
+- Group related statements, methods, and classes logically.
+- Use spacing and ordering to show the stages of a task.
+- Put high-level flow first and delegate details to helper methods.
+
+#### 2. Do not trip up the reader
+Avoid unnecessary confusion such as:
+- Unused parameters
+- Similar concepts represented inconsistently
+- Multiple statements on one line
+- Assigning a value and changing it before using it
+
+#### 3. Keep it simple, stupid
+- Choose the simplest solution that meets the requirements.
+- Avoid clever code that is difficult to understand or debug.
+- Do not add complexity without a clear benefit.
+
+> _Kiang tio ho, mai gei kiang_
+#### 4. Avoid premature optimisation
+Premature optimization has several drawbacks:
+1. **may not know** which parts are the **actual performance bottlenecks**, because the code can undergo transformations before it becomes an exexcutable $\implies$ should ideally use profiler tools to identify bottlenecks
+2. optimizing can **overcomplicate** code, affecting readability and correctness.
+3. **hand-optimized code can be harder to optimize:** easier for simpler code to be optimized by compiler
+
+Use this development order:
+1. Make it work.
+2. Make it right.
+3. Make it fast.
+
+Optimise only after identifying an actual bottleneck (should be done last). Early optimisation can reduce readability, introduce bugs, and interfere with compiler optimisations.
+
+#### 5. Single Level of Abstraction (SLAP) hard
+- Use readable method names that describe high-level actions and hide lower-level implementation details in helper methods.
+- Keep each code block at one level of abstraction.
+- Avoid mixing workflow-level steps with implementation details.
+
+```java
+public void processOrder(Order order) {
+    validateOrder(order);
+    calculateTotal(order);
+    saveOrder(order);
+}
+```
+
+- Possible to sometimes pack two levels of abstraction in code without affecting readability substantially.
+	- assumes each high-level step is clearly marked with comments and separated with newlines.
+
+#### 6. Make the happy path prominent
+- Make the normal successful flow easy to identify $\textemdash$ may involve restructuring code to be less-nested as much as possible.
+	- Unusual cases (i.e. catching edge cases) should be nested.
+	- Enables the logic to be more readable and reader to not be distracted by alternative paths.
+
+##### Use of guard clauses
+- dealing with unusual conditions as soon as they are detected.
+- keeps the main path unindented.
+```java
+if (isUnusualCase) { // Guard Clause
+    handleUnusualCase();
+    return;
+}
+
+if (isErrorCase) { // Guard Clause
+    handleError();
+    return;
+}
+
+start();
+process();
+cleanup();
+exit();
+```
+##### Reduce nesting inside loop using `continue`
+```java
+for (condition1)
+    if (not condition2)
+        continue
+    statement A
+    statement B
+    statement C
+    statement D
+statement E
+```
+### Unsafe Practices
+Safer to use language constructs in the way they are intended to be used.
+- shortcuts are a common source of bugs.
+#### Use the `default` branch
+`default` branch is meant for the intended default action, not executing the last option.
+- if there is no default action, can be used to detect errors, same thing applies to final `else` statement.
+- final `else` should not mean everything else (i.e. use it to catch errors instead).
+#### Don't recycle variables or parameters
+- Use **one variable for one purpose** only and don't use the variable other than for its intended purposes.
+- **Don't reuse formal parameters as local variable** inside the method (things we pass in).
 
 	```java
-	statement A1
-	statement A2
-	statement A3
-	
-	statement B1
-	statement B2
-	
-	statement C1
-	statement C2
+	/**
+	  * ❌Negative Example.
+	  */
+	double computeRectangleArea(double length, double width) {
+	    length = length * width;  // parameter reused as a variable
+	    return length;
+	}
 	```
 
-2. **Do not "trip up" the reader** by eliminating:
-	- unused parameters in method signatures
-	- similar things that look different, or different things that look similar
-	- multiple statements on the same line
-	- data flow anomalies (i.e. assigning values to variables and modifying these before using the assigned values)
+Assigning area to the rectangle's `length` can be confusing to readers.
+#### Avoid empty catch blocks
+Way to ignore errors silently, which is not a good thing. 
+- In cases where necessary, at least provide comments to explain why the `catch` is empty.
+#### Delete dead code
+Rid unused code the moment that it becomes redundant.
+- if we feel heart-pain for code that we have painstakingly written, we can always just recover it from the revision control tool that we are using.
+- deleting code written previously is a sign that one is improving.
+#### Minimize variable scopes
+Global variables can be conveniently used to pass information around, but create implicit links between code segments.
+- global variables typically refer to class-level fields with `static` keyword (more risky because all instances and methods share it).
+- **avoid** as much as possible.
 
-3. **Keep it simple, stupid**
-	- do not try to write clever code (i.e. *kiang tio ho, mai gei kiang*).
-	- do not dismiss simple solution in favour of the complicated one.
-	- debugging is twice as hard as writing code so we should try to write it well so that we don't need to debug it later.
+Define variables in the least scope.
+- if variable is only used inside the `if` block, then it should only be defined within `if`.
+- minimize scope by *declaring local variable when it is first used*.
+#### Minimize code duplication
+Code duplication often indicates a poor quality implementation.
+- always think twice before duplicating code $\implies$ find a better alternative (follow the Don't Repeat Yourself Principle)
+### Code Comments
+Comments should be kept as a minimum and we should avoid using them to explain bad code. 
+- improving code such that comment is no longer needed.
+#### 1. Don't repeat the obvious
+- for trivial things like `x++`, don't have a comment saying increment `x`
+- don't add value if we just restate what the code does.
+#### 2. Write to the reader
+Write comments targeting other programmers reading the code, not as if it was a private code
+- use header comments for classes or operations to explain its purpose.
+```java
+/** Trims the input of leading and trailing spaces */
+void trimInput() {
+    ....
+}
+```
 
-4. **Avoid premature optimizations** as it can have the following drawbacks
-	- devs don't know **where the real performance bottlenecks are** $\textemdash$ esp. when code undergoes transformations before being executable $\implies$ should instead use profiler tools to identify bottlenecks and optimize those
-	- optimization can **complicate the code** and **affect correctness and readability**.
-	- hand-optimized code may be **harder for compiler to optimize**.
-	- *steps:* make it work (bare functionality), make it right (test and correct), make it fast (optimize as the last step)
+#### 3. Explain the `What` and `Why`, but NOT the `How`
+Should explain:
+- **what the code is supposed to do** $\textemdash$ so that user can verify correctness of implementation $\implies$ helps readers to detect bugs
+- **why: rationale for the current implementation** $\textemdash$ must add value. Without comment, reader will not otherwise know reason for calling methods etc.
 
-5. Use abstraction, keep method names readable, follow the **Single Level of Abstraction Principle (SLAP)**
-	- hide all the implementation details in other helper methods.
-	- have the choice of narrowing down to the exact implementation details
-	- a mixture of high method calls and lower-level implementation is NOT SLAP.
-	- not everyone agrees with SLAP since it is more fragmented in a sense.
+The how ***should be apparent* from the code** if it is self-explanatory.
+- example: breaking up the code and naming them to make it more apparent
+	```java
+	boolean isSameSize = (input.size() == size);
+	return (isLeftEndCorrect && isRightEndCorrect) || isSameSize;
+	```
+
+## 5.5 Refactoring
+> [!note] Refactoring
+> **Refactoring** programs involves restructuring a program's internal structure in small steps without modifying its external behaviour.
+
+Needed because the first version of code written may not be of production quality.
+- even though refactoring can break our existing code.
+
+> [!warning] Remark: what Refactoring is not
+> - *refactoring is **not rewriting**:* does not refer to discarding poorly written code entirely and rewriting from scratch (needs to be done in small steps)
+> - *refactoring is **not bug fixing or adding features**:* bug fixing requires modifications that modifies external behaviour of the component(s)
+
+> [!success] Secondary Advantages of Refactoring
+> - hidden bugs become easier to spot
+> - possible performance improvements (i.e. simpler code runs faster than complex code as it is easier for compiler optimization).
+
+Some examples are listed below. [Full List](https://refactoring.com/catalog/)
+#### Consolidate duplicate conditional fragments
+If there are same code fragments used in all branches, it might be better to consolidate them *outside of the expression*.
+
+![consolidate-code-fragments|330](../assets/consolidate-code-fragments.png)
+#### Extract Method
+Turn code fragments that can be grouped together into a method, whose name explains its purpose.
+
+**Original**
+```java
+void printOwing() {
+    printBanner();
+
+    // print details
+    System.out.println("name:    " + name);
+    System.out.println("amount    " + getOutstanding());
+}
+```
+
+**Refactored Version**
+```java
+void printOwing() {
+    printBanner();
+    printDetails(getOutstanding());
+}
+
+void printDetails(double outstanding) {
+    System.out.println("name:    " + name);
+    System.out.println("amount    " + outstanding);
+}
+```
+### IDEs and Refactoring
+Some IDEs have built-in support for basic refactoring, i.e. automatically renaming all instances of a variable.
+
+Refactoring, even with IDEs can lead to regressions, which should be fixed. Refactoring steps should be followed by regression testing.
+- must to regression testing no matter how minor the fix is.
+
+#### Other basic refactoring types
+1. [Consolidate Conditional Expression](https://refactoring.com/catalog/consolidateConditionalExpression.html): Combine multiple conditions that lead to the same result into one clear condition, ideally named by a helper method.
+2. [Decompose Conditional](https://refactoring.com/catalog/decomposeConditional.html): Extract a complicated condition and each branch’s calculation into well-named methods.
+3. [Inline Method](https://refactoring.com/catalog/inlineMethod.html): Replace a method call with its body when the method adds no useful abstraction or clarity.
+4. [Remove Double Negative](https://refactoring.com/catalog/removeDoubleNegative.html): Rewrite `!isNot...` conditions as positive conditions such as `is...` to make them easier to read.
+5. [Replace Magic Literal](https://refactoring.com/catalog/replaceMagicLiteral.html): Replace an unexplained literal such as `9.81` with a descriptive *named constant* such as `STANDARD_GRAVITY`.
+6. [Replace Nested Conditional with Guard Clauses](https://refactoring.com/catalog/replaceNestedConditionalWithGuardClauses.html): Handle exceptional or early-exit cases first with `return`, leaving the normal “happy path” unindented and prominent.
+7. [Replace Parameter with Explicit Methods](https://refactoring.com/catalog/replaceParameterWithExplicitMethods.html): Replace a parameter that selects different behaviour with separate, clearly named methods for each behaviour.
+8. [Reverse Conditional](https://refactoring.com/catalog/reverseConditional.html): Negate a hard-to-read condition and swap its `if` and `else` branches so the positive case comes first.
+9. [Split Loop](https://refactoring.com/catalog/splitLoop.html): Use separate loops when one loop performs unrelated tasks, so each loop has one clear purpose.
+10. [Split Temporary Variable](https://refactoring.com/catalog/splitVariable.html): Replace a temporary variable reused for different meanings with separate, purpose-named variables.
+
+#### Code Smells
+Code smells are a way to identify refactoring opportunities.
+
+> [!note] Code smell
+> A **code smell** is a surface level indication that usually corresponds to deeper system issues. 
+> - a smell is quick to spot
+> - smells don't always indicate problems
+#### Examples
+- [Long Method](https://refactoring.guru/smells/long-method): A method does too many things, so extract coherent parts into small methods with names that explain their purpose.
+- [Large Class](https://refactoring.guru/smells/large-class): A class has accumulated too many responsibilities, so split related data and behaviour into focused classes.
+- [Primitive Obsession](https://refactoring.guru/smells/primitive-obsession): Primitives or strings represent meaningful domain concepts, so introduce suitable value objects, enums, or classes.
+- [Temporary Field](https://refactoring.guru/smells/temporary-field): A field is meaningful only for certain operations, so move it and the related algorithm into a narrower-scope method or helper class.
+- [Shotgun Surgery](https://refactoring.guru/smells/shotgun-surgery): One feature change requires many small edits across many classes, so bring the scattered responsibility together.
+- [Data Class](https://refactoring.guru/smells/data-class): A class merely exposes data through fields/getters/setters while other classes implement its behaviour, so move relevant behaviour into the class that owns the data.
+
+> [!tip] Periodic refactoring
+> **Periodic refactoring** is a good way to pay off technical debt that a codebase has accumulated.
+> - technical debt is a metaphor referring to cruft or deficiencies that make it harder to modify and extend the system further.
+> - too much refactoring occurs when the benefits don't justify the cost.
+
+Some forms of refactoring are the opposite of each other (i.e. extract method vs inline method).
+
+## 5.6 Assertions
+> [!note] Assertions
+> **Assertions** are used to define assumptions about program state so that the runtime can verify them.
+
+> [!tip] Assertion failures
+> *Assertion failures* indicates possible bugs in the code because the code results in a program state violating an assumption on how the code should behave.
+> 
+> Upon detecting an assertion failure, the runtime typically takes drastic actions like terminating execution with an error message.
+> - safer to stop the execution than continue.
+> - runtime can detect **wrong assumptions about expected** code behaviour.
+### `assert`
+Can use the `assert` keyword when definining assertions.
+
+**Example:** fails when variable `x` does not have value of `0`
+```java
+x = getX();
+assert x == 0 : "x should be 0";
+...
+```
+#### Switching assertions on/off
+Enable with:
+```bash
+java -enableassertions <Class-to-run>
+
+# or
+
+java -ea <Class-to-run>
+```
+- can check that it is working by inserting a temporary `assert false` statement.
+
+
+Disable with (**==default behaviour==**):
+```bash
+java -disableassertions <Class-to-run>
+```
+
+> [!warning] JUnit assertions vs Java `assert`
+> JUnit assertions are more powerful and customized for testing.
+> - JUnit assertions are not disabled by default.
+> - use *JUnit assertions in testing*; Java `assert` in *functional code (production code)*.
+### Usage of Assertions
+**Can be used liberally** in code as performance impact is low and provide additional safety, to confirm that programmer's assumptions are correct.
+
+Not to be used to do the work because they **can be disabled** $\implies$ can result in program not working correctly, i.e. call to `writeFile()` will not be invoked
+- can be turned off for supposed performance gains.
+```java
+assert writeFile() : "File writing is supposed to return true";
+```
+
+Suitable for verifying assumptions about internal invariants, control-flow invariants, preconditions, postconditions and class invariants.
+#### Assertions vs Exceptions
+Both should be used in code.
+
+| Assertions                                                                            | Exceptions                                                                             |
+| ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Assertion failures indicate coding mistakes                                           | Raising an exception indicates unusual condition creating by a user or the environment |
+| i.e. `null` value returned from method which is not supposed to return `null` at all. | i.e. user inputs wrong input or file needed for program is missing.                    |
+## 5.7 Streams
