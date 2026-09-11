@@ -569,6 +569,7 @@ Some forms of refactoring are the opposite of each other (i.e. extract method vs
 ## 5.6 Assertions
 > [!note] Assertions
 > **Assertions** are used to define assumptions about program state so that the runtime can verify them.
+> - sort of like a sanity check
 
 > [!tip] Assertion failures
 > *Assertion failures* indicates possible bugs in the code because the code results in a program state violating an assumption on how the code should behave.
@@ -609,8 +610,9 @@ java -disableassertions <Class-to-run>
 ### Usage of Assertions
 **Can be used liberally** in code as performance impact is low and provide additional safety, to confirm that programmer's assumptions are correct.
 
-Not to be used to do the work because they **can be disabled** $\implies$ can result in program not working correctly, i.e. call to `writeFile()` will not be invoked
+Not to be used to **do the actual work** because they **can be disabled** $\implies$ can result in program not working correctly, i.e. call to `writeFile()` will not be invoked
 - can be turned off for supposed performance gains.
+- no necessary code in asserts that can break the program if removed.
 ```java
 assert writeFile() : "File writing is supposed to return true";
 ```
