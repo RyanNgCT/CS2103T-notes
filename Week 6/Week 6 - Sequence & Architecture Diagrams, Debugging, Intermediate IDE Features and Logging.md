@@ -368,7 +368,6 @@ These are common concepts in architecture descriptions.
 > - `Storage`'s job concerns persistent data $\implies \therefore$ it is a component.
 > - `Invoice` class is too small to be an architectural component
 
-
 > [!note] Interface
 > **Interfaces** are agreements stating how the rest of the system may *use a component*. More than a list of operations as it dictates:
 > - the data that operations accept and return
@@ -399,7 +398,7 @@ Dashed arrows show a dependency relationship between components.
 >
 ### Different Diagrams of one system
 Architecture diagrams can differ in what and how much detail is shown.
-- both 4 $+$1 and C4 models are meant for large systems as they value-add when a system has many components in several places.
+- both 4 $+$ 1 and C4 models are meant for large systems as they value-add when a system has many components in several places.
 
 Some of the common views of the system include:
 1. Logical view $\textemdash$ show major parts and which parts depend on which (i.e. dependency relations)
@@ -436,10 +435,9 @@ Provide a multi-tiered view of the static structure of an application
 > 
 > ![C4-Levels|520](../assets/C4-Levels.svg)
 ### Reading Architecture Diagrams
-There are no universally adopted notations for architecture diagrams, unlike UML.
+There are **no universally adopted notations** for architecture diagrams, unlike UML.
 - can use different shapes, colours and errors
 - relies on the reader to work out what the symbols mean (via the legend)
-
 #### Questions to ask (when reading)
 1. What view is this? $\textemdash$ code organization, deployment etc.
 2. What are the major parts?
@@ -456,7 +454,126 @@ Better to have the AB3 diagram (high + low levels) as compared to the below (AB2
 | ![AB3-archi-diagram\|250](../assets/AB3-archi-diagram.png) | ![AB3-UI\|700](../assets/AB3-UI.png) |
 | ---------------------------------------------------------- | ------------------------------------ |
 
-## 6.3 Debugging
+## 6.3 Logging
+
+> [!note] Logging
+> **Logging** is the deliberate recording of certain information during program execution for future reference.
+> - logs are written typically to files and can be also stored in databases and remote servers.
+>   
+> Logging is useful for troubleshooting problems. A good logging system records some system information regularly.
+> - can be used to prevent problems from reoccurring (i.e. help to understand what went wrong after the fact).
+
+### Overview
+![java-logging-api-architecture|300](../assets/java-logging-api-architecture.png)
+
+1. All logging is done via `Logger` instances.
+2. `Logger`s gather data to be logged into a `LogRecord`, which is then forwarded to `Handler`.
+3. `Handler` determines what to do with `LogRecord`s (i.e. written to file on disk or sent over network to a storage system)
+	- `Handler` or `Logger` can pass `LogRecord` through `Filter` to determine if it should be forwarded or not.
+	- `Handler` can use `Formatter` to format `LogRecord`s
+#### Log Level
+ - log level is an `integer` determining the importance of a message (i.e. SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST). Higher number $=$ more important
+- `Logger` can have a minimum log level set on it, which determines if it gets forwarded.
+
+#### Hierachy of `Logger`s
+- `Logger`s further down the hierarchy will forward messages to ancestors above it.
+- Log levels and messages can be filtered, switched on/off for branches of the hierarchy as required.
+#### `LogManager`
+Holds the `Logger` hierarchy, with the global logging configuration (typically stored in a file).
+### Implementing Logging
+Most programming environments come with logging systems that allow sophisticated forms of logging.
+- features include ability to enable/disable logs, as well as changing logging intensity (amount of info to record).
+- we can use Java's in-built logging API inside `java.util.logging` package. Note that there are other popular logging APIs like Log4J, SLF4J, LogBack etc.
+
+To use it we need to:
+1. Import the relevant Java package
+	```java
+	import java.util.logging.Level;
+	import java.util.logging.Logger;
+	```
+
+2. Create a new `Logger` in each class that needs to log
+	- instance is typically `static final` so that all instances of the class can use it.
+	- typical to use class name $+$ package name as a name for the logger
+	```java
+	private static Logger logger = Logger.getLogger(<ClassName>.class.getName());
+	```
+
+3. Use the `Logger` as required using the various levels
+	- In the below example, `Level.INFO` refers to an informational message, `Level.WARNING` refers to a warning message and `Level.SEVERE` refers to a critical message
+	- can also optionally use `logger.entering(...)` and `logger.exiting(...)` to track method entrance and exit
+	```java
+	// log a message at INFO level
+	logger.log(Level.INFO, "going to start processing");
+	
+	processInput();
+	
+	if (error) {
+	    // log a message at WARNING level
+	    logger.log(Level.WARNING, "processing error", ex);
+	}
+	
+	try{
+		//... something that can throw an exception
+	} catch (Exception e) {
+		logger.log(Level.SEVERE, "Error doing XYZ", e);
+	}
+	
+	logger.log(Level.INFO, "end of processing");
+	```
+
+### `Logger`
+`java.util.logging.Logger` is the main access point to the in-built logging API.
+- `getLogger()` is a factory method for passing in the name of the `Logger`
+- can use `getName()` to retrieve the name that was set.
+
+#### `log()` methods
+- group of methods to log a message at a certain log level, which is passed in as a parameter.
+- able to use one of the level constants such as `Level.SEVERE` and take other object parameters
+
+```java
+logger.log(Level.SEVERE, "Hello logging: {0} ", "P1");
+```
+
+Output:
+```bash
+08-01-2012 14:45:12 logging.LoggingExamples main
+SEVERE: Hello logging: P1
+```
+#### Handlers
+Each Logger object has access to *several handlers*, which **receives the log message** and **exports it** to a certain target.
+- can add handlers with `logger.addHandler()`
+- We can also have an array of different types of handlers, i.e. `Handler[] handlers = logger.getHandlers()`
+- handlers can be turned off with the `setLevel(Level.OFF)` method and turned on with just `setLevel()`, i.e. with no arguments passed.
+
+Loggers which have levels of `INFO` and above will be automatically written to the console.
+
+> [!example] Examples of handlers
+> 1. `ConsoleHandler`: write log message to console.
+> 2. `FileHandler`: write log message to a file.
+#### Formatter
+The output of each handler can be configured using a formatter.
+> [!example] Examples of formatters
+> 1. `SimpleFormatter`: generates all messages as text.
+> 2. `XMLFormatter`: generates XML output of logs.
+> 3. Defining one's own formatter
+> ```java
+> import java.util.logging.Handler;
+> import java.util.logging.Formatter;
+> import java.util.logging.LogRecord;
+> 
+> class myFormatter extends Formatter {
+> 	public String format(LogRecord record) {
+> 		// implementation
+> 	}
+> 	
+> 	public getHead(Handler handler) {
+> 		// implementation
+> 	}
+> }
+> ```
+
+## 6.4 Debugging
 > [!note] Debugging
 > Debugging is the process of **finding the cause** of and then **fixing** a known problem in a program.
 ### Terminology
@@ -484,6 +601,7 @@ The **biggest part** of debugging is searching for the defect from the observed 
 ![debugging-terminology-chain|550](../assets/debugging-terminology-chain.svg)
 
 #### Example
+Original Code
 ```java
 class Cart {
     private final List<Item> items = new ArrayList<>();
@@ -511,6 +629,25 @@ Computing a total must not change the cart, and `getItems()` lets callers read t
 - _Defect_: `getItems()` hands out the live internal list, which `computeTotal()` then empties $\textemdash$ breaking both contracts at once.
 - _Infection_: after `computeTotal()` returns, the cart's own `items` list is empty.
 - _Failure_: the next attempt to display the cart **shows nothing**.
+
+##### Possible Solutions
+**Option 1: Make `getItems()` return a copy**
+```java
+List<Item> getItems() {
+    return new ArrayList<>(items);
+}
+```
+
+**Option 2: Make `computeTotal()` not mutate the `items` list**
+```java
+int computeTotal() {
+    int total = 0;
+    for (Item item : getItems()) {
+        total += item.price();
+    }
+    return total;
+}
+```
 ### Difficulties in debugging
 1. Distance between defect and failure $\textemdash$ focusing only on code around area indicated by error message may not yield results.
 2. Not possible to inspect everything $\textemdash$ can only look at a small part of running state of programs
@@ -526,6 +663,186 @@ Computing a total must not change the cart, and `getItems()` lets callers read t
 > 4. **Not documenting** what one has tried.
 
 Adding print statements is ok for diagnosis, but it is not often not enough to tackle non-trivial bugs.
-### Debugging Steps
+### Debugging Steps: TRAFFIC
+TRAFFIC is the mnemonic for the debugging process by Andreas Zeller.
+- Steps 4 to 6 (FFI) form a loop that requires several runs before landing on the cause
+- should not just jump straight to the correct step (Step 7)
 
+**Sample Debugging log**
+![sample-debugging-log|482](../assets/sample-debugging-log.png)
+#### 1. Track
+State what the **correct behaviour** is and **why** it is such.
+- need to justify why the behaviour is correct or risk searching in code that was actually correct.
+- "for this case, `XYZ` is the exact result expected".
+- sometimes the fault is with the test written and not the code under investigation.
+#### 2. Reproduce (the failure)
+Reliable reproduction makes the experiment cheap and serves as a way to confirm that later fix worked.
+- recreate everything that the failure depends on (i.e. input data, program version, environment and config, sequence of actions etc.)
+
+We can still investigate a failure despite not being able to reproduce it.
+- examine evidence left behind, differences between runs that failed and succeeded.
+- immediate goal is to make the failure **more *observable* or *frequent***
+
+#### 3. Automate and simplify
+**Automate** reproduction of failure as a test case asap.
+- make it a command that can be ran on demand
+- this can become a regression test once a fix is derived.
+
+**Simplifying** allows us to shrink the search space in the code for the defect.
+- every element removed while failure still persists eliminates a whole category of possible causes.
+- ==*shrinking the input space:*== keep cutting input space in half and test each half (kind of like binary search). Sometimes halving search space doesn't work as failure needs two elements that were separated.
+- ==*simplify the code path:*== strip away unrelated features, config and method calls until only the failing core remains.
+#### 4. Find origins
+Origins are place where the state could have first gone wrong.
+- state is correct before and wrong after it.
+
+**==Reason backwards from wrong value:==** ask the statements causing the failure and tracing the statements that produce their inputs.
+- **backward slicing:** following data and control dependencies backwards $\implies$ narrows candidates down
+
+**==Rubber duck debugging:==** explaining the code to someone, AI or inanimate object
+- forces one to state assumptions taken for granted and identify wrong assumptions
+
+**==Read the existing evidence==** before generating defect candidates.
+- i.e. exception message (failing expression), stack trace (method calls leading there) or diffs (what has changed)
+#### 5. Focus
+Order in which we check candidate origins determines how long the search takes.
+- Prioritize recently changed code to stable code, written code to library code and library code to compiler / OS.
+- Hypothesize about the chosen origin before checking: makes debugging more systematic and narrowed-down.
+#### 6. Isolate
+Running one check, then discarding that part of the search space that is ruled out and repeating until we find the root issue.
+- binary search over the execution of the program to find where state infections occur.
+
+- binary search over versions to find when code used to work. Use the `git bisect` tool to check the history rather than the code.
+	- works best for self-contained commits
+	- a.k.a. diff debugging
+
+- swap a suspect component that one is trusted
+
+- change one thing at a time
+
+- record conclusions, then start the next turn of the loop
+
+> [!tip] Making bugs easier to find
+> Easier to have bugs "announce themselves".
+> - **fail fast:** check preconditions and invariants on entry to methods
+> - **keep scopes small**
+> - **prefer immutability**: value cannot be changed cannot be changed incorrectly
+> - **develop incrementally and test as you go**
+> **- use pre-existing static checks** $\textemdash$ compiler warnings, linters, `@Override`, generics and `final`
+> - **Log at component boundaries** so that failures reported from field arrives with context attached.
+#### 7. Correct
+
+> [!example] Principles of Correcting / Fixing Bugs
+> 1. Don't settle on a fix until the whole failure is explainable.
+> 	- actual fixes require an account to explain each observed behaviour $\implies$ if you can't explain why a fix work, it might not actually be fixed.
+> 	- good to predict the behaviour what happens when change is implemented, then verify the prediction.
+> 	- still fine to make temporary changes as experiments.
+> <br>
+> 2. Fix the cause, not the infection nor the failure.
+> 	- "handling" the failure by using exception handling removes the symptom but leaves the cause.
+> 	- consider whether the issue is a coding error (code that does not perform as intended) or a design error (intention itself is wrong), which require different solutions
+> <br>
+> 3. Sometimes there is more than one way to fix something and we can decide on which.
+> 	- choose based on purposes and not which is fastest or easiest to implement $\implies$ ensures you avoid messing up the rest of the system
+
+Once a candidate fix surfaces, we can:
+- **look for defect relatives** (i.e. sibling classes, copy-pasted code etc.)
+- **verify against failure reproduction**, then run the full test suite
+- add a **regression test** that fails before the fix and passes after it
+- **remove temporary probes** (i.e. `print()` statements, leftover breakpoints, commented-out experiments etc.)
+- **commit the fix on its own** and don't include unrelated clean-up so that the history is bisectable.
+### Debugging Tools
+> [!note] Probe
+> A prove describes every way of looking inside a running program. Probing is a means of answering a specific question about the program's state.
+#### Probe Examples
+1. **`print` statements**, which are the easiest to start with but most expensive to iterate with.
+	- easiest to insert, but each needs an edit-run-build cycle
+	- guessing where the bug may be (which may require a few iterations to identify the defect site)
+	- edits are chances to insert fresh defects
+
+2. **Logging**, which is the disciplined and permanent form of printing
+	- they are levelled and filterable
+	- log statements stay in the code always
+
+3. **assertions** are probes that check themselves
+	- assertion states what should be the case and fail when it is not $\implies$ turns silent infection into a loud, located failure
+	- need to enable them in run configuration
+
+4. **debugger**, which attaches itself to a running program and can be used to answer questions interactively w/o changes made to the code.
+
+> [!quote] When to use each?
+> - reproducible and local $\implies$ debugger
+> - needs to survive production $\implies$ logging
+> - want to catch problem @ origin $\implies$ assertions
+#### Using a Debugger
+Enables on to pause running program, inspect and control it without modifying the code.
+##### Breakpoints
+Determines where programs pause. Should be set **before** the suspected region (so can observe before and after state).
+- **line breakpoints:** pause on reaching a specific line
+- **conditional breakpoint:** pause when a certain condition holds (which can be set)
+- **exception breakpoint:** pause when exception is thrown, before stack unwinds and discards the state that one needs to examine
+- **field watchpoint:** pause when field's value changes (**not** at a location)
+##### Stepping commands
+Determines how execution advances
+- **step over:** runs the next like including any call as one step
+- **step into:** enters the method being called
+- **step out:** finish current method and pauses as the next line after method call in caller
+- **run to cursor:** continue to chosen line
+##### Inspection views
+Tells us the state of the program.
+- **call stack:** shows how execution has reach this point. Selecting stack frames reveal method's variables.
+- **variable view:** shows variables currently in scope and *watchers* track a chosen expression as we debug.
+- **evaluate expression:** runs the arbitrary code at paused point.
+	- can use to test hypotheses without editing or rerunning.
+
+> [!warning] Remark: reliability of AI
+> AI assistants are **useful** for some parts of debugging and **unreliable** for others.
+> - good for explaining unfamiliar errors, inspecting unfamiliar code and proposing candidate hypotheses and serving as a rubber duck,
+> - not good for diagnosing defect that they cannot run (static analysis) and they will produce confident but incorrect explanations
+>   
+> **Systematic method of debugging:** treat AI suggestions as a hypothesis and verify it against the running program by oneself.
+> - circumvent the instance where agents give wrong diagnosis or change code until the symptom disappears without finding and fixing the cause.
+> - need good debugging skills as there will be more code that one does not write.
+
+#### Reading Stack Traces
+Stack traces are precise reports of where program failed and the call path leading there.
+
+Read then in order:
+1. exception type and message $\textemdash$ frequently name the problem outright
+2. topmost stack frame in your code $\textemdash$ where the failure surfaced
+3. chain of callers beneath one's topmost stack frame $\textemdash$  shows how execution arrived there.
+
+> [!tip] Wrapped Exceptions
+> For wrapped exceptions, read the `Caused by:` chain from bottom up.
+
+![common-exception-list-java|520](../assets/common-exception-list-java.png)
+
+## 6.5 Intermediate IDE Features
+IDE features help one to write code matter less now (i.e. autocompletion, code snippets and shortcuts save less time once we use agents)
+
+Features that help one to read and check code matter more (i.e. jumping to definition, finding instances and reading a diff before accepting it)
+- IDE increasingly becomes a place of inspecting code $\implies$ navigation and debugging features are worth learning well
+### Debugging
+Need to start program in debug mode after setting a breakpoint.
+
+Can use add watch to keep track of variables or expressions that can be evaluated.
+
+![week6-tutorial-task|800](../assets/week6-tutorial-task.png)
+#### Setting conditional breakpoint
+Right click an existing breakpoint and then set a condition
+- use `.equals(<expression>)` for strings
+
+![week6-tutorial-task-2|600](../assets/week6-tutorial-task-2.png)
+
+### Navigation
+Navigation via navigation bar and tool windows.
+- breadcrumb trail can be used or disabled where necessary
+
+Can use `Ctrl-Shift-E` to bring up recent locations.
+Can use `Ctrl-N` to search classes and `Shift-Ctrl-Alt-N` to search for methods
+Use `Shift` twice to bring up all search menu.
+
+Navigate to previous location using `Ctrl-Alt-Left Arrow`.
+
+Navigating between tests and methods they are testing using `Ctrl-Shift-T`
 
