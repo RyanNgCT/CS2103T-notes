@@ -22,12 +22,15 @@ Stakeholders can include users (of the application), sponsors, developers, inter
 Two aspects we need to address $\textemdash$ establishing and specifying requirements.
 
 > [!example] Requirement Types
-> 1. **Functional requirements** specify what the system should do.
+> 1. **Functional requirements** specify *what the system should do*.
+> 	- often about constraints (about what **how** the system should perform)
 > 	- i.e. system should allow for user to search a book via its title.
 >    <br>
 > 2. **Non-functional requirements** specify constraints under which the system is developed and operated.
 > 	- consists of ***data requirements*** (i.e. size, data volatility, persistence), ***environmental requirements*** (i.e. technical env which system would operate in or need to be compatible with), ***performance, security, usability, interoperability, maintainability, compliance with regulations*** etc.
+> 	- often cross-cutting across the system (i.e. apply across the system and is not just one functionality)
 > 	- i.e. search should return results within *two seconds*.
+> 	![requirements-and-nfrs|300](../assets/requirements-and-nfrs.png)
 
 It is always **better to clarify requirements** than assume.
 ### Non-Functional Requirements (NFRs)

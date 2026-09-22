@@ -1035,6 +1035,8 @@ Required because delaying testing until the full product is complete:
 > - A developer may lack the testing expertise.
 
 ## 3.7 Unit Testing
+Unit testing refers to testing smaller units of the applications, like the classes and methods.
+- implemented as classes with test methods with the `@Test` decorator
 ### 3.7a Test Drivers
 > [!note] Test Driver
 > A **test driver** is the code that drives the software under test (SUT) for the purpose of testing (i.e. invokes SUT with inputs and verifying the output behaviour is as expected).
@@ -1092,8 +1094,9 @@ JUnit is a tool created for the automated testing of Java programs.
 
 
 > [!note] Unit Testing
-> Unit testing involves testing individual units like classes and methods to ensure each piece works correctly.
+> **Unit testing** involves testing individual units like classes and methods to ensure each piece works correctly.
 > - for OOP code, common to write one or more unit tests for each `public` class method.
+> - meant to prove to oneself and other stakeholders (i.e. users/senior devs etc.) that one's code actually works.
 
 ```java
 class Foo {

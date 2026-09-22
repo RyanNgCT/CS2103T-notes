@@ -846,3 +846,11 @@ Navigate to previous location using `Ctrl-Alt-Left Arrow`.
 
 Navigating between tests and methods they are testing using `Ctrl-Shift-T`
 
+
+### Tutorial
+In sequence diagram, no such thing as italics in sequence diagrams.
+
+Arrow is a representation of the control, not the return values that it returns.
+
+`checkParams()` is contained within the `createParser()` method
+
