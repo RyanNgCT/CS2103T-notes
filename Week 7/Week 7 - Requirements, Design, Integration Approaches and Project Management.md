@@ -551,11 +551,241 @@ Non-cohesive examples
 | Bottom-up            | Integrate lower-level components first, then higher-level components.           | **Drivers** simulate higher-level components or the UI that are not ready yet. | Lower-level components can be tested thoroughly early.  | High-level workflow problems may be found later.       |
 | Sandwich             | Integrate from both the top and bottom at the same time, meeting in the middle. | May need both **stubs** and **drivers**.                                       | Can discover both high- and low-level problems earlier. | More coordination and planning is needed.              |
 
-## 7.7 Project Management
+## 7.7 Project Management: Scheduling and Tracking
+### Milestones
+> [!note] Milestone
+> A milestone marks significant progress, often at the end of a stage. 
+> - should take into account the dependencies and priorities to decide on the features to be delivered by a milestone.
+
+Although might not be practical to have a very detailed plan for whole project due to uncertainties and unavailability of information, can use a high-level plan for the whole project and a detailed plan for the next few milestones.
+
+#### Example of milestones
+
+|Day|Milestones|
+|---|---|
+|Day 1|Architecture skeleton completed|
+|Day 3|‘new game’ feature implemented|
+|Day 4|‘new game’ feature tested|
 ### Inserting Buffers
+> [!note] Buffer
+> A **buffer** is time set aside to **absorb unforeseen delays**. It is very important to include buffers because effort and time estimations for software development are *notoriously hard*.
+
 Unexpected technical problems can occur and they take time to resolve.
-- if something goes wrong, then one can potentially overwhelm the deadline
+- if something goes wrong, then one can potentially **overwhelm the deadline**
 - buffers refer to the gap between internal and hard deadlines
 
+Is **not the same** as **padding**, which uses inflated timing estimates.
+- don't inflate task estimates to create hidden buffers $\implies$ use explicit buffers instead.
 
-Is not the same as padding (using inflated estimates).
+![scheduling-buffers](../assets/scheduling-buffers.png)
+
+> [!success] Advantages of explicit buffers
+> With explicit buffers, it is *easier to detect incorrect effort estimates*. Such inaccuracies can serve as **feedback to improve** future estimates.
+### Issue trackers
+Can use issue trackers to keep track of project tasks.
+- who is doing what task
+- statuses of the tasks (which are not started, ongoing and completed etc.)
+
+Can make use of simple tracking tools like online spreadsheets or general-purpose task trackers like Trello for **smaller projects**.
+
+> [!note] Kanban Boards
+> **Kanban Boards**  provide a simple visual way to track task status. 
+> 
+> Teams move task cards across columns such as *To do*, *In progress* and *Done* to help see the general flow of work at a glance. Columns with a build-up of work can require attention.
+> 
+> ![kanbanBoard|400](../assets/kanbanBoard.svg)
+
+**Larger projects** may require more sophisticated tracking tools like bigger issue trackers.
+
+> [!note] Issue Trackers
+> **Issue Trackers** (a.k.a. bug trackers) are commonly used to track task assignment and progress. 
+> 
+> Many online project management software (i.e. GitHub, GitLab, BitBucket) come with an integrated issue tracker.
+> 
+> Other dedicated issue trackers include Jira and Linear.
+> 
+> ![jira-issue-tracker|500](../assets/jira-issue-tracker.png)
+
+### Work Breakdown Structure
+> [!note] Work Breakdown Structure
+> A **work breakdown structure** (WBS) is a hierarchical decomposition of the project's scope into smaller, manageable pieces of work.
+> - enables one to divide total work into smaller, well-defined units.
+> - in complex projects, WBS can include prerequisite tasks and effort estimates.
+>   
+>   |Task ID|Task|Estimated Effort|Prerequisite Task|
+|---|---|---|---|
+|A|Analysis|1 person day|-|
+|B|Design|2 person day|A|
+|C|Implementation|4.5 person day|B|
+|D|Testing|1 person day|C|
+|E|Planning for next version|1 person day|D|
+
+> [!note] Effort
+> **Effort** is measured in person hour/day/month, or the work that can be done by a single person in one hour/day/month (should be standardized). 
+> 
+> The `Task ID` is the unique identifier for tasks, which can be labelled simply with smaller projects and have more informative labelling for bigger projects.
+> 
+> |Task ID|Task|Estimated Effort|Prerequisite Task|
+|---|---|---|---|
+|A|High level design|1 man day|-|
+|B|Detail design<br><br>1. User Interface<br>2. Game Logic<br>3. Persistency Support|2 man day<br><br>- 0.5 man day<br>- 1 man day<br>- 0.5 man day|A|
+|C|Implementation<br><br>1. User Interface<br>2. Game Logic<br>3. Persistency Support|4.5 man day<br><br>- 1.5 man day<br>- 2 man day<br>- 1 man day|- B.1<br>- B.2<br>- B.3|
+|D|System Testing|1 man day|C|
+|E|Planning for next version|1 man day|D|
+
+All tasks should be **well-defined**, to be clear as to *when* the task will be considered as completed $\implies$ having an end-goal in mind.
+- "implement component X" is better than simply "more coding"
+- "find a suitable tool to test UI" is better than simply "do research on UI testing"
+
+### Gantt Chart
+> [!note] Gantt Chart
+> A Gantt **Chart** is a 2D bar chart drawn as time versus tasks (as horizontal bars).
+> - solid bars: main tasks
+> - gray bars: sub-tasks
+> - diamonds: important deadline/milestone
+>   
+>   ![gantt-chart|350](../assets/gantt-chart.png)
+
+### PERT Chart
+> [!note] PERT Chart
+> A Program Evaluation Review Technique (PERT) chart uses graphical technique to show the order/sequence of tasks. It is based on the simple idea of drawing a directed graph where:
+> - nodes/vertices capture effort estimations of tasks (in man hours or man days)
+> - arrows depict the precedence between tasks.
+>   
+> ![pert-chart|450](../assets/pert-chart.jpg)
+
+PERTs help determine the following:
+- **order of tasks:** `Final Testing` cannot begin until all of the individual coding of subsystems is completed
+- **tasks that can be concurrent:** various subsystem tasks can start independently once `High level Design` is completed.
+- **shortest possible completion time:** path from start to end with the shortest possible completion time.
+- **critical path:** i.e. the shaded path
+
+> [!note] Critical Path
+> **Critical Path** is the path in which any delay can affect the project duration. It is important to ensure tasks on the critical path are completed on time.
+
+### Team Structures
+Regardless of the type of team structure, it is good practice to assign roles and responsibilities.
+- someone clearly in charge of each aspect of the project $\implies$ tendency for ownership is higher. If everyone is responsible for everything, then it can result in more chaos and less responsibility
+##### (A) Egoless Team
+- every member is equal in terms of responsibility and accountability.
+- consensus must be reach for decisions, with all members contributing ideas to solve a problem.
+- a.k.a. democratic team structure.
+- more suited to school projects where students are all peers. School projects have low-stakes and are short-lived.
+
+> [!fail] Disadvantage of Egoless Team
+> - democratic nature means higher risk of team falling apart as there is no authority figure to manage the team and resolve conflicts.
+##### (B) Chief Programmer Team
+Proposed by Frederick brooks to emulate surgical team in operating room.
+- concept is that there is a chief programmer who makes the decisions about system architecture etc.
+- decisions are obeyed by all other team members.
+- chief programmer directs and coordinates efforts of team members.
+- chief assisted by domain specialists, who concentrate on the areas that they have sound knowledge and expertise in.
+
+> [!warning] Notes for Chief Programmer Team
+> - success of team structure is heavily dependent on the chief, so he/she must have technical and managerial competence. 
+> - if Chief is suitably qualified, then the team structure is known to produce successful work
+##### (C) Strict Hierarchy Team
+- extreme opposite of egoless team, where a strictly defined hierarchy is present among team members
+	- like a military or bureaucratic government
+
+- each team member works on his/her assigned tasks and reports to a single superior
+
+> [!success] Advantage of Strict Hierarchy Team
+> This is a good team structure in a large and complex project to reduce communication overhead.
+
+## 7.8 Project Management: Git-based Projects
+### Git Workflows
+> [!note] Git Workflow
+> A **Git workflow** is a set of agreed-upon rules that a development team uses to manage code changes and collaborate effectively on a project.
+> - how to add new features w/o breaking existing code
+> - when to create branches
+>   
+> It allows for **consistency** in projects for it to proceed in an organized, predictable manner.
+
+Workflows have two key dimensions as shown below $\textemdash$ collaboration and integration strategy.
+#### Dimension 1: Collaboration Model
+Who is allowed to push to the main repository?
+1. **Centralized model** $\textemdash$ all team members push to a single shared repository.
+	- developers agree on rules about when and how to push
+
+2. **Forking model** $\textemdash$ each developer works in their own fork and proposes changes back to the original repository using PRs
+	- maintainers of the upstream repo can decide what gets merged.
+	- more common in open source projects and large organizations $\implies$ scales well and provides stronger control over what enters main codebase
+
+#### Dimension 2: Integration Strategy
+How often changes are merged into the main line of development.
+1. **Feature-branch strategy** $\textemdash$ work is done on branches that live for a relatively long time (i.e. days or weeks)
+	- feature is developed in isolation and merged back only when considered to be complete
+	- integration happens late $\implies$ makes merges larger and riskier, but workflow is more intuitive and structured
+
+2. **Trunk-based strategy** $\textemdash$ single main branch (the trunk) and changes are integrated into it continuously
+	- branches are very short-lived as developers make small changes and merged them frequently
+	- high reliance on practices like automated testing & feature flags to keep the trunk stable and releasable at all times.
+	- in its simplest form, does not require feature branches (just do everything on `main` or `master`)
+
+#### Resultant Workflows
+- **Centralised + Feature-branch:** Everyone works in one shared repository, keeping each feature on its own long-lived branch until it is finished and merged.
+    
+- **Centralised + Trunk-based:** Everyone regularly integrates small changes into the shared main branch, using no branches or only short-lived ones.
+    
+- **Forking + Feature-branch:** Each contributor works in a personal copy (fork) of the repository, develops features on long-lived branches, then submits pull requests to merge them upstream.
+    
+- **Forking + Trunk-based:** Contributors work from forks but send small, frequent pull requests to the upstream main branch, directly or through short-lived branches.
+### Forking Workflow with Branching
+Common workflow for open source/larger projects.
+
+> [!note] Branch-based Forking Workflow
+> Branch-based Forking Workflow, the official code lives in a designated "main" repo, while each developer works in their own fork and submits pull requests from separate branches (can be either long-lived or short-term) back to the designated repo.
+> 
+> This uses a combination of the forking model and the feature branch strategy. It provides a good foundation for learning Git workflows as it can be considered more complex than others.
+
+#### Example Workflow
+![forking-workflow-w-branching|450](../assets/forking-workflow-w-branching.png)
+1. Jean creates new branch in local repo and fixes a bug in that branch (new branch is needed so that she can have $\gt 1$ PR at a time).
+
+2. Jean pushes the branch from local repo to remote fork.
+
+3. Jean creates PR from that branch in her fork to main repo.
+
+4. Other members review PR and give feedback.
+
+5. If reviewers suggest changes, Jean implements the changes and these are reflected automatically in the PR.
+
+6. Once reviewers are satisfied with the PR, one of the members (i.e. the team lead/designated maintainer) merges the PR, which bring jean's code into main repo.
+
+7. Jean and other members sync their forks to the upstream repo. This is done by pulling changes from upstream to local repo and then push updated code into their own forks.
+	- can sync changes from the `master`/`main` to other branches by merging new `master`/`main` into the branches.
+	- should not create a "reverse" PR from team repo to own fork to sync fork with the merged code $\implies$ PRs should go from downstream repos to upstream repos.
+
+> [!success] Advantage of forking workflow with branching
+> - Does not require most contributors to have write permissions in the main repository. Only those merging the PRs need to have write permissions.
+ 
+> [!fail] Disadvantage of forking workflow with branching
+> - Extra overhead of sending everything through forks.
+
+### Other Project Management Features
+1. **Issue Tracker** for task tracking: use of GitHub Issues as an in-built lightweight task and bug tracker.
+	- create, assign and discuss work in a structured way
+	- features include labels for categorization, assignees, issue templates and issue forms for consistent reporting, checklists, cross-references, mentions and linking issues to PRs, milestones and projects.
+
+2. **Projects** for kanban-style tracking: on top of GitHub Issues, meant for flexible planning and tracking with tables / boards, custom fields, filters and views.
+	- Integrate issues and PRs into a single workspace
+	- features include automation rules, insights, iterations, saved views, item fields (i.e. priority, status, time estimates)n and links to issues and PRs for E2E tracking.
+
+3. **Milestones** to group related issues and PRs under shared goal or timeframes
+	- easier to track progress towards a release or sprint
+	- able to set due dates, descriptions, view progress by open/closed items, filter issues or PRs by milestones
+
+4. **Releases** for managing product releases.
+	- package a specific version of software with tags, release notes and optional build artifacts (i.e. binaries).
+	- can use draft releases, pre-releases, autogenerated release notes, uploading assets and associating releases with tags.
+
+5. **GitHub Actions** for Continuous Integration.
+	- Integrated CI and automation, running workflows on events like pushes and PRs to test, build and deploy code.
+	- use of workflows (YAML), jobs and steps, runners, reusable actions, caching, environment/secrets management and status checks before merging.
+
+6. **GitHub Pages** for hosting project website: hosting static websites directly from repo.
+	- ideal for documentation, portfolios or project sites
+	- can publish from branches or using the `/docs` folder
+	- use of Jekyll for site generation, selecting themes and configure custom domains.
+	- simple to set up and maintain alongside code.
