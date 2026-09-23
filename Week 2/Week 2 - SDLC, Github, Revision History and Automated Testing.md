@@ -846,6 +846,12 @@ git update-ref refs/remotes/<remote-name>/<branch-name> HEAD    # reset tracking
 `update-ref` command resets the remote-tracking branch to follow the current `HEAD` in the local repo.
 - `update-ref` is a **plumbing command** that is used internally by Git to do low level work
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
+
 > [!warning] Remark: Porcelain Commands
 > Day-to-day commands that users interact with (i.e. `commit`, `log` and `push`) are **porcelain commands** unlike the lower level plumbing commands.
 ### T4L6: Reverting a specific commit
@@ -941,6 +947,12 @@ Let us:
 
 Running `git commit` without arguments opens up the default text editor to enter a commit message.
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
+
 > [!warning] Style Guide for commit messages
 > - keep the subject line under $72$ characters
 > - write the subject in the imperative mood
@@ -989,6 +1001,13 @@ squash 8b9a36f X: Incorrectly update Stuart.txt
 pick 97a8c4a C3: Add Sheldon.txt
 reword 8ab6941 C4: Adddd Howard.txt
 ```
+
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
+
 > [!success] Advantage of interactive rebasing's squash
 > - preserves commit history in feature branch while allowing us to "tidy up" history in the `main` branch
 #### Splitting commits into smaller ones using `edit`*
@@ -1046,12 +1065,6 @@ Test cases can be derived from the specification, reviewing similar existing sys
 > - **dynamic** $\textemdash$ testing involves dynamically executing the software. not just static analysis
 > - **finite, selected** $\textemdash$ resource constraints mean that we can only test a finite number of scenarios and so we should choose which to test
 > - **expected** $\textemdash$ testing requires some knowledge of how the software is expected to behave.
-
-$$
-\begin{align}
-\\\\\\\\\\\\
-\end{align}
-$$
 ### 2.5b,c Regression and Automated Testing
 > [!note] Regression
 > A **regression** is an undesirable side-effect of modifications made to the code.
@@ -1083,6 +1096,11 @@ Cases where *Manual $\gt$ Automated*
 > - increase test coverage and execution speed
 > - reduction of errors due to human error
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 ### 2.5d Automated testing of CLI apps
 1. AI greatly reduces the effort needed to automate tasks including the steps needed to:
 	- draft test cases and write test code
