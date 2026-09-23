@@ -169,12 +169,13 @@ Extensions:
 Either of the extensions `3a.` or `3b.` can occur at just after step `3` of the MSS
 - `3a.` and `3b.` are two separate events that can happen, but `3b.` **need not** happen after `3a.`, it just needs to occur after step `3` of the MSS
 
-Extension marked as `*a.` can happen at any step.
+Extension marked as `*a.` can happen **at any step**.
+- ⚠️ does not mean that it can happen 0 or more times!
 ##### Sample Use Case Diagram w Extensions
 Can use the `<<extend>>` arrows to indicate extensions.
 - direction of the arrow is from the extension to the use case that it extends from.
 - dashed arrow is used
-- not encouraged to use the `<<extend>>` notation in diagrams as it is too low- level (ok to be ignored).
+- discouraged to use the `<<extend>>` notation in diagrams as it is too **low-level** (can be left out and ignored).
 
 ![use-case-extension-example|350](../assets/use-case-extension-example.png)
 
@@ -356,10 +357,10 @@ Mixed approach involves using top-down when designing upper levels and switching
 
 ### Approach 2: Agile Design
 > [!note] Agile Design
-> **Agile Designs** are emergent but not defined up front. Since system design emerges over time with new and evolving requirements, one just needs to **start with a minimal high-level design** and **evolve it iteratively** as necessary.
-> - Agile approach does not produce a full documented set of models before proceeding with coding.
+> **Agile Designs** are emergent and are ***not defined upfront***. Since system design emerges over time with new and evolving requirements, one just needs to **start with a minimal high-level design** and **evolve it iteratively** as necessary.
+> - Agile approach *does not produce* a *fully-documented set of models* before proceeding with coding.
 > - Expects the design to evolve over product lifetime, but the architecture should remain relatively stable.
-> - have a simple design and a general direction
+> - Have a simple design and a general direction: i.e. have some initial architectural modelling at the very beginning of the project.
 
 The opposite of this is having a **full design** upfront.
 
@@ -384,7 +385,7 @@ Try to be use as much as possible.
 
 #### Other Properties
 > [!example] Other properties of abstraction
-> 1. Abstraction can be applied repeatedly to obtain progressively higher levels of abstraction.
+> 1. Abstraction can be **applied repeatedly** to obtain *progressively higher levels* of abstraction.
 > 	- data abstraction: `File` data item is on higher level than an array, which is on a higher level than a bit
 > 	- control abstraction: `execute(newGame)` is on higher level than `print(char)`, which is at a higher level than assembly `mov` instruction
 >   <br>
@@ -488,7 +489,7 @@ Components only does one thing (each with a separate responsibility).
 - no mix-up of responsibilities
 
 > [!note] Cohesion
-> **Cohesion** is the measure of how strongly-related and focused the responsibilities of a component are.
+> **Cohesion** is the measure of how strongly-related and focused the various responsibilities of a component are.
 
 We can ask: `Who is doing xyz?`
 - should be a clear yes from exactly one component and no from the other $n-1$ components
@@ -502,13 +503,13 @@ We can ask: `Who is doing xyz?`
 > - **Lowers maintainability**: modules can be modified due to unrelated causes (modules contain unrelated pieces of code) or many modules may need to be modified to achieve a small change in behaviour (code related to change is not inside a single module)
 > - **Lowers reusability**: modules don't represent logical units of functionality so hard to reuse them
 #### Forms of Cohesion
-1. Code related to a single concept is kept together
+1. Code related to a **single concept** is kept together
 	- `Student` component handles everything related to students.
 
-2. Code that is invoked close together is kept together
+2. Code that is **invoked close together** is kept together
 	- various components of `init` code are held in the same place
 
-3. Code that manipulates the same data structure is kept together
+3. Code that **manipulates the same data structure** is kept together
 	- `GameArchive` component handles everything relating to storage and retrieval of game sessions.
 
 Non-cohesive examples
@@ -554,10 +555,10 @@ Non-cohesive examples
 ## 7.7 Project Management: Scheduling and Tracking
 ### Milestones
 > [!note] Milestone
-> A milestone marks significant progress, often at the end of a stage. 
+> A **milestone** marks significant progress, often at the end of a stage. 
 > - should take into account the dependencies and priorities to decide on the features to be delivered by a milestone.
 
-Although might not be practical to have a very detailed plan for whole project due to uncertainties and unavailability of information, can use a high-level plan for the whole project and a detailed plan for the next few milestones.
+Although might not be practical to have a very detailed plan for whole project due to uncertainties and unavailability of information, can use a **high-level plan** for the whole project and a detailed plan for the next few milestones.
 
 #### Example of milestones
 
