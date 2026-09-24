@@ -28,6 +28,11 @@ Use Case: Upload file
 > - *subject* is the name of the system and the subject boundary contains the use cases contained by the system
 >   
 >   ![use-case-diagram-eg|250](../assets/use-case-diagram-eg.png)
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Components of Use Case Diagrams
 Use Case Diagrams can be thought of as a graphical table of contents.
 ![use-case-diagram|450](../assets/use-case-diagrams.png)
@@ -171,6 +176,11 @@ Either of the extensions `3a.` or `3b.` can occur at just after step `3` of the 
 
 Extension marked as `*a.` can happen **at any step**.
 - ⚠️ does not mean that it can happen 0 or more times!
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ##### Sample Use Case Diagram w Extensions
 Can use the `<<extend>>` arrows to indicate extensions.
 - direction of the arrow is from the extension to the use case that it extends from.
@@ -315,6 +325,11 @@ Possible to put both requirements and specification into one document or have th
 
 Two aspects of software design include product and implementation design.
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 > [!note] Product Design
 >  **Product Design** (*external design*) involves designing the product's external behaviour to meet the users' requirements.
 >  - usually done by product designers with input from business analysts, UX designers, user representatives etc.
@@ -340,6 +355,11 @@ Multi-level design can be done in a top-down manner, bottom-up manner or a mix o
 > **Top-down design** involves designing the high-level elements first and then fleshing out the lower levels later.
 > - useful when designing ***big*** and ***novel*** systems where the high-level needs to be stable before lower levels can be created (starting with something simpler)
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 > [!note] Bottom-up design
 > **Bottom-up design** involves designing lower-level components first and combining them to create the higher-level system later.
 > - thinks about the data structures, algorithms and libraries to be used.
@@ -384,6 +404,11 @@ Try to be use as much as possible.
 2. **Control abstraction** $\textemdash$ abstract away control flow details to focus on tasks at a higher level
 
 #### Other Properties
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 > [!example] Other properties of abstraction
 > 1. Abstraction can be **applied repeatedly** to obtain *progressively higher levels* of abstraction.
 > 	- data abstraction: `File` data item is on higher level than an array, which is on a higher level than a bit
@@ -498,6 +523,11 @@ We can ask: `Who is doing xyz?`
 > A **highly cohesive component** keeps related functionality together while keeping out all unrelated things. This is the *preferred* design.
 > - we aim to **increase cohesion** as much as possible.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!fail] Disadvantages of low cohesion
 > - **Lowers understandability of modules**: difficult to express module functionalities at a high level.
 > - **Lowers maintainability**: modules can be modified due to unrelated causes (modules contain unrelated pieces of code) or many modules may need to be modified to achieve a small change in behaviour (code related to change is not inside a single module)
@@ -535,6 +565,11 @@ Non-cohesive examples
 > **Incremental integration** involves integrating a few components at a time, gradually.
 > - better than big-bang as it surfaces integration problems in a more managable way.
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 > [!success] Advantages of big-bang for school project
 > - if project is relatively simple, then big-bang can succeed
 > - if project duration is short and there is not enough time to integrate in steps
@@ -578,7 +613,7 @@ Unexpected technical problems can occur and they take time to resolve.
 Is **not the same** as **padding**, which uses inflated timing estimates.
 - don't inflate task estimates to create hidden buffers $\implies$ use explicit buffers instead.
 
-![scheduling-buffers](../assets/scheduling-buffers.png)
+![scheduling-buffers|400](../assets/scheduling-buffers.png)
 
 > [!success] Advantages of explicit buffers
 > With explicit buffers, it is *easier to detect incorrect effort estimates*. Such inaccuracies can serve as **feedback to improve** future estimates.
@@ -673,6 +708,11 @@ Regardless of the type of team structure, it is good practice to assign roles an
 - a.k.a. democratic team structure.
 - more suited to school projects where students are all peers. School projects have low-stakes and are short-lived.
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 > [!fail] Disadvantage of Egoless Team
 > - democratic nature means higher risk of team falling apart as there is no authority figure to manage the team and resolve conflicts.
 ##### (B) Chief Programmer Team
