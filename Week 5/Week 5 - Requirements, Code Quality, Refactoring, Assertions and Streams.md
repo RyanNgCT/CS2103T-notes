@@ -30,7 +30,7 @@ Two aspects we need to address $\textemdash$ establishing and specifying require
 > 	- consists of ***data requirements*** (i.e. size, data volatility, persistence), ***environmental requirements*** (i.e. technical env which system would operate in or need to be compatible with), ***performance, security, usability, interoperability, maintainability, compliance with regulations*** etc.
 > 	- often cross-cutting across the system (i.e. apply across the system and is not just one functionality)
 > 	- i.e. search should return results within *two seconds*.
-> 	![requirements-and-nfrs|300](../assets/requirements-and-nfrs.png)
+> 	![requirements-and-nfrs|250](../assets/requirements-and-nfrs.png)
 
 It is always **better to clarify requirements** than assume.
 ### Non-Functional Requirements (NFRs)
@@ -176,7 +176,7 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 - index cards or sticky notes
 - GitHub Project Boards, Trello, Google Docs
 
-![user-story-map|500](../assets/user-story-map.png)
+	![user-story-map|500](../assets/user-story-map.png)
 
 #### User Story Details
 1. The `{benefit}` can be omitted if it is obvious, but it is recommended to confirm that there is a concrete benefit even if omitted.
@@ -628,4 +628,4 @@ Both should be used in code.
 | ------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
 | Assertion failures indicate coding mistakes                                           | Raising an exception indicates unusual condition creating by a user or the environment |
 | i.e. `null` value returned from method which is not supposed to return `null` at all. | i.e. user inputs wrong input or file needed for program is missing.                    |
-## 5.7 Streams
+
