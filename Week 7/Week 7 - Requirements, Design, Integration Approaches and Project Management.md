@@ -207,6 +207,11 @@ Can use the `<<include>>` annotation to show use case inclusions.
 
 ![use-case-inclusion-diagram|350](../assets/use-case-inclusion-diagram.png)
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### Preconditions and Guarantees
 > [!note] Preconditions
 > **Preconditions** specify the state one expects the system to be in before the use case starts.
@@ -231,6 +236,11 @@ Can use **actor generalization** in use case diagrams using a symbol similar for
 > [!warning] Remark
 > Don't overcomplicate use case diagrams by trying to incorporate everything possible as it is a **brief summary**
 > - instead, details can be provided in the use case descriptions.
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 #### System Requirements
 Some people use `"System"` as an actor to indicator something done by the system, *without being initiated* by a user or external system.
 - but this is not a recommended approach
@@ -269,6 +279,11 @@ Requirements can be kept in a single document or using multiple requirements for
 - user stories in a tracker
 - glossary in a wiki
 - prototypes in a design tool
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### Requirements vs Specification
 For single requirements document, there are two common variants $\textemdash$ product requirements document or software requirements specification.
 > [!note] Product Requirements Document (PRD)
@@ -319,17 +334,17 @@ Possible to put both requirements and specification into one document or have th
 	- we can be iterative and then modify the use case as required.
 	- need to ensure that all use cases are being catered for by the UI.
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ## 7.3 Design: High-Level View
 > [!note] Design
 > **Design** is the creative process of transforming the problem into a solution (a.k.a. the design).
 
 Two aspects of software design include product and implementation design.
 
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 > [!note] Product Design
 >  **Product Design** (*external design*) involves designing the product's external behaviour to meet the users' requirements.
 >  - usually done by product designers with input from business analysts, UX designers, user representatives etc.
@@ -357,7 +372,7 @@ Multi-level design can be done in a top-down manner, bottom-up manner or a mix o
 
 $$
 \begin{align}
-\\\\\\\\\\\\
+\\\\\\
 \end{align}
 $$
 > [!note] Bottom-up design
@@ -402,13 +417,7 @@ Try to be use as much as possible.
 	- methods are abstractions over the implementation statements.
 
 2. **Control abstraction** $\textemdash$ abstract away control flow details to focus on tasks at a higher level
-
 #### Other Properties
-$$
-\begin{align}
-\\\\\\\\\\
-\end{align}
-$$
 > [!example] Other properties of abstraction
 > 1. Abstraction can be **applied repeatedly** to obtain *progressively higher levels* of abstraction.
 > 	- data abstraction: `File` data item is on higher level than an array, which is on a higher level than a bit
@@ -418,7 +427,6 @@ $$
 >	- OOP class is an abstraction over related data and behaviours
 >	- architecture is a higher level abstraction than the design of software
 >	- models are abstractions of some aspect of reality.
-
 ### Coupling
 Fancy word for dependencies. Should try to minimise coupling.
 
@@ -544,7 +552,6 @@ $$
 
 Non-cohesive examples
 - `EmailMessage` class deals with login functionality (already wrong).
-
 ## 7.6 Integration Approaches
 ### Approach Comparison 1: Late and one-time vs Early and frequent
 > [!note] Late and one-time
@@ -642,6 +649,11 @@ Can make use of simple tracking tools like online spreadsheets or general-purpos
 > 
 > ![jira-issue-tracker|500](../assets/jira-issue-tracker.png)
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 ### Work Breakdown Structure
 > [!note] Work Breakdown Structure
 > A **work breakdown structure** (WBS) is a hierarchical decomposition of the project's scope into smaller, manageable pieces of work.
@@ -673,6 +685,11 @@ All tasks should be **well-defined**, to be clear as to *when* the task will be 
 - "implement component X" is better than simply "more coding"
 - "find a suitable tool to test UI" is better than simply "do research on UI testing"
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### Gantt Chart
 > [!note] Gantt Chart
 > A Gantt **Chart** is a 2D bar chart drawn as time versus tasks (as horizontal bars).
@@ -681,7 +698,6 @@ All tasks should be **well-defined**, to be clear as to *when* the task will be 
 > - diamonds: important deadline/milestone
 >   
 >   ![gantt-chart|350](../assets/gantt-chart.png)
-
 ### PERT Chart
 > [!note] PERT Chart
 > A Program Evaluation Review Technique (PERT) chart uses graphical technique to show the order/sequence of tasks. It is based on the simple idea of drawing a directed graph where:
@@ -699,6 +715,11 @@ PERTs help determine the following:
 > [!note] Critical Path
 > **Critical Path** is the path in which any delay can affect the project duration. It is important to ensure tasks on the critical path are completed on time.
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 ### Team Structures
 Regardless of the type of team structure, it is good practice to assign roles and responsibilities.
 - someone clearly in charge of each aspect of the project $\implies$ tendency for ownership is higher. If everyone is responsible for everything, then it can result in more chaos and less responsibility
@@ -708,11 +729,6 @@ Regardless of the type of team structure, it is good practice to assign roles an
 - a.k.a. democratic team structure.
 - more suited to school projects where students are all peers. School projects have low-stakes and are short-lived.
 
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 > [!fail] Disadvantage of Egoless Team
 > - democratic nature means higher risk of team falling apart as there is no authority figure to manage the team and resolve conflicts.
 ##### (B) Chief Programmer Team
@@ -744,6 +760,11 @@ Proposed by Frederick brooks to emulate surgical team in operating room.
 > It allows for **consistency** in projects for it to proceed in an organized, predictable manner.
 
 Workflows have two key dimensions as shown below $\textemdash$ collaboration and integration strategy.
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 #### Dimension 1: Collaboration Model
 Who is allowed to push to the main repository?
 1. **Centralized model** $\textemdash$ all team members push to a single shared repository.
@@ -763,7 +784,6 @@ How often changes are merged into the main line of development.
 	- branches are very short-lived as developers make small changes and merged them frequently
 	- high reliance on practices like automated testing & feature flags to keep the trunk stable and releasable at all times.
 	- in its simplest form, does not require feature branches (just do everything on `main` or `master`)
-
 #### Resultant Workflows
 - **Centralised + Feature-branch:** Everyone works in one shared repository, keeping each feature on its own long-lived branch until it is finished and merged.
     
@@ -780,6 +800,11 @@ Common workflow for open source/larger projects.
 > 
 > This uses a combination of the forking model and the feature branch strategy. It provides a good foundation for learning Git workflows as it can be considered more complex than others.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Example Workflow
 ![forking-workflow-w-branching|450](../assets/forking-workflow-w-branching.png)
 1. Jean creates new branch in local repo and fixes a bug in that branch (new branch is needed so that she can have $\gt 1$ PR at a time).
