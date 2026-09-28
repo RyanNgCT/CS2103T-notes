@@ -81,6 +81,11 @@ Requirements are bound to keep changing while the product is being built because
 - the **world that the product lives in changes** (i.e. new regulation affects the implementation, competitor ships a new feature that users expect from the app).
 - team learns what things actually cost (i.e. learn that some features not worth the effort).
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 > [!warning] Remarks
 > - specification that is outdated does not become harmless, it becomes misleading (do extra work that is not required)
 > - every change is a decision about what will not be built (need to visit the priorities that are competing)
@@ -210,6 +215,11 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 	- The list should be sortable by student name and post count
 	```
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 > [!warning] Other useful info for user stories
 > - **Priority**: how important the user story is.
 > - **Size**: estimated effort to implement the user story.
@@ -259,7 +269,9 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 
 Use the above two to create lists of features
 $$
-\text{Prose } + \text{ User Stories} \implies \text{Feature Lists}
+\begin{align}
+\text{Prose } + \text{ User Stories} \implies \text{Feature Lists} \\\\\\\\
+\end{align}
 $$
 **Example of Feature List (truncated)**
 > - Basic play – Single player play.
@@ -471,6 +483,11 @@ void trimInput() {
 }
 ```
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### 3. Explain the `What` and `Why`, but NOT the `How`
 Should explain:
 - **what the code is supposed to do** $\textemdash$ so that user can verify correctness of implementation $\implies$ helps readers to detect bugs
@@ -517,6 +534,12 @@ void printOwing() {
 }
 ```
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
+
 **Refactored Version**
 ```java
 void printOwing() {
@@ -562,6 +585,11 @@ Code smells are a way to identify refactoring opportunities.
 - [Shotgun Surgery](https://refactoring.guru/smells/shotgun-surgery): One feature change requires many small edits across many classes, so bring the scattered responsibility together.
 - [Data Class](https://refactoring.guru/smells/data-class): A class merely exposes data through fields/getters/setters while other classes implement its behaviour, so move relevant behaviour into the class that owns the data.
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 > [!tip] Periodic refactoring
 > **Periodic refactoring** is a good way to pay off technical debt that a codebase has accumulated.
 > - technical debt is a metaphor referring to cruft or deficiencies that make it harder to modify and extend the system further.
@@ -610,6 +638,11 @@ java -disableassertions <Class-to-run>
 > JUnit assertions are more powerful and customized for testing.
 > - JUnit assertions are not disabled by default.
 > - use *JUnit assertions in testing*; Java `assert` in *functional code (production code)*.
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ### Usage of Assertions
 **Can be used liberally** in code as performance impact is low and provide additional safety, to confirm that programmer's assumptions are correct.
 
