@@ -1,5 +1,9 @@
 ### Question 1
 ##### Must-have User Story
+- tutor can view the code in a PR
+- tutor can login to the system
+
+Make sure main features all have user stories.
 
 | As a `<User>` | I want to `<Action/Goal>`                                                                   | So that `<Benefit>`                              |
 | ------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------ |
@@ -15,6 +19,11 @@
 - When a tutor searches for PRs requiring review, the PRT should display results within 0.1 seconds, for up to 100 PRs.
 - Tutors must sign in with a code on an Authenticator app before being granted access to their account, including when they sign in on a new device.
 
+
+For NFRs, we can specify the scope boundaries.
+- for functional requirement, should **not** have `will not perform` or `should not`
+
+Number of users must be quantifiable.
 ##### Glossary
 - GitHub API $=$ the application interface that PRT uses to retrieve and update pull request information on GitHub.
 - PR $=$ a proposed set of changes to a codebase that others can review before changes are applied to the codebase.

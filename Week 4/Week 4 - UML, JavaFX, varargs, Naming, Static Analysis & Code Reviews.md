@@ -52,8 +52,11 @@ Models can be used as instructions for building software.
 
 
 ## 4.2 Basics of Class and Object Diagrams
+- Useful to model how relevant objects interact with each inside software.
+
+
 Format of class diagram:
-- ClassName (compulsory)
+- `ClassName` (compulsory)
 - properties (optional)
 - methods (optional)
 

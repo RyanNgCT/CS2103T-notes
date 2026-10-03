@@ -10,7 +10,8 @@ Use cases is a technique used for specifying requirements.
 
 **Use cases** come in two forms $\textemdash$ diagram and textual forms.
 - Use case itself is a ***scenario*** of users interacting with a system.
-- Use cases can consist of flows detailing the unique identifier, system, use case, actor and steps involved.
+- Use cases can consist of flows detailing the system, use case, actor and steps involved.
+	- note that the unique identifier is **optional**. It is useful but *not required*.
 ```
 System: A Learning Management System (LMS)
 Actor: Student
@@ -30,7 +31,7 @@ Use Case: Upload file
 >   ![use-case-diagram-eg|250](../assets/use-case-diagram-eg.png)
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 #### Components of Use Case Diagrams
@@ -77,7 +78,7 @@ Tips for modelling user-system interactions
 > 	- use case step refers to behaviour that is not externally visible (user not aware about it) $\textemdash$ *LMS saves the file into the cache and indicates success.*
 > <br>
 > 3. A step gives the **intention of the actor**, and not the mechanics
-> 	- UI details are usually omitted so that UI designer can have as much flexibility as possible $\implies$use case specification should be as general as possible about the UI.
+> 	- ==UI details are ***usually omitted***== so that UI designer can have as much flexibility as possible $\implies$use case specification should be as general as possible about the UI.
 > 	  
 > 	  ![use-case-specs-ui|370](../assets/use-case-specs-ui.png)
 > <br>
@@ -221,9 +222,13 @@ $$
 > **Guarantees** specify what a use case promises to return at the end of its operation.
 > - similar to acceptance criteria for user stories $\textemdash$ state the *definitive and observable* result that decides whether the interaction is complete
 > - usually placed *after* preconditions and *before* the MSS
-
 ##### Layout for Preconditions, Guarantees and MSS in use case
 ![use-case-preconditions-and-guarantees](../assets/use-case-preconditions-and-guarantees.png)
+#### Postconditions
+> [!note] Postconditions
+> A **Postcondition** is a condition that holds true no matter what, at the end of the use case.
+> - they are optional and not always required.
+> - i.e. *destination balance increases by the transfer amount*
 
 ### Utilizing Use Cases
 Can use **actor generalization** in use case diagrams using a symbol similar for inheritance in UML.
@@ -238,7 +243,7 @@ Can use **actor generalization** in use case diagrams using a symbol similar for
 > - instead, details can be provided in the use case descriptions.
 $$
 \begin{align}
-\\\\\\\\
+\\
 \end{align}
 $$
 #### System Requirements
@@ -279,11 +284,6 @@ Requirements can be kept in a single document or using multiple requirements for
 - user stories in a tracker
 - glossary in a wiki
 - prototypes in a design tool
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\
-\end{align}
-$$
 ### Requirements vs Specification
 For single requirements document, there are two common variants $\textemdash$ product requirements document or software requirements specification.
 > [!note] Product Requirements Document (PRD)
@@ -370,9 +370,11 @@ Multi-level design can be done in a top-down manner, bottom-up manner or a mix o
 > **Top-down design** involves designing the high-level elements first and then fleshing out the lower levels later.
 > - useful when designing ***big*** and ***novel*** systems where the high-level needs to be stable before lower levels can be created (starting with something simpler)
 
+- Start with high level design (architecture, responsibilities of components) and then we decide implementations and interactions between components, then iterate.
+
 $$
 \begin{align}
-\\\\\\
+\\
 \end{align}
 $$
 > [!note] Bottom-up design
@@ -387,17 +389,19 @@ $$
 > - not scalable for big systems (difficult to see the macro view with many low-level details) and hard to integrate components
 > 	- need to eventually group things
 
-Mixed approach involves using top-down when designing upper levels and switching to bottom-up when designing lower levels.
+**Mixed approach** involves using top-down when designing upper levels and switching to bottom-up when designing lower levels.
 - it is more common to start with top-down and switch to bottom-up halfway
 
 ### Approach 2: Agile Design
+Implementing what we need for each iteration (design only for a few simple features at a time).
+
 > [!note] Agile Design
 > **Agile Designs** are emergent and are ***not defined upfront***. Since system design emerges over time with new and evolving requirements, one just needs to **start with a minimal high-level design** and **evolve it iteratively** as necessary.
 > - Agile approach *does not produce* a *fully-documented set of models* before proceeding with coding.
 > - Expects the design to evolve over product lifetime, but the architecture should remain relatively stable.
 > - Have a simple design and a general direction: i.e. have some initial architectural modelling at the very beginning of the project.
 
-The opposite of this is having a **full design** upfront.
+The opposite of this is having a ==**full design** upfront== (come up with the full design first).
 
 Can also mix agile with top-down and bottom-up as part of a new iteration.
 ## 7.4 Design: Fundamentals
@@ -553,6 +557,7 @@ $$
 Non-cohesive examples
 - `EmailMessage` class deals with login functionality (already wrong).
 ## 7.6 Integration Approaches
+Relates to the team project, `tP`.
 ### Approach Comparison 1: Late and one-time vs Early and frequent
 > [!note] Late and one-time
 > In **late and one-time**, we wait until all components are completed and integrate all finished components near the *end of the project*.
@@ -574,7 +579,7 @@ Non-cohesive examples
 
 $$
 \begin{align}
-\\\\\\\\\\
+\\\\\\
 \end{align}
 $$
 > [!success] Advantages of big-bang for school project
@@ -588,11 +593,13 @@ $$
 > - if team members have not worked together before, then probability of integration problems $\uparrow$
 
 
-| Integration approach | Order of integration                                                            | Temporary test code needed                                                     | Main advantage                                          | Main drawback                                          |
-| -------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------ |
-| Top-down             | Integrate higher-level components first, then lower-level components.           | **Stubs** replace lower-level components that are not ready yet.               | Finds high-level design and workflow problems early.    | Stubs may be needed for many lower-level dependencies. |
-| Bottom-up            | Integrate lower-level components first, then higher-level components.           | **Drivers** simulate higher-level components or the UI that are not ready yet. | Lower-level components can be tested thoroughly early.  | High-level workflow problems may be found later.       |
-| Sandwich             | Integrate from both the top and bottom at the same time, meeting in the middle. | May need both **stubs** and **drivers**.                                       | Can discover both high- and low-level problems earlier. | More coordination and planning is needed.              |
+| Integration approach               | Order of integration                                                            | Temporary test code needed                                                     | Main advantage                                          | Main drawback                                          |
+| ---------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------ |
+| Top-down                           | Integrate higher-level components first, then lower-level components.           | **Stubs** replace lower-level components that are not ready yet.               | Finds high-level design and workflow problems early.    | Stubs may be needed for many lower-level dependencies. |
+| Bottom-up                          | Integrate lower-level components first, then higher-level components.           | **Drivers** simulate higher-level components or the UI that are not ready yet. | Lower-level components can be tested thoroughly early.  | High-level workflow problems may be found later.       |
+| Sandwich (*not a design approach*) | Integrate from both the top and bottom at the same time, meeting in the middle. | May need both **stubs** and **drivers**.                                       | Can discover both high- and low-level problems earlier. | More coordination and planning is needed.              |
+> [!note] Continuous Integration
+> The **continuous integration approach** is where every PR is merged and integrated into the codebase before moving on to the next PRs are frequently merged and each integration is checked using automated build and tests.
 
 ## 7.7 Project Management: Scheduling and Tracking
 ### Milestones
@@ -647,11 +654,11 @@ Can make use of simple tracking tools like online spreadsheets or general-purpos
 > 
 > Other dedicated issue trackers include Jira and Linear.
 > 
-> ![jira-issue-tracker|500](../assets/jira-issue-tracker.png)
+> ![jira-issue-tracker|470](../assets/jira-issue-tracker.png)
 
 $$
 \begin{align}
-\\\\\\\\\\\\
+\\
 \end{align}
 $$
 ### Work Breakdown Structure
