@@ -1,5 +1,3 @@
-
-
 ## 8.4 Testing Types
 ### Integration Testing
 Assumes that system is *divided into components* are and have **passed their own unit tests**.

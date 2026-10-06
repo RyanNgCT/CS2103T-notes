@@ -147,6 +147,12 @@ In UML notation, underline denote `static` / class level methods and attributes.
 > **Associations** are connections between objects in an Object-Oriented solution that interact with each other in a network.
 > - i.e. associations form between `Course` object and multiple `Student` objects in a LMS system.
 
+An association requires an object to **keep a reference** to another object, typically in an instance field. Simply receiving an object as a method parameter and using it temporarily creates a dependency too.
+**Example**
+- `Bot helper;` as an instance field $\implies$ **association**
+- Using a `Bot` parameter without storing it $\implies$ **dependency**
+- Accessing `Bot.MAX` or calling `Bot.someStaticMethod()` $\implies$ **dependency**
+
 > [!example] Properties of Associations
 > 1. Associations in an object structure can **change over time**.
 > 	- i.e. there can be new or less `Student` objects for a given `Course` as more of them take or drop it.
@@ -402,4 +408,17 @@ Association roles and labels are typically omitted. Include them when needed to 
 - Association labels or roles are **omitted** unless they add value.
 	- must provide more info that is not already present in the diagram.
 
+## 4.3 Intermediate Class Diagrams
 
+Class diagrams can show different types of relationships between classes $\textemdash$ including inheritance, compositions, aggregations and dependencies.
+### Notes
+
+> [!note] UML Notes
+> **UML Notes** can augment UML diagrams with additional information and can be shown either connected to a particular element or not connected at all.
+> 
+> ![UML-note-eg|400](../assets/UML-note-eg.png)
+
+> [!note] Constraint**
+> A **constraint** can be provide inside a note within curly braces. We can use natural language or formal notation to specify constraints.
+### Modelling Inheritance Relationships
+A superclass is said to be more general than its subclass. Conversely, the subclass is said to be more specialized than its superclass.

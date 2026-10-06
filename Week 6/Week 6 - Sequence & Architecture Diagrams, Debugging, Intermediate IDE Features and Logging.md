@@ -394,7 +394,7 @@ Dashed arrows show a dependency relationship between components.
 >A component is simply a unit of code that is treated as one part with a single responsibility (i.e. a separate library, module or entirely separate program that can be reached via network).
 >- In Java, this refers to a package or group of packages $+$ a type declaring what is offered.
 >
->	![components-example-java](../assets/components-example-java.png)
+>	![components-example-java|450](../assets/components-example-java.png)
 >
 ### Different Diagrams of one system
 Architecture diagrams can differ in what and how much detail is shown.
@@ -833,7 +833,6 @@ Right click an existing breakpoint and then set a condition
 - use `.equals(<expression>)` for strings
 
 ![week6-tutorial-task-2|600](../assets/week6-tutorial-task-2.png)
-
 ### Navigation
 Navigation via navigation bar and tool windows.
 - breadcrumb trail can be used or disabled where necessary
@@ -846,8 +845,7 @@ Navigate to previous location using `Ctrl-Alt-Left Arrow`.
 
 Navigating between tests and methods they are testing using `Ctrl-Shift-T`
 
-
-### Tutorial
+## Tutorial Notes
 In sequence diagram, no such thing as italics in sequence diagrams.
 
 Arrow is a representation of the control, not the return values that it returns.
