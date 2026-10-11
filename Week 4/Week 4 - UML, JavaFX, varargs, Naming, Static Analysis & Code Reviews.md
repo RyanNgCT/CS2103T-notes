@@ -310,7 +310,12 @@ class MineField {
 > [!warning] Remark
 > There is no default multiplicity is UML. If the multiplicity of an association is absent, it is **not specified.**
 #### Exercise for Association Annotations
-![association-annotations-exercise|550](../assets/association-annotations-exercise.png)
+*Diagram*
+![association-annotations-exercise|600](../assets/association-annotations-exercise.png)
+Navigability is from `Box` to `Item`.
+- arrowhead is added on top of the line.
+- `parts` is an array of size `10`, so we can put up to `10` objects. We can also add the association role (usually the variable name).
+- unless stated specifically (to be exactly `1`), the multiplicity of `spareItem` is `0..1`
 
 ```java
 class Box {
@@ -338,7 +343,7 @@ class Lid {
 ```
 ### Object Diagrams
 > [!note] Object Diagram
-> An **Object diagram** shows object structure at a given point in time. It shows a concrete snapshot of the class structure at a given moment by depicting instances (i.e. objects) and how they are linked.
+> An **Object diagram** shows *object structure* at a *given point in time*. It shows a concrete snapshot of the class structure at a given moment by depicting instances (i.e. objects) and how they are linked.
 > 
 > Object diagrams are the **instantiations** of class diagrams.
 #### Old Example
@@ -407,6 +412,11 @@ Association roles and labels are typically omitted. Include them when needed to 
 
 - Association labels or roles are **omitted** unless they add value.
 	- must provide more info that is not already present in the diagram.
+
+#### Exercise for Association Annotations
+Following the earlier exercise of the Class Diagram relating `Box`, `Lid` and `Item`.
+
+![obj-diagram|350](../assets/obj-diagram.png)
 
 ## 4.3 Intermediate Class Diagrams
 

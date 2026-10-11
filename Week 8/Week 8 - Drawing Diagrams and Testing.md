@@ -108,10 +108,11 @@ Both system and acceptance testing focus on testing the product, from the outsid
 | Done against the system specification                           | Done against the requirements specification                                                        |
 | Done by testers of the project team                             | Done by a team that represents the customer (can be real users or testers representing real users) |
 | Done on the development environment or a *test bed*             | Done on the deployment site or on a *close simulation* of the deployment site                      |
-| Both negative* and positive test cases                          | *==More focus==* on positive test cases (does not mean negative are completely excluded).          |
+| Both ==🔴negative* and positive test== cases                    | ==🔴*More focus*== on **positive test cases** (does not mean negative are completely excluded).    |
 | POV of the QA                                                   | POV of the user                                                                                    |
 | *The system shall allow sorting by the sender's email address.* | *I want to find an email from a given sender quickly.*                                             |
 - *Negative test cases* are cases where the SUT is not expected to work normally (i.e. provided incorrect inputs).
+- System specification corresponds to the requirements specification.
 
 #### System vs Requirement specification
 Requirements and System specifications need not be the same, but they can be contained within a single document.

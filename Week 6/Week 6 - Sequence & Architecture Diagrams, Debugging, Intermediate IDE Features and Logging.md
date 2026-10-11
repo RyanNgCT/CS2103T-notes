@@ -73,7 +73,7 @@ We invoke `:TextUi`, an unnamed instance of the class `TextUi`. This is only all
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\
 \end{align}
 $$
 #### Erroneous Notations
@@ -118,11 +118,6 @@ Instantiating object consists of two parts:
 > 
 > 	![sequence-diagram-minimal-eg|300](../assets/sequence-diagram-minimal-eg.png)
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 ### Object Deletion
 UML uses an `X` at the end of a lifeline of an object to indicate deletion.
 - indicating `X` $=$ object ceases to exist at that point
@@ -156,6 +151,11 @@ class Chef {
 
 	![sequence-diagram-obj-deletion-eg2|250](../assets/sequence-diagram-obj-deletion-eg2.png)
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ### Self-invocation
 We can show an object calling its own method as follows.
 
@@ -209,11 +209,6 @@ Break down the above into three steps.
 
 ![unrolling-methods-2|250](../assets/unrolling-methods-2.png)
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 ### Alternative Paths
 UML uses `alt` frames to indicate alternative paths.
 - each frame consists of $\ge 1$ partition.
@@ -396,6 +391,11 @@ Dashed arrows show a dependency relationship between components.
 >
 >	![components-example-java|450](../assets/components-example-java.png)
 >
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ### Different Diagrams of one system
 Architecture diagrams can differ in what and how much detail is shown.
 - both 4 $+$ 1 and C4 models are meant for large systems as they value-add when a system has many components in several places.
@@ -422,6 +422,11 @@ Organization of different kinds of architectural information.
 > 
 > ![4+1_view|400](../assets/4+1_view.svg)
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### (B) C4 model
 Provide a multi-tiered view of the static structure of an application
 
@@ -654,6 +659,11 @@ int computeTotal() {
 3. Mental model of the code is wrong $\textemdash$ debugging while holding pre-existing incorrect assumptions can reproduce blind spots. 
 	- debugging needs to be driven by evidence from running the program, in addition to reasoning.
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 > [!tip] How to not debug programs
 > When debugging programs, we should produce information instead of just producing activity (which the following do not do).
 > 1. **Stare and hope** (for the bug to reveal itself) $\textemdash$ inspection of code, but not the state
@@ -692,6 +702,11 @@ We can still investigate a failure despite not being able to reproduce it.
 - every element removed while failure still persists eliminates a whole category of possible causes.
 - ==*shrinking the input space:*== keep cutting input space in half and test each half (kind of like binary search). Sometimes halving search space doesn't work as failure needs two elements that were separated.
 - ==*simplify the code path:*== strip away unrelated features, config and method calls until only the failing core remains.
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 #### 4. Find origins
 Origins are place where the state could have first gone wrong.
 - state is correct before and wrong after it.
@@ -730,6 +745,11 @@ Running one check, then discarding that part of the search space that is ruled o
 > - **develop incrementally and test as you go**
 > **- use pre-existing static checks** $\textemdash$ compiler warnings, linters, `@Override`, generics and `final`
 > - **Log at component boundaries** so that failures reported from field arrives with context attached.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### 7. Correct
 
 > [!example] Principles of Correcting / Fixing Bugs
@@ -774,6 +794,11 @@ Once a candidate fix surfaces, we can:
 > - reproducible and local $\implies$ debugger
 > - needs to survive production $\implies$ logging
 > - want to catch problem @ origin $\implies$ assertions
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### Using a Debugger
 Enables on to pause running program, inspect and control it without modifying the code.
 ##### Breakpoints
