@@ -1,10 +1,11 @@
 ## 9.1 Conceptual Class Diagrams (OODMs)
 Analytical process for identifying objects and classes is recognized as one of the most difficult areas of object-oriented development.
+- OOP believes in structuring the solution to match entities and objects in the real world.
 
 > [!note] Domain Modeling
-> **Domain Modeling** refers to modeling the problem domain, including the relevant information required to be examined to understand a problem in the real world.
+> **Domain Modeling** refers to modeling the *problem domain*, including the relevant information required to be examined to understand a problem in the real world.
+> - knowledge of the problem itself is the problem domain.
 > - useful for understanding the problem domain and therefore the success of the project.
-
 ### How-to: domain modeling?
 It can be done using:
 - **domain-specific modeling notation**, provided this exists (i.e. modeling banking workflows using elements to represent loans, accounts, transactions etc.).
@@ -16,26 +17,34 @@ It can be done using:
 > - are a might lighter version of class diagrams
 > - a.k.a. OO domain models (or OODMs)
 
-Are not the same as conceptual class diagrams (CCDs), which are one of the many types of domain model for modeling OOP problems.
+CCDs are only one of the many types of domain model for modeling OOP problems.
+
+CCD/OODMs are the **structure** that **support certain behaviours** indicated by the *association labels*.
 #### Example: CCD of snakes and ladders
-- Played by two or more `Player`s using a `Board` and a die and the `Board` has a number `Snake`s and `Ladder`s.
+- Played by two or more `Player`s using a `Board` and a `Die` 
+- The `Board` has a number `Snake`s and `Ladder`s.
 - `Board` has 100 `Square`s each marked `1` to `100`.
 - Each `Player` owns a `Piece`, which can be moved from one square to another.
-- `Player`s take `Turn`s to throw the die.
+- `Player`s take `Turn`s to throw the die (even something conceptual like a `Turn` is modelled as a class).
 
 ![ccd-snakes-and-ladders|400](../assets/ccd-snakes-and-ladders.png)
 
 > [!example] Properties of Conceptual Class Diagrams
-> 1. CCDs **do not contain solution-specific classes** (i.e. classes $\in \text{Solution Domain}, \not\in \text{Problem Domain}$) $\implies$ are about the problem domain.
+> 1. CCDs **==🟡model the solution==** and **do not contain solution-specific classes** (i.e. classes $\in \text{Solution Domain}, \not\in \text{Problem Domain}$) $\implies$ are about the problem domain.
 > 	- i.e. `DatabaseConnection` can appear in a class diagram, but not in a CCD since it is related to the solution but is not an entity in the problem domain.
-> 	- Class Diagrams are about the solution domain
+> 	- *Class Diagrams* are about the *solution domain*.
 > <br>
 > 2. CCDs **represent the class structure of the problem domain** and *not their behaviour*.
 > 	   - similar to class diagrams.
 > 	   - to show behaviour, use sequence diagrams.
 > <br>
 > 3. CCD notation is a **subset of class diagram notation** that *omits methods and navigability*.
+> 	- navigability and methods are considered to be part of the solution
+> 	- we only concern ourselves with entities, attributes and connections.
 
+Any class within an OODM should be something within the problem domain.
+- A university's OODM can consist of `Student`, `Grade` and `AcademicMentor`.
+- But a `StudentArrayList` is more likely to be found in the solution domain that one may build to solve the problem.
 ## 9.2 Activity Diagrams
 > [!note] Workflows
 > **Workflows** involved in software projects define the flow in which a process or set of tasks is executed.
@@ -113,5 +122,17 @@ All parallel paths **should be completed** before the execution can start on the
 **Example:** Parallel paths for online catalog browsing
 ![online-catalog-browsing-parallel-paths|200](../assets/online-catalog-browsing-parallel-paths.png)
 
-> [!warning] Remark: Interleaving
+> [!warning] Remark: Interleaving Steps in Parallel Paths
 > In parallel paths, interleaving between steps are possible, as long as **all paths are completed eventually** and **actions** in each path **follow the given order**.
+### Intermediate Activity Diagrams
+> [!note] Rake Notation
+> The rake notation indicates a part of an activity that is part of a separate diagram.
+##### Example: `Move piece` in "Snakes and Ladders"
+To not have the surrounding border for `move piece`
+![oodm-rake-notation|550](../assets/oodm-rake-notation.png)
+
+### Swim Lanes
+> [!note] Swimlane Diagrams
+> It is possible to partition an activity diagram into **swimlanes** to show who is doing what action.
+> 
+> ![swimlane-eg|270](../assets/swimlane-eg.png)
