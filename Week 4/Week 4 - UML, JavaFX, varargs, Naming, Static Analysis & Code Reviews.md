@@ -190,12 +190,13 @@ Association Decorations include:
 > **Association Labels** describe the meaning of the association. The ***arrow head*** indicates the **direction** in which the label is to be read.
 > 
 > ![association-label|400](../assets/association-label.png)
+
+Optional to put this for both Class Diagrams and CCDs.
 ###### Example: Admin and Student
 Association labels describing the same relationship.
 ![association-label-eg|500](../assets/association-label-eg.png)
 - `Admin` object uses a `Student` object $\implies$ `Admin` class is associated with `Student` class (based on *Property 2*).
 - `Student` object is used by an `Admin` object $\implies$ `Admin` class is associated with `Student` class.
-
 ##### 2. Association Roles
 > [!note] Association Role
 > An **association role** indicates the role played by the classes in the association relationship.
