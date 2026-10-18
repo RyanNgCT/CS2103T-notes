@@ -1,0 +1,336 @@
+## 10.1 Design Patterns
+> [!note] Design Pattern
+> A **design pattern** is an *elegant reusable solution* to a *commonly recurring problem* within a *given context* in software design.
+
+There are patterns for both the problem and the solution.
+#### Examples of Recurring Design Problems
+The two recurring design problems are Design Context and Recurring Problem.
+
+| Design Context                                                                                          | Recurring Problem                                                                             |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Assembling a system that *makes use of other existing* systems implemented using different technologies | How to connect components using *different technologies*?                                     |
+| UI needs to be updated when the data in the application backend changes                                 | How to initiate an update to the UI when data changes without coupling the backend to the UI? |
+|                                                                                                         | i.e. multiple focal points in a single room.                                                  |
+
+> [!tip] Design Patterns
+> Design patterns are the "better solutions" that have been discovered and refined over time after repeated attempts to solve problems.
+> -  *Design patterns* popularized by seminal book *"Design Patterns: Elements of Reusable Object-Oriented Software"* by the Gang of Four (GoF book)
+> 	- organized into creational (for creating objects), structural, behavioural
+
+Design patterns are domain-, problem-, technology-specific.
+- don't have to learn all the details of the patterns, but just the context and the problem $\implies$ what is the problem and where does it happen?
+- design patterns bring in the experience of others
+
+**Patterns** are **not the solution** for **everything**. They have benefits and costs of patterns.
+- should only apply when benefits outweigh the costs.
+
+noob + patterns = pro
+#### Example of Patterns
+1. Singleton
+2. Façade
+3. Command
+4. Model-View-Controller
+5. Observer
+### Format of Design Patterns
+A common format includes following 3 compulsory and 3 optional components:
+1. **Context** $\textemdash$ situation or scenario where the design pattern was encountered.
+2. **Problem** $\textemdash$ main difficulty to be resolved
+3. **Solution** $\textemdash$  core of the solution (includes only the most general details; requires refinement for specific context).
+4. **Anti-patterns** $\textemdash$  commonly-used solutions which are usually incorrect and/or inferior to the design pattern.
+	- related to patterns, but not a must-have component.
+	- stupid solutions to recurring problems that look like good ones.
+5. **Consequences** $\textemdash$  identifying the pros and cons of applying the pattern
+6. Other useful info $\textemdash$  code examples, known uses, other related patterns etc.
+### Singleton Pattern
+#### Context
+> [!note] Singleton
+> **Singletons** are the single instances of classes, which should not be instantiated more than once (i.e. the `ModelController` class of a system).
+
+One and only one object of a certain class is shared by others (i.e. a single connection to a server or database at once).
+#### Problem
+A normal class can be instantiated multiple times by invoking the constructor.
+#### Solution
+Make the constructor of the singleton class `private` $\implies$ because `public` constructors allow others to instantiate the class at well.
+
+Provide a `public` class level method to access the single instance.
+#### Notation and Implementation
+![logic-singleton|160](../assets/logic-singleton.png)
+`<<Singleton>>` uses UML stereotype notation, used to optionally indicate the purpose/role played by the element.
+- general format is `<<role/purpose>>`
+
+```java
+class Logic {
+    private static Logic theOne = null;
+
+    private Logic() {
+        // ...
+    }
+
+    public static Logic getInstance() {
+        if (theOne == null) {
+            theOne = new Logic();
+        }
+        return theOne;
+    }
+}
+```
+- `private` constructor to prevent instantiation from outside the class.
+- single instance maintained by `private` class-level (or `static`) variable `theOne` (of type `Logic`).
+	- keep the sole `Logic` object within the class itself.
+- Access is provided by `public static` method `getInstance()`  to instantiate a single copy of the singleton class. Subsequent calls to this return just the single instance of the class.
+	- can call the constructor within the same class.
+
+*Invoked using:*
+```java
+// somewhere else in the system
+Logic m = Logic.getInstance();
+```
+#### Why not make everything `static`?
+This will **decrease Object Oriented principles** and **Testability**.
+- in OO, which should be able to create objects.
+- making everything `static` will not work $\implies$ need to `override` behaviour in the `Stub` class.
+#### Evaluation
+> [!success] Pros of Singletons
+> - easy to apply.
+> - effective for achieving its goal with minimal effort.
+> - provides easy way to access singleton object from within the codebase.
+
+> [!fail] Cons of Singletons
+> - singleton acts like a *global variable*, which **increases coupling**.
+> - difficult to replace Singleton objects with stubs during testing (since `static` methods cannot be overridden) $\implies$ **reduces testability**.
+> - Singleton objects carry data from one test to another, even though we may want to guarantee test independence.
+
+Since there are some significant cons, should apply Singleton pattern when the risk of creating **multiple objects** (by mistake) has **real negative consequences**.
+- use it only when there are problems with multiple objects of a specific class.
+### Façade Pattern
+#### Context
+Components need to access functionality **deep inside other components**.
+- i.e. `Ui` component of a `Library` system may need to access functionality of `Book` contained within `Logic` component
+#### Problem
+Access to the component should be allowed **without exposing internal details** $\implies$ less freedom w.r.t. changes (have to worry about affecting clients).
+- *increased coupling* between internal structure and external clients
+- i.e. `Ui` can access `Book` without knowing that `Logic` contains it.
+#### Solution
+Include a façade class sitting between the component internals and users of the components $\implies$ channel the access through the added Façade class.
+- sort of like a receptionist in the office who connects calls
+#### Notation
+![facade-general-notation|330](../assets/facade-general-notation.png)
+
+- Double-angled brackets show the role played by the entity.
+
+*Example:*
+![LibraryLogic-facade-eg|280](../assets/LibraryLogic-facade-eg.png)
+
+*Another example:*
+![Storage-facade-eg|290](../assets/Storage-facade-eg.png)
+
+#### Identifying Facades
+All incoming arrows lands at a Façade class.
+- need to look deeper whether they are actually just connect clients to components.
+
+> [!success] Pros of Facade
+> - **reduces coupling**
+
+> [!fail] Cons of Facade
+> - **extra code** $\textemdash$ introduction of additional layer and class to do the connections
+> - **slower performance**
+### Command Pattern
+##### Context
+A system is required to execute a number of commands, each doing a different task.
+- i.e. system might support `Sort`, `Reset`, `List` commands etc.
+#### Problem
+Preferable that some part of the code executes the commands without having to know the different command types.
+- i.e. $\exists$ a `CommandQueue` object which is responsible for queueing and executing commands without knowledge of what each of them does.
+#### Solution
+Essential elements is to have a **general `<<Command>>` object** that can be passed around, stored, executed etc. without knowing its type, using **polymorphism**. 
+#### Notation
+General Notation is as follows.
+
+![command-pattern-notation|450](../assets/command-pattern-notation.png)
+- `<<Client>>` creates a `<<ConcreteCommand>>` object and passes it to the `<<Invoker>>`.
+- `<<Invoker>>` treats commands as the general `<<Command>>` type and calls `execute()` without knowing their concrete types.
+	- If undo is supported, `<<ConcreteCommand>>` saves the state needed to undo the operation **before execution changes that state**.
+- `<<ConcreteCommand>>` may need to be linked to its `<<Receiver>>` before being passed to the `<<Invoker>>`.
+
+#### Example of notation use
+![command-type-eg|420](../assets/command-type-eg.png)
+- `CommandCreator` creates the `List``Sort` and `Reset` command objects and adds them to the `CommandQueue`.
+- `CommandQueue` treats all of them as `Command` objects and performs the execute/undo without knowledge of the specific `Command` types.
+- Each `Command` object will have access to `DataStore` to carry out its task.
+	- `Command` can be an *abstract class* or *interface*.
+
+### Abstraction Occurrence Pattern
+
+
+## 10.2 Defensive Programming
+> [!note] Defensive Programmer
+> A **defensive programmer** codes under assumption that "if you leave room for things to go wrong. they will go wrong".
+> 
+> Thus, he proactively eliminates any room from things to go wrong.
+#### Example: Immutability of `Config` object.
+`MainApp#getConfig` allows us to retrieve the `Config`object.
+```java
+class MainApp {
+    Config config;
+    
+    /** Returns the config object */
+    Config getConfig() {
+        return config;
+    }
+}
+```
+
+If it is not meant to be modified, then one would ensure that even if the returned `Config` object is modified, it will not affect the original `config` object inside `MainApp`.
+```java
+    /** Returns a copy of the config object */
+    Config getConfig() {
+        return config.copy(); // return a defensive copy
+    }
+```
+
+### (a) Enforcing compulsory associations
+When an association has a multiplicity of `1`, i.e. compulsory for variable to hold an object, then this needs to be enforced in code.
+
+#### Example 1: `Account` and `Guarantor`
+When association is not made compulsory, possible to make the variable to hold the object to be `null`.
+
+```java
+class Account {
+    Guarantor guarantor;
+
+    void setGuarantor(Guarantor g) {
+        guarantor = g;
+    }
+}
+
+// instantiation and invocation
+Account a = new Account();
+a.setGuarantor(null);
+```
+
+Defensive programming practices like below allow us to proactively enforce the multiplicity constraint.
+```java
+class Account {
+    private Guarantor guarantor;
+
+    public Account(Guarantor g) {
+        if (g == null) {
+            stopSystemWithMessage(
+				"multiplicity violated. Null Guarantor");
+        }
+        guarantor = g;
+    }
+    public void setGuarantor(Guarantor g) {
+        if (g == null) {
+            stopSystemWithMessage(
+				"multiplicity violated. Null Guarantor");
+        }
+        guarantor = g;
+    }
+    
+    private static void stopSystemWithMessage(String message) {
+	    System.err.println(message);
+	    System.exit(1); // non-zero status indicates failure
+	}
+}
+```
+
+#### Example 2: `Manager` and `Account`
+```java
+class Manager {
+	List<Account> accounts;
+	
+	public Manager(List<Account> accts) throws Exception {
+		if (accts.size() > 8) {
+			throw new Exception(
+				"Multiplicity violated. Manager cannot have more than 8 accounts.");
+		}
+		accounts = accts;
+	}
+	
+	public void addAccount(Account acct) {
+		if (accounts.size() < 8 && !accounts.contains(acct)) {
+			accounts.add(acct);
+		}
+	}
+}
+```
+
+#### Example 3: `Marriage`
+```java
+class Marriage {
+	public Man husband = null;
+	public Woman wife = null;
+	
+	public Marriage(Man m, Woman w) {
+		if (m == null || w == null) {
+			throw new Exception("No man/woman.");
+		}
+		husband = m;
+		wife = w;
+	}
+}
+```
+
+### (b) Enforcing 1:1 associations
+
+### (c) Enforcing referential integrity
+
+### When to use
+Not necessary to be 100% defensive all the time because it can be more complicated and slower to run.
+- even though it can make the code less susceptible to misuse.
+
+Suitability includes factors like:
+- criticality of the system
+- who will use the code (other programmers)?
+- level of programming language support for defensive programming
+- overheads of being defensive
+
+## 10.3 Test Cases: Introduction (Quality Assurance)
+> [!note] Exhaustive Testing
+> **Exhaustive Testing** is not practical, aside from trivial SUTs, as it often requires a massive or infinite number of test cases.
+
+Exhaustive testing of operation to add string object to a collection may take loads of test cases.
+
+> [!quote] Testing Quote by Djikstra
+> Program testing can be used to show the presence of bugs, but not show their absence.
+### Properties of Testing
+Each test case adds monetary, manpower, and computing costs, so test cases should make ***optimal use*** of testing resources.
+- testing should be **effective** $\textemdash$ finds a high percentage of existing bugs (i.e. quantity of bugs)
+- testing should be **efficient** $\textemdash$ has a high rate of success (i.e. using a smaller # test cases to find the same number of # defects).
+
+To improve both, each new test should target a potential fault **not already targeted by existing test cases**. Test case design techniques help achieve this.
+- requires us to understand the SUT better.
+### Positive vs negative test cases
+> [!note] Positive test case
+> A **positive test case** is designed to produce a *valid or expected behaviour*.
+
+> [!note] Negative test case
+> A **negative test case** is designed to produce a behaviour indicating an *invalid or unexpected situation*, such as an error message.
+##### Example
+Testing of `print(Integer i)`.
+- positive test case $\textemdash$ `i == new Integer(50);`
+- negative test case $\textemdash$ `i == null;`
+### Terminology
+Test case design can be of three types, depending on **how much of SUT's internal details are considered** on the end of the *tester* $\implies$ based on how much is revealed.
+1. **Black-box approach** (a.k.a. specification-based/responsibility-based) $\textemdash$ test case design exclusively based on on SUT's specified external behaviour.
+	- does not know anything about the SUT, other than what it is supposed to do.
+2. **White-box approach** (a.k.a. glass-box/structured/implementation-based) $\textemdash$ test case design based on SUT's implementation code.
+	- can see what is inside $\implies$ testing the code branches, algorithms etc.
+3. **Gray-box approach** $\textemdash$ test case design ***use some important and relevant info*** about the implementation.
+	- most of the internals are largely unknown.
+	- i.e. use of different sorting algorithms based on list size $\implies$ more meaningful tests added to verify correctness of *both algorithms*.
+
+### Testing based on use cases
+Use cases can be used for system testing & acceptance testing.
+- MSS can be one test case.
+- each variation or extension can be another test case.
+
+Testers need to choose the data input by considering *equivalence partitions* and *boundary values*.
+- use case do not specify the exact data to be entered into the system.
+- combinations of considerations can result in use cases producing many test cases.
+
+To increase effectiveness and efficiency of tests, use cases of higher priority should be prioritized.
+- i.e. use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Scripted Testing|scripted approach]]** to test high priority cases and use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Exploratory Testing|exploratory approach]]** to test other areas.
+
+## 10.4 Equivalence Partitioning
