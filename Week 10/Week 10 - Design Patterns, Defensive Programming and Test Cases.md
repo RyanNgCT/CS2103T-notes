@@ -256,7 +256,7 @@ class Manager {
 }
 ```
 
-#### Example 3: `Marriage`
+#### Example 3: `Marriage`*
 ```java
 class Marriage {
 	public Man husband = null;
@@ -334,3 +334,74 @@ To increase effectiveness and efficiency of tests, use cases of higher priority 
 - i.e. use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Scripted Testing|scripted approach]]** to test high priority cases and use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Exploratory Testing|exploratory approach]]** to test other areas.
 
 ## 10.4 Equivalence Partitioning
+Most SUTs process inputs **only in a few distinct ways**, treating *groups of input* in the similar manner $\implies$ processing of all inputs is done in a **small number of distinct ways**.
+- no need and impractical to test all possible values, i.e. `[-MIN_INT, MAX_INT]`.
+
+> [!note] Equivalence Partitioning (EP)
+> **Equivalence Partitioning** is a test case design technique utilizing the fact that inputs are processed in a small number of distinct ways, to ***improve the efficiency and effectiveness*** of testing.
+
+> [!note] Equivalence Partition
+> Equivalence Partition (a.k.a. equivalence class) is a group of test inputs that are likely to be processed by the SUT in the same way.
+
+> [!success] Advantages of Equivalence Partitioning
+> Diving possible inputs into EPs:
+> - **avoids testing too many inputs from a single partition** $\textemdash$ unlikely to find bugs in the same partition. 
+> 	- **increases the efficiency of testing** by reducing redundant test cases.
+> - ensure all partitions are tested $\textemdash$  missing partitions can result in bugs going unnoticed.
+> 	- **increases the effectiveness of testing** by increasing the chance of finding bugs
+
+### Basic Components
+1. Equivalence Partitions are usually derived from the **specifications** of the SUT.
+
+> ##### Example: `isValidMonth`
+> ```java
+> public boolean isValidMonth(int month) {
+> 	if (month >= 1 && month <= 12) {
+> 		return true;
+> 	}
+> 	return false;
+> }
+> ```
+> 
+> <u>Cases to consider</u>
+> - **`MIN_INT` to `0`**: invalid months → `false`
+> - **`1` to `12`**: valid months → `true`
+> - **`13` to `MAX_INT`**: invalid months → `false`
+
+1. When the SUT has **multiple inputs**, EPs are needed for **each input**.
+
+> ##### Example
+> `duplicate(String s, int n): String`
+> - requires testing and EPs for both `s` and `n`.
+
+3. An EP **may not have adjacent values** (i.e. consecutive values may be present in different EPs).
+
+> ##### Example
+> For `isPrime(i)`:
+> - **Prime numbers:** `2, 3, 5, 7, 11, …` → returns `true`
+> - **Non-prime numbers:** `…, -1, 0, 1, 4, 6, 8, 9, …` → returns `false`
+> 
+> For example, `5` and `7` belong to the same EP even though `6`, which lies between them, belongs to the other EP.
+
+
+4. If an input has few possible values and each may behave differently, treat **each value** as its **own equivalence partition**.
+
+> ##### Example
+> For `showStatusMessage(GameStatus s): String`, returning a unique `String`:
+> - `GameStatus` is an `enum` $\implies$ each `s` will be considered as its own partition.
+
+
+5. EP is a **heuristic**: manually chosen partitions depend on assumptions about the SUT’s internal behaviour. White-box or gray-box application can make them more precise.
+
+> ##### Revisited Example: `isValidMonth`
+> 1. `1 … 12`: the range that produces true
+> 2. all other integers: the range that produces false
+
+> ##### Another Example
+> 
+> |Specification|Equivalence partitions|
+|---|---|
+|`isValidFlag(String s): boolean`  <br>Returns `true` if `s` is one of [`"F"`, `"T"`, `"D"`]. The comparison is case-sensitive.|[`"F"`] [`"T"`] [`"D"`] [`"f"`, `"t"`, `"d"`] [any other string][null]|
+|`squareRoot(String s): int`  <br>Pre-conditions: `s` is a `String` that represents a positive integer e.g., `"23"`.  <br>Returns the square root of `s` if the square root is an integer; returns `0` otherwise.|[`s` does not represent a valid number] [`s` is a negative integer] [`s` has an integer square root] [`s` does not have an integer square root]|
+
+
