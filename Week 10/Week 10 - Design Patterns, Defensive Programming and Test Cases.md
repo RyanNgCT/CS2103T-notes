@@ -2,7 +2,7 @@
 > [!note] Design Pattern
 > A **design pattern** is an *elegant reusable solution* to a *commonly recurring problem* within a *given context* in software design.
 
-There are patterns for both the problem and the solution.
+There are patterns for both the **problem** and the **solution**.
 #### Examples of Recurring Design Problems
 The two recurring design problems are Design Context and Recurring Problem.
 
@@ -21,8 +21,7 @@ Design patterns are domain-, problem-, technology-specific.
 - don't have to learn all the details of the patterns, but just the context and the problem $\implies$ what is the problem and where does it happen?
 - design patterns bring in the experience of others
 
-**Patterns** are **not the solution** for **everything**. They have benefits and costs of patterns.
-- should only apply when benefits outweigh the costs.
+**Patterns** are **not the solution** for **everything**. They have *benefits and costs* and we should only apply them when *==🟡benefits outweigh the costs==*.
 
 noob + patterns = pro
 #### Example of Patterns
@@ -158,8 +157,8 @@ General Notation is as follows.
 - `CommandQueue` treats all of them as `Command` objects and performs the execute/undo without knowledge of the specific `Command` types.
 - Each `Command` object will have access to `DataStore` to carry out its task.
 	- `Command` can be an *abstract class* or *interface*.
-
 ### Abstraction Occurrence Pattern
+**Context**
 
 
 ## 10.2 Defensive Programming
@@ -167,6 +166,14 @@ General Notation is as follows.
 > A **defensive programmer** codes under assumption that "if you leave room for things to go wrong. they will go wrong".
 > 
 > Thus, he proactively eliminates any room from things to go wrong.
+
+We don't have to worry that much if our code is defensive in nature.
+
+Defensive programming has costs associated with it $\textemdash$ requires extra effort, may complicate and slow down the code.
+#### Design by Contract
+Approach that one can take $\textemdash$ preconditions, postconditions and invariants.
+- programming environment can help us support this.
+
 #### Example: Immutability of `Config` object.
 `MainApp#getConfig` allows us to retrieve the `Config`object.
 ```java
@@ -343,14 +350,19 @@ Most SUTs process inputs **only in a few distinct ways**, treating *groups of in
 > [!note] Equivalence Partition
 > Equivalence Partition (a.k.a. equivalence class) is a group of test inputs that are likely to be processed by the SUT in the same way.
 
+Given all possibilities, *how to partition them* such that each partition will have **inputs that are treated similarly**.
+- often, the output space is smaller than the input space.
+- may not be a 1:1 map between input and outputs.
+
+Always need to consider if we can **subdivide partitions** or if we have missed certain partitions (i.e. null values).
+
 > [!success] Advantages of Equivalence Partitioning
 > Diving possible inputs into EPs:
 > - **avoids testing too many inputs from a single partition** $\textemdash$ unlikely to find bugs in the same partition. 
 > 	- **increases the efficiency of testing** by reducing redundant test cases.
 > - ensure all partitions are tested $\textemdash$  missing partitions can result in bugs going unnoticed.
 > 	- **increases the effectiveness of testing** by increasing the chance of finding bugs
-
-### Basic Components
+### Basic Components of EP
 1. Equivalence Partitions are usually derived from the **specifications** of the SUT.
 
 > ##### Example: `isValidMonth`
@@ -368,13 +380,14 @@ Most SUTs process inputs **only in a few distinct ways**, treating *groups of in
 > - **`1` to `12`**: valid months → `true`
 > - **`13` to `MAX_INT`**: invalid months → `false`
 
-1. When the SUT has **multiple inputs**, EPs are needed for **each input**.
+2. When the SUT has **multiple inputs**, EPs are needed for **each input**.
 
 > ##### Example
 > `duplicate(String s, int n): String`
 > - requires testing and EPs for both `s` and `n`.
 
 3. An EP **may not have adjacent values** (i.e. consecutive values may be present in different EPs).
+	- boundaries are the edge of a partition, rather than the group of values $\implies$ i.e. prime numbers.
 
 > ##### Example
 > For `isPrime(i)`:
@@ -403,5 +416,79 @@ Most SUTs process inputs **only in a few distinct ways**, treating *groups of in
 |---|---|
 |`isValidFlag(String s): boolean`  <br>Returns `true` if `s` is one of [`"F"`, `"T"`, `"D"`]. The comparison is case-sensitive.|[`"F"`] [`"T"`] [`"D"`] [`"f"`, `"t"`, `"d"`] [any other string][null]|
 |`squareRoot(String s): int`  <br>Pre-conditions: `s` is a `String` that represents a positive integer e.g., `"23"`.  <br>Returns the square root of `s` if the square root is an integer; returns `0` otherwise.|[`s` does not represent a valid number] [`s` is a negative integer] [`s` has an integer square root] [`s` does not have an integer square root]|
+##### Another Example: `addName`
+Name must be between 5 and 50 characters and not already in the name list.
+- take all possible inputs and divide it $\implies$ start with the biggest partition of values.
+```java 
+// input is a String, or null-delimited character array
+public void addName(String name) {
+	if (name.length() >= 5 && name.length() <= 50 && !names.contains(name)) {
+		names.add(name);
+	}
+}
+```
+
+If name values that are **too small** (i.e. $\lt 5$) and **too large** (i.e. $\gt 50$) can be considered as the same or different partitions, depending on the context.
+
+**One grouping of the partitions**
+- can consider other cases like *case sensitivity*, *presence of leading or trailing spaces* and the *data type not being a string* (for languages like Python) $\implies$ more helpful to be treated as separate partitions.
+![ep-partition|300](../assets/ep-partition.png)
+### Intermediate Components of EP
+Need to identify the EP of all data participants that can potentially influence the behaviour of the method:
+- *target object* of the method call
+- *input parameter* of the method call
+- *other data/objects* accessed by the method like global variables.
+	- may not be applicable if using black box $\implies$need to know 
+
+#### Example 1: `DataStack`
+The `Datastack` class has the `push(Object o): boolean` method
+- adds `o` to stack top if not full
+- returns `true` if `push` is successful and `false` if not
+- throws
+	- `MutabilityException` if the global flag `FREEZE==true`.
+	- `InvalidValueException` if  object to be pushed `o` is `null`.
+
+Then the EPs are as follows
+- `DataStack` object: `[full] [not full]`
+- `o`: `[null] [not null]`
+- `FREEZE`: `[true][false]` $\implies$ prevents stack changes when enabled.
+
+#### Example 2
+`markCellAt(int x, int y)` can contain boundary checks for the variable `x`, such as: `(x > 0 && x <= (W-1))`.
+- come up with a combination of valid and invalid inputs (valid inputs are bolded).
+	- `Logic`: PRE_GAME, **READY**, **IN_PLAY**, WON, LOST
+	- `x`: [MIN_INT..-1] **[0..(W-1)]** [W..MAX_INT] (assuming a minefield size of $W \times H$)
+	- `y`: [MIN_INT..-1] **[0..(H-1)]** [H..MAX_INT]
+	- `Cell` at `(x,y)`: **HIDDEN**, MARKED, CLEARED
+## 10.5 Boundary Value Analysis (BVA)
+> [!note] Boundary Value Analysis
+> **Boundary Value Analysis** is a test case design heuristic based on the observations that bugs often arise from the *incorrect handling of boundaries* of equivalence partitions.
+> - end points of boundaries are often used in branching instructions $\implies$ where programmers *can often make mistakes*.
+
+When picking test inputs from an equivalence partition, **boundary values** are **more likely** to have bugs.
+- boundary values are also known as *corner cases* $\implies$ more effective to test values *near* equivalence partitions.
+- does not suggest that we should test only values on the EP boundary.
+### Steps
+1. Decide how many test cases that one can afford to have.
+2. Pick boundaries of the partitions.
+3. In we can afford, we can test very near the boundaries (inside, outside boundaries and non-boundary values) $\implies$ code might work for normal values but fail precisely on boundary values.
+#### Example: `isPrime`
+`isPrime(i) : boolean`
+- returns `true` if `int i` is a prime number and `false` otherwise. 
+
+Find the boundary: prime numbers and non-primes.
+- prime numbers treated in a certain way, while non-primes are treated in other ways.
+- in this case, equivalence partitions **do not have boundaries.**
+### Implementing BVA
+Should try to test both boundary and non-boundary values, but prioritize boundary over non-boundary.
+- i.e. pick one non-boundary value from each EP. If one can afford more test cases, then can pick two non-boundary value.
+
+|Equivalence partition|Some possible test values (boundaries are in bold)|
+|---|---|
+|[1-12]|0,**1**,2, 11,**12**,13|
+|[MIN_INT, 0]  <br>(MIN_INT is the minimum possible integer value allowed by the environment)|**MIN_INT**, MIN_INT+1, -1, **0** , 1|
+|[any non-null String]  <br>(assuming string length is the aspect of interest)|**Empty String**, **a String of maximum possible length**|
+|[prime numbers]  <br>[“F”]  <br>[“A”, “D”, “X”]|No specific boundary  <br>No specific boundary  <br>No specific boundary|
+|[non-empty Stack]  <br>(assuming a fixed size stack)|Stack with: no elements, **one element**, two elements, **no empty spaces**, only one empty space|
 
 

@@ -312,6 +312,7 @@ Based on the functions executed in the system (i.e. testing 90 of 100 executed f
 #### 2. Statement coverage
 Based on the **number of lines of code** that have been executed (i.e. testing 23k out of 25k executed LoC).
 - ideally, we can achieve 100% statement coverage.
+- based on the state of the program, can be a subset of the full path.
 #### 3. Decision/branch coverage
 Based on the decision points exercised (i.e. `if` statement evaluated to both `true` and `false` in separate test cases $\implies$ conditional is considered to be covered).
 - did the overall conditional go both ways?
