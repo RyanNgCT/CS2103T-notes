@@ -73,8 +73,8 @@ class Logic {
     }
 }
 ```
-- `private` constructor to prevent instantiation from outside the class.
-- single instance maintained by `private` class-level (or `static`) variable `theOne` (of type `Logic`).
+- **`private` constructor** to prevent instantiation from outside the class.
+- single instance maintained by **`private` class-level (or `static`) variable** `theOne` (of type `Logic`).
 	- keep the sole `Logic` object within the class itself.
 - Access is provided by `public static` method `getInstance()`  to instantiate a single copy of the singleton class. Subsequent calls to this return just the single instance of the class.
 	- can call the constructor within the same class.
@@ -110,7 +110,7 @@ Access to the component should be allowed **without exposing internal details** 
 - *increased coupling* between internal structure and external clients
 - i.e. `Ui` can access `Book` without knowing that `Logic` contains it.
 #### Solution
-Include a façade class sitting between the component internals and users of the components $\implies$ channel the access through the added Façade class.
+Include a façade class sitting ***between the component internals and the clients*** $\implies$ *channel the access* through the added Façade class.
 - sort of like a receptionist in the office who connects calls
 #### Notation
 ![facade-general-notation|330](../assets/facade-general-notation.png)
@@ -124,8 +124,9 @@ Include a façade class sitting between the component internals and users of the
 ![Storage-facade-eg|290](../assets/Storage-facade-eg.png)
 
 #### Identifying Facades
-All incoming arrows lands at a Façade class.
+All **incoming arrows** lands at a Façade class.
 - need to look deeper whether they are actually just connect clients to components.
+- labelling the class with the `<<Facade>>` stereotype makes it an obvious facade.
 
 > [!success] Pros of Facade
 > - **reduces coupling**
@@ -142,15 +143,15 @@ Preferable that some part of the code executes the commands without having to kn
 - i.e. $\exists$ a `CommandQueue` object which is responsible for queueing and executing commands without knowledge of what each of them does.
 #### Solution
 Essential elements is to have a **general `<<Command>>` object** that can be passed around, stored, executed etc. without knowing its type, using **polymorphism**. 
+- want to be able to update and change actions and at the same time reduce the *blast radius* $\implies$ some portions of code it not aware about the other commands.
+- write most of the code against the general `Command` class and not the concrete ones. But still important to have code to construct the "concrete" `Command`s (create command and give it the receiver).
 #### Notation
-General Notation is as follows.
-
-![command-pattern-notation|450](../assets/command-pattern-notation.png)
+General Notation as follows.
+![command-pattern-notation|430](../assets/command-pattern-notation.png)
 - `<<Client>>` creates a `<<ConcreteCommand>>` object and passes it to the `<<Invoker>>`.
 - `<<Invoker>>` treats commands as the general `<<Command>>` type and calls `execute()` without knowing their concrete types.
 	- If undo is supported, `<<ConcreteCommand>>` saves the state needed to undo the operation **before execution changes that state**.
 - `<<ConcreteCommand>>` may need to be linked to its `<<Receiver>>` before being passed to the `<<Invoker>>`.
-
 #### Example of notation use
 ![command-type-eg|420](../assets/command-type-eg.png)
 - `CommandCreator` creates the `List``Sort` and `Reset` command objects and adds them to the `CommandQueue`.
@@ -176,7 +177,7 @@ To have the `<<Abstraction>>` class hold all the common info and the `<<Occurren
 - `<<Abstraction>>` by itself **does not represent a real entity** $\implies$ require both `<<Abstraction>>` type $+$ `<<Occurrence>>` type.
 - not to be confused with *"part-of"* relationships.
 
-	![abstraction-occurrence-pattern-gensol|250](../assets/abstraction-occurrence-pattern-gensol.png)
+	![abstraction-occurrence-pattern-gensol|260](../assets/abstraction-occurrence-pattern-gensol.png)
 ##### Example 1: `Book`
 ![abstraction-occurrence-pattern-eg|420](../assets/abstraction-occurrence-pattern-eg.png)
 - `BookTitle` class plays the `<<Abstraction>>` role (stores the shared details once).
@@ -211,6 +212,11 @@ If it is not meant to be modified, then one would ensure that even if the return
         return config.copy(); // return a defensive copy
     }
 ```
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### (a) Enforcing compulsory associations
 When an association has a multiplicity of `1`, i.e. compulsory for variable to hold an object, then this needs to be enforced in code.
 #### Example 1: `Account` and `Guarantor`
@@ -258,6 +264,11 @@ class Account {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Example 2: `Manager` and `Account`
 Restriction on the **maximum number of accounts** to 8 and avoid adding duplicated accounts.
 ![enforce-assoc-eg2|300](../assets/enforce-assoc-eg2.jpg)
@@ -282,6 +293,11 @@ class Manager {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Example 3: `Marriage`
 Let the `Marriage` class handle the setting/removal of references.
 ![enforce-assoc-eg3|330](../assets/enforce-assoc-eg3.jpg)
@@ -340,6 +356,11 @@ Defensive implementation of a mandatory 1-to-1 association must ensure that each
 Since Java creates objects one at a time, the multiplicity requirement is **briefly violated** while the objects are being created and linked.
 
 ![1-to-1-assoc-eg|200](../assets/1-to-1-assoc-eg.png)
+$$
+\begin{align}
+\\\\\\\\\\\\\\
+\end{align}
+$$
 ##### Option 1: keep a `Mine` without a `MinedCell`
 Assignment of `Mine` as a param (`Mine` already exists).
 ```java
@@ -397,6 +418,11 @@ james.setGirlfriend(jean);
 jean.setBoyfriend(yong);
 ```
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 **Defensive code** $\implies$ guarantees that one if the bf/gf before setting the variable.
 ```java
 public class Woman {
@@ -465,6 +491,11 @@ public class Man {
     }
 }
 ```
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### When to use
 Not necessary to be **100% defensive all the time** because it can be more complicated and slower to run.
 - even though it can make the code less susceptible to misuse.
@@ -505,6 +536,11 @@ To improve both, each new test should target a potential fault **not already tar
 > [!note] Positive test case
 > A **positive test case** is designed to produce a *valid or expected behaviour*.
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 > [!note] Negative test case
 > A **negative test case** is designed to produce a behaviour indicating an *invalid or unexpected situation*, such as an error message.
 ##### Example
@@ -526,11 +562,11 @@ Use cases can be used for system testing & acceptance testing.
 - MSS can be one test case.
 - each variation or extension can be another test case.
 
-Testers need to choose the data input by considering *equivalence partitions* and *boundary values*.
+Testers need to choose the data input by considering *equivalence partitions* and *boundary values*, which are ==🟡heuristics==.
 - use case do not specify the exact data to be entered into the system.
 - combinations of considerations can result in use cases producing many test cases.
 
-To increase effectiveness and efficiency of tests, use cases of higher priority should be prioritized.
+To increase **effectiveness** and **efficiency** of tests, use cases of higher priority should be prioritized.
 - i.e. use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Scripted Testing|scripted approach]]** to test high priority cases and use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Exploratory Testing|exploratory approach]]** to test other areas.
 
 ## 10.4 Equivalence Partitioning
@@ -603,6 +639,11 @@ Always need to consider if we can **subdivide partitions** or if we have missed 
 > 1. `1 … 12`: the range that produces true
 > 2. all other integers: the range that produces false
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 > ##### Another Example
 > 
 > |Specification|Equivalence partitions|
@@ -646,6 +687,11 @@ Then the EPs are as follows
 - `o`: `[null] [not null]`
 - `FREEZE`: `[true][false]` $\implies$ prevents stack changes when enabled.
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 #### Example 2
 `markCellAt(int x, int y)` can contain boundary checks for the variable `x`, such as: `(x > 0 && x <= (W-1))`.
 - come up with a combination of valid and invalid inputs (valid inputs are bolded).
