@@ -134,7 +134,7 @@ All incoming arrows lands at a Façade class.
 > - **extra code** $\textemdash$ introduction of additional layer and class to do the connections
 > - **slower performance**
 ### Command Pattern
-##### Context
+#### Context
 A system is required to execute a number of commands, each doing a different task.
 - i.e. system might support `Sort`, `Reset`, `List` commands etc.
 #### Problem
@@ -157,23 +157,40 @@ General Notation is as follows.
 - `CommandQueue` treats all of them as `Command` objects and performs the execute/undo without knowledge of the specific `Command` types.
 - Each `Command` object will have access to `DataStore` to carry out its task.
 	- `Command` can be an *abstract class* or *interface*.
-### Abstraction Occurrence Pattern
-**Context**
+### Abstraction Occurrence Pattern*
+#### Context
+Group of similar entities that appears to be occurrences of the same thing **share lots of common** information, but also can **differ in significant ways**.
+- i.e. Multiple copies of the same book title $\textemdash$ shares common information such as book title, author, ISBN; but differ have significant differences like purchase date and unique barcode number.
+#### Problem and Antipattern
+Using a single class to share all the details for the entities described above, repeats the **common info** in every object $\implies$ can **cause inconsistencies** if some copies are updated while others are not.
 
+| "Initial Solution" (resulting in duplication)                                                                                                                                                                                                             | Antipattern                                                                                                                                                                                                                                                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![pre-abstraction-occurrence\|400](../assets/pre-abstraction-occurrence.png)                                                                                                                                                                              | ![antipattern-abstraction-occurence-pattern\|400](../assets/antipattern-abstraction-occurence-pattern.png)                                                                                                                                                                          |
+| - requires common info to be duplicated across instances $\implies$ consistency issues and lots of work to rectify.<br><br>- if new copies (i.e. new objects) are added, then the system to ensure that the info entered is consistent w existing copies. | - enables the segregation of common and unique info using a class hierarchy system. Common info like `Name`, `Author` and `ISBN` are hardcoded.<br><br>- every time new books are bought, need to update the source code such that the system will be updated with the new classes. |
+| Each book-copy object must store its own copy of the shared details (risk of needing to update $\gt 1$ object).                                                                                                                                           | Each **new book title** requires defining a new subclass, such as `HarryPotter`, and therefore changing the source code.                                                                                                                                                            |
+#### Solution
+Let a copy of an entity be represented by two objects instead of one to enable us to separate the common and unique information to avoid duplication of information.
+##### General Solution
+To have the `<<Abstraction>>` class hold all the common info and the `<<Occurrence>>` class store all the unique info. Both `Abstraction` and `Occurrence` are just the roles played by each classes.
+- `<<Abstraction>>` by itself **does not represent a real entity** $\implies$ require both `<<Abstraction>>` type $+$ `<<Occurrence>>` type.
+- not to be confused with *"part-of"* relationships.
 
+	![abstraction-occurrence-pattern-gensol|250](../assets/abstraction-occurrence-pattern-gensol.png)
+##### Example 1: `Book`
+![abstraction-occurrence-pattern-eg|420](../assets/abstraction-occurrence-pattern-eg.png)
+- `BookTitle` class plays the `<<Abstraction>>` role (stores the shared details once).
+- `BookCopy` class plays the `<<Occurrence>>` role (stores each copy's unique `SerialNo`).
+
+##### Example 2
+![abstraction-occurrence-pattern-eg|450](../assets/abstraction-occurrence-pattern-eg2.png)
 ## 10.2 Defensive Programming
 > [!note] Defensive Programmer
 > A **defensive programmer** codes under assumption that "if you leave room for things to go wrong. they will go wrong".
 > 
 > Thus, he proactively eliminates any room from things to go wrong.
 
-We don't have to worry that much if our code is defensive in nature.
-
-Defensive programming has costs associated with it $\textemdash$ requires extra effort, may complicate and slow down the code.
-#### Design by Contract
-Approach that one can take $\textemdash$ preconditions, postconditions and invariants.
-- programming environment can help us support this.
-
+We don't have to worry that much about issues down the road if our code is *defensive in nature*.
 #### Example: Immutability of `Config` object.
 `MainApp#getConfig` allows us to retrieve the `Config`object.
 ```java
@@ -194,12 +211,11 @@ If it is not meant to be modified, then one would ensure that even if the return
         return config.copy(); // return a defensive copy
     }
 ```
-
 ### (a) Enforcing compulsory associations
 When an association has a multiplicity of `1`, i.e. compulsory for variable to hold an object, then this needs to be enforced in code.
-
 #### Example 1: `Account` and `Guarantor`
 When association is not made compulsory, possible to make the variable to hold the object to be `null`.
+![enforce-assoc-eg1|180](../assets/enforce-assoc-eg1.png)
 
 ```java
 class Account {
@@ -243,6 +259,9 @@ class Account {
 ```
 
 #### Example 2: `Manager` and `Account`
+Restriction on the **maximum number of accounts** to 8 and avoid adding duplicated accounts.
+![enforce-assoc-eg2|300](../assets/enforce-assoc-eg2.jpg)
+
 ```java
 class Manager {
 	List<Account> accounts;
@@ -263,29 +282,193 @@ class Manager {
 }
 ```
 
-#### Example 3: `Marriage`*
+#### Example 3: `Marriage`
+Let the `Marriage` class handle the setting/removal of references.
+![enforce-assoc-eg3|330](../assets/enforce-assoc-eg3.jpg)
+
 ```java
-class Marriage {
-	public Man husband = null;
-	public Woman wife = null;
-	
-	public Marriage(Man m, Woman w) {
-		if (m == null || w == null) {
-			throw new Exception("No man/woman.");
-		}
-		husband = m;
-		wife = w;
-	}
+public class Marriage {
+    private Man husband = null;
+    private Woman wife = null;
+
+    // extra information like date etc can be added
+
+    public Marriage(Man m, Woman w) throws Exception {
+        if (m == null || w == null) {
+            throw new Exception("no man/woman");
+        }
+        if (m.isMarried() || w.isMarried()) {
+            throw new Exception("already married");
+        }
+        husband = m;
+        m.enterMarriage(this);
+        wife = w;
+        w.enterMarriage(this);
+    }
+
+    public Man getHusband() throws Exception {
+        if (husband == null) {
+            throw new Exception("error state");
+        } else {
+            return husband;
+        }
+    }
+
+    public Woman getWife() throws Exception {
+        if (wife == null) {
+            throw new Exception("error state");
+        } else {
+            return wife;
+        }
+    }
+    
+	// removal of both ends of 'Marriage'
+    public void divorce() throws Exception {
+        if (husband == null || wife == null) {
+            throw new Exception("no marriage");
+        }
+        husband.removeFromMarriage(this);
+        husband = null;
+        wife.removeFromMarriage(this);
+        wife = null;
+    }
 }
 ```
+### (b) Enforcing 1:1 associations*
+Defensive implementation of a mandatory 1-to-1 association must ensure that each object is **linked to exactly one** partner.
 
-### (b) Enforcing 1:1 associations
+Since Java creates objects one at a time, the multiplicity requirement is **briefly violated** while the objects are being created and linked.
 
-### (c) Enforcing referential integrity
+![1-to-1-assoc-eg|200](../assets/1-to-1-assoc-eg.png)
+##### Option 1: keep a `Mine` without a `MinedCell`
+Assignment of `Mine` as a param (`Mine` already exists).
+```java
+class MinedCell {
+    private Mine mine;
 
+    public MinedCell(Mine m) {
+        if (m == null) {
+            showError();
+        }
+        mine = m;
+    }
+}
+```
+##### Option 2: create a new `Mine` when constructing a `MinedCell`
+- Create a new `Mine` inside the `MinedCell` constructor. 
+- While `MinedCell` is being constructed, its `mine` field remains `null` until the new `Mine` is created and assigned.
+```java
+class MinedCell {
+    private Mine mine;
+
+    public MinedCell() {
+        mine = new Mine();
+    }
+}
+```
+### (c) Enforcing referential integrity*
+Enforcing referential integrity means **keeping links between objects consistent**: when a relationship is added, changed or removed, we need to **update all affected references** so that they agree with each other.
+
+![enforce-ref-integrity-eg|300](../assets/enforce-ref-integrity-eg.png)
+##### Example of violating code
+Code below violates referential integrity since it is not defensive enough.
+![ref-integrity-violated|400](../assets/ref-integrity-violated.png)
+
+```java
+class Man {
+    Woman girlfriend;
+
+    void setGirlfriend(Woman w) {
+        girlfriend = w;
+    }
+}
+
+class Woman {
+    Man boyfriend;
+
+    void setBoyfriend(Man m) {
+        boyfriend = m;
+    }
+}
+
+Woman jean;
+Man james, yong;
+james.setGirlfriend(jean);
+jean.setBoyfriend(yong);
+```
+
+**Defensive code** $\implies$ guarantees that one if the bf/gf before setting the variable.
+```java
+public class Woman {
+    private Man boyfriend;
+    String name;
+
+    public Woman(String name) {
+        this.name = name;
+    }
+
+    public void setBoyfriend(Man m) {
+        if (boyfriend == m) {
+            return;
+        }
+        if (boyfriend != null) {
+            boyfriend.breakUp();
+        }
+        boyfriend = m;
+        if (m != null) {
+            m.setGirlfriend(this);
+        }
+    }
+
+    public void breakUp() {
+        // early exit to prevent infinite loops
+        if (boyfriend == null) {
+            return;
+        }
+        // set boyfriend as null first to prevent infinite loops
+        Man ex = boyfriend;
+        boyfriend = null;
+        ex.breakUp();
+    }
+}
+
+public class Man {
+    private Woman girlfriend;
+    String name;
+
+    public Man(String name) {
+        this.name = name;
+    }
+
+    public void setGirlfriend(Woman w) {
+        if (girlfriend == w) {
+            return;
+        }
+        if (girlfriend != null) {
+            girlfriend.breakUp();
+        }
+        girlfriend = w;
+        if (w != null) {
+            w.setBoyfriend(this);
+        }
+    }
+
+    public void breakUp() {
+        // early exit to prevent infinite loops
+        if (girlfriend == null) {
+            return;
+        }
+        // set girlfriend as null first to prevent infinite loops
+        Woman ex = girlfriend;
+        girlfriend = null;
+        ex.breakUp();
+    }
+}
+```
 ### When to use
-Not necessary to be 100% defensive all the time because it can be more complicated and slower to run.
+Not necessary to be **100% defensive all the time** because it can be more complicated and slower to run.
 - even though it can make the code less susceptible to misuse.
+- defensive programming has ***costs associated with it*** $\textemdash$ requires extra effort, may complicate and slow down the code.
 
 Suitability includes factors like:
 - criticality of the system
@@ -293,6 +476,16 @@ Suitability includes factors like:
 - level of programming language support for defensive programming
 - overheads of being defensive
 
+### Design by Contract*
+> [!note] Design by Contract (DbC)
+> **Design by contract (DbC)** is an approach for designing software that requires *defining formal, precise and verifiable interface specifications* for software components.
+> - assumes that the caller has the responsibility to ensuring preconditions are met.
+
+Is an approach that one can take $\textemdash$ **specify behaviour precisely** inside the **API**, via preconditions, postconditions and invariants.
+- code checks preconditions $\implies$ contract will *only be honoured* if these are **met**.
+	- behaviour of the operation is unspecified if preconditions not met
+- programming environment can help us support this.
+	- not built-in support in Java for DbC, have to use assertions to confirm preconditions $\implies$ DbC can be used in a OO language like Java
 ## 10.3 Test Cases: Introduction (Quality Assurance)
 > [!note] Exhaustive Testing
 > **Exhaustive Testing** is not practical, aside from trivial SUTs, as it often requires a massive or infinite number of test cases.
