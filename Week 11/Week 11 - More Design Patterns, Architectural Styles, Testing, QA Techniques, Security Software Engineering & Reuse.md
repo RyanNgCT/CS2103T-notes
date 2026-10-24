@@ -57,7 +57,6 @@ Force communication through an interface known to both parties.
 	- `addObserver(Observer)` adds new Observers to said list.
 
 - when there is a change in the `<<Observerable>>`, the `notifyObservers()` method invokes `update()` all observers in the list.
-
 ##### Polymorphism in `Observer` pattern
 
 
@@ -127,4 +126,11 @@ Steps for creating the observer pattern:
 		} 
 	}
 	```
+
+## 11.2 Architectural Styles
+> [!note] Architectural Style
+> An **architectural style** is a reusable way of organizing major parts of a system, just as building architectures follow recognized styles.
+> - a.k.a. *architectural pattern*
+
+Different architectural styles describe different aspects of a system and so **one system** can use **several styles at once**.
 

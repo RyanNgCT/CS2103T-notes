@@ -145,6 +145,11 @@ Preferable that some part of the code executes the commands without having to kn
 Essential elements is to have a **general `<<Command>>` object** that can be passed around, stored, executed etc. without knowing its type, using **polymorphism**. 
 - want to be able to update and change actions and at the same time reduce the *blast radius* $\implies$ some portions of code it not aware about the other commands.
 - write most of the code against the general `Command` class and not the concrete ones. But still important to have code to construct the "concrete" `Command`s (create command and give it the receiver).
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Notation
 General Notation as follows.
 ![command-pattern-notation|430](../assets/command-pattern-notation.png)
@@ -192,6 +197,11 @@ To have the `<<Abstraction>>` class hold all the common info and the `<<Occurren
 > Thus, he proactively eliminates any room from things to go wrong.
 
 We don't have to worry that much about issues down the road if our code is *defensive in nature*.
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 #### Example: Immutability of `Config` object.
 `MainApp#getConfig` allows us to retrieve the `Config`object.
 ```java
@@ -214,7 +224,7 @@ If it is not meant to be modified, then one would ensure that even if the return
 ```
 $$
 \begin{align}
-\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ### (a) Enforcing compulsory associations
@@ -350,17 +360,17 @@ public class Marriage {
     }
 }
 ```
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### (b) Enforcing 1:1 associations*
 Defensive implementation of a mandatory 1-to-1 association must ensure that each object is **linked to exactly one** partner.
 
 Since Java creates objects one at a time, the multiplicity requirement is **briefly violated** while the objects are being created and linked.
 
 ![1-to-1-assoc-eg|200](../assets/1-to-1-assoc-eg.png)
-$$
-\begin{align}
-\\\\\\\\\\\\\\
-\end{align}
-$$
 ##### Option 1: keep a `Mine` without a `MinedCell`
 Assignment of `Mine` as a param (`Mine` already exists).
 ```java
@@ -387,6 +397,11 @@ class MinedCell {
     }
 }
 ```
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### (c) Enforcing referential integrity*
 Enforcing referential integrity means **keeping links between objects consistent**: when a relationship is added, changed or removed, we need to **update all affected references** so that they agree with each other.
 
@@ -420,7 +435,7 @@ jean.setBoyfriend(yong);
 
 $$
 \begin{align}
-\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 **Defensive code** $\implies$ guarantees that one if the bf/gf before setting the variable.
@@ -532,15 +547,15 @@ Each test case adds monetary, manpower, and computing costs, so test cases shoul
 
 To improve both, each new test should target a potential fault **not already targeted by existing test cases**. Test case design techniques help achieve this.
 - requires us to understand the SUT better.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### Positive vs negative test cases
 > [!note] Positive test case
 > A **positive test case** is designed to produce a *valid or expected behaviour*.
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 > [!note] Negative test case
 > A **negative test case** is designed to produce a behaviour indicating an *invalid or unexpected situation*, such as an error message.
 ##### Example
@@ -565,10 +580,16 @@ Use cases can be used for system testing & acceptance testing.
 Testers need to choose the data input by considering *equivalence partitions* and *boundary values*, which are ==🟡heuristics==.
 - use case do not specify the exact data to be entered into the system.
 - combinations of considerations can result in use cases producing many test cases.
+- heuristics might not apply for some cases.
 
 To increase **effectiveness** and **efficiency** of tests, use cases of higher priority should be prioritized.
 - i.e. use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Scripted Testing|scripted approach]]** to test high priority cases and use of **[[Week 8/Week 8 - Drawing Diagrams and Testing#Exploratory Testing|exploratory approach]]** to test other areas.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ## 10.4 Equivalence Partitioning
 Most SUTs process inputs **only in a few distinct ways**, treating *groups of input* in the similar manner $\implies$ processing of all inputs is done in a **small number of distinct ways**.
 - no need and impractical to test all possible values, i.e. `[-MIN_INT, MAX_INT]`.
@@ -618,6 +639,11 @@ Always need to consider if we can **subdivide partitions** or if we have missed 
 3. An EP **may not have adjacent values** (i.e. consecutive values may be present in different EPs).
 	- boundaries are the edge of a partition, rather than the group of values $\implies$ i.e. prime numbers.
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 > ##### Example
 > For `isPrime(i)`:
 > - **Prime numbers:** `2, 3, 5, 7, 11, …` → returns `true`
@@ -639,11 +665,6 @@ Always need to consider if we can **subdivide partitions** or if we have missed 
 > 1. `1 … 12`: the range that produces true
 > 2. all other integers: the range that produces false
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 > ##### Another Example
 > 
 > |Specification|Equivalence partitions|
@@ -667,6 +688,11 @@ If name values that are **too small** (i.e. $\lt 5$) and **too large** (i.e. $\g
 **One grouping of the partitions**
 - can consider other cases like *case sensitivity*, *presence of leading or trailing spaces* and the *data type not being a string* (for languages like Python) $\implies$ more helpful to be treated as separate partitions.
 ![ep-partition|300](../assets/ep-partition.png)
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 ### Intermediate Components of EP
 Need to identify the EP of all data participants that can potentially influence the behaviour of the method:
 - *target object* of the method call
@@ -687,11 +713,6 @@ Then the EPs are as follows
 - `o`: `[null] [not null]`
 - `FREEZE`: `[true][false]` $\implies$ prevents stack changes when enabled.
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 #### Example 2
 `markCellAt(int x, int y)` can contain boundary checks for the variable `x`, such as: `(x > 0 && x <= (W-1))`.
 - come up with a combination of valid and invalid inputs (valid inputs are bolded).
