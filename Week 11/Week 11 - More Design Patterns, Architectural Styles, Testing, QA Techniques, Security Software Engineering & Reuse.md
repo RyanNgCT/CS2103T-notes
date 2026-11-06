@@ -46,19 +46,23 @@ When student is added to `NewStudentUi`, one would *expect* that `StudentListUi`
 
 #### Problem
 The "observed" object doesn't want to be coupled to objects that are observing it.
+- data **should not be coupled** to the UI elements 
 #### Solution
 Force communication through an interface known to both parties.
+- data can know about the observer objects, which it keeps a list of.
+- when we create an interface, an dependency is create towards the interface itself.
 ##### Generic Description
 ![observable-interface-gendesc|450](../assets/observable-interface-gendesc.png)
 - `<<Observer>>` is an ***interface***, with any class able to observe said `<<Observerable>>`.
-	- any number of `<<Observer>>` objects can listen to/watch changes of `<<Observerable>>`, hence the multiplicity `*`
+	- any number of `<<Observer>>` objects can listen to/watch changes of `<<Observerable>>`, hence the multiplicity `*`.
+	- `<<Observer>>`'s `update()` can have parameters as well.
 
 - `<<Observerable>>`s maintain a list of `<<Observer>>` objects.
 	- `addObserver(Observer)` adds new Observers to said list.
 
 - when there is a change in the `<<Observerable>>`, the `notifyObservers()` method invokes `update()` all observers in the list.
 ##### Polymorphism in `Observer` pattern
-
+Polymorphism exists 
 
 ##### Example: `StudentUi`, `StudentStatsUi` and `StudentList`
 Steps for creating the observer pattern:
@@ -92,7 +96,6 @@ Steps for creating the observer pattern:
 ```java
 	class StudentList {
 		private List<Observer> observerList;
-	
 		// ...
 		
 		private void notifyUIs() {
@@ -133,4 +136,54 @@ Steps for creating the observer pattern:
 > - a.k.a. *architectural pattern*
 
 Different architectural styles describe different aspects of a system and so **one system** can use **several styles at once**.
+
+Naming a style lets developers ***refer to familiar arrangements*** without explaining them from scratch (e.g. “layered” or “client-server” architecture).
+### Layered Style
+> [!note] Layered Style
+> Software is divided into layers whose dependencies all point downward in a **layered style**.
+> - *aspect:* how code inside a program is organized
+> - can be either ***strict*** or ***relaxed*** (see below)
+>   
+>  ![layered-style.svg|370](../assets/layered-style.svg)
+
+> [!example] Properties of layered style
+> - **can differ in how strictly they enforce separation of layers**
+> 	- strict form restricts said layer to using only layer directly below it.
+> 	- more common to have a relaxed form, where a later can use any lower layer and *skip* intermediate ones
+> 
+> 	  ![layered-style-strictness-eg|350](../assets/layered-style-strictness-eg.svg)
+>  - **dependencies never point upwards towards upper layers** in both *strict* and *relaxed* forms $\implies$ lower layers depend on nothing above it (lower layer details).
+> 	 - allows one to understand, test and replace it without being concerned about upper layers.
+> 	 - for systems that depend on upper and lower layers $\implies$ more coupling and dependencies when changing something on a given layer.
+>    <br>
+>  - **layers are not tiers** $\textemdash$ *layers* are ***logical divisions*** inside software, while *tiers* are parts that are deployed separately (i.e. frontend, backend server, DB server).
+> 	 - often confused because *n-tier* is frequently used to mean layered.
+> 	 - layering does not require distribution and does not imply it.
+> 	 - i.e. desktop invoice manager has several layers but runs a single tier $\textemdash$ one program on a single computer
+
+### Monolithic Style
+> [!note] Monolith
+> A **monolith system** is deployed as a single unit, by building one artifact and the releasing it as a while.
+> - *aspect:* how the system is packaged and deployed.
+> - i.e. a typical desktop application or most commercial software.
+
+One deployable unit $\neq$ one running process.
+- monolith can be *launched as several processes* or run *multiple copies* of the same software behind a load balancer.
+
+> [!note] Modular Monolith
+> A **modular monolith** is a ***single deployable unit*** organized internally into *well-defined components*. 
+> - one artifact, but its parts have clear roles, clear interfaces, and disciplined dependencies.
+> - example of modular monolith is ==🟡**AB3**==.
+
+**Monolith** is **not synonymous** with *badly structured*, since it describes how the system is deployed and **not its organization**.
+- monoliths can have a **tangled internal structure** (mixed responsibilities and multi-directional dependencies) or a **disciplined modular structure** (each component has only one job and dependencies are unidirectional)
+- each arrow in the architectural diagram represents a dependency.
+
+	![monolith-types|500](../assets/monolith-types.png)
+
+
+Modular monolith is usually the sensible starting point for **one team** building **one product**. 
+- keeps building, testing and debugging simple while encouraging clear responsibilities.
+
+
 
