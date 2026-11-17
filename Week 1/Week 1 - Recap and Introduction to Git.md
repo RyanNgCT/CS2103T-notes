@@ -906,7 +906,7 @@ void adjustSalary(int byPerct) {
 ##### Example
 - overloaded constructor (one with 0 arguments and one with multiple)
 - `void calculateGrade(int[])` and `void calculateGrade(String)`
-### 1.3h Achieving Polymorphism
+### 1.3i Achieving Polymorphism
 Polymorphism is achieved by substitutability, operation overriding and dynamic binding.
 - ==**substitutability:**== can write code that expects parent objects but substitute these for child objects $\implies$ treating objects of different types as one (i.e. `Staff`, `AdminStaff` and `AcademicStaff` are all of type `Staff` ultimately)
 - ==**overriding methods**== in subclasses can allow objects of different subclasses to display different behaviours in response to the same method call.

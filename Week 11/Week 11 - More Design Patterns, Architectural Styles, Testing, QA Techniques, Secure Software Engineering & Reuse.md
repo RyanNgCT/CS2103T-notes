@@ -752,12 +752,56 @@ Secure engineering is about risk management.
 2. **Injection** occurs when systems interpret untrusted data as code.
 	- **Cross-Site Scripting (XSS)** occurs when web applications cause untrusted content to execute as a script in the client's browser
 	- other forms include SQLi and OS command injection
-
+/
 3. Vulnerable or outdated components expose systems to known weaknesses in reused software.
 
 Use of OWASP Top 10 as an awareness list for web application risks.
 
 ## 11.6 Reuse
+### Intro to Code Reuse
+Reusable components can come in many forms, including pieces of code, subsystems or entire software systems.
+
+> [!success] Advantages of Code Reuse
+> Reusing tried and tested components allows us to:
+> - **enhance the robustness** of software systems (i.e. potential to create a much better product through reuse).
+> - **reduce** the **manpower** and **time** required.
+
+There are also corresponding costs associated with reuse and it may not be worthwhile in some cases.
+
+> [!fail] Disadvantages of Code Reuse
+> - Reused code may be **overkill**
+> - Reused software may **not be mature or stable** enough to be used in an important product $\implies$ drastic changes can break one's own software.
+> 	- immature software has the risk of dying off quickly, so we have a dependency that is no longer maintained.
+> - License of reused software (or its dependencies) can restrict how one can use or develop own software on top of it.
+> - Reused software can have bugs, missing features or security vulns that are important to one, but not the maintainers of said reused software $\implies$ flaws are not fixed quickly.
+> - Supply chain risk: malicious code can sneak into one's product via compromised dependencies.
+
+Other issues of frameworks include:
+- steep learning curve
+- instability if it was recently released (ties into maturity)
+- customization of components might be limited to some extent
+- performance penalties
+- might interfere with course learning CS2103T learning objectives.
+
+### APIs
+> [!note] API
+> An **Application Programming Interface** specifies the interface through which other programs can interact with a software component. It is a **contract** between the component and its clients.
+> - i.e. API of the Java `String` class, `Model` API in AB3, which is a collection of `public` methods that one can invoke to make use of the class
+> - i.e. GitHub API which is a collection of web requests formats that GitHub server accepts and corresponding sample responses.
+
+Developing APIs early for large applications can be advantageous because the dev team can do component development in parallel, since the behaviour is **more predictable**.
+- Defining the APIs allows us to establishing clear contracts that make interactions predictable.
+
+`private` methods **cannot** be part of the API.
+
+#### Designing APIs*
+API should cater to needs of its users and be well-documented.
+- each component should have its own API.
+- can use UML sequence diagrams to analyze required interactions between components to discover the required API.
+
+Approaches: 
+- let the API emerge and evolve over time as we code.
+- define API up-front, which allows for parallel component development.
 
 
 
