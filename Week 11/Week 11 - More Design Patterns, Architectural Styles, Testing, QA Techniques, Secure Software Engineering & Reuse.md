@@ -19,6 +19,11 @@ UI Elements are what users interact with the system. They allow us to add, edit,
 
 ![mvc-pattern|420](../assets/mvc-pattern.png)
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Example: Student Management System
 Can also apply MVC pattern to a sequence diagram like in this example.
 - User clicks button using `Ui`, then the *click()* event is captured and handled by the `Ui` controller.
@@ -85,6 +90,11 @@ Steps for creating the observer pattern:
 	studentList.addUi(statsUi);
 	```
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 3. Add the `Ui` elements to another `List` attribute within `StudentList`
 	```java
 	class StudentList {
@@ -143,6 +153,11 @@ Steps for creating the observer pattern:
 Different architectural styles describe different aspects of a system and so **one system** can use **several styles at once**.
 
 Naming a style lets developers ***refer to familiar arrangements*** without explaining them from scratch (e.g. “layered” or “client-server” architecture).
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 ### Layered Architecture
 > [!note] Layered Style
 > Software is divided into layers whose dependencies all point downward in a **layered style**.
@@ -248,6 +263,11 @@ Distributed event-driven systems often use the **publish-subscribe** (pub-sub) p
 >     
 > ![clientServer|170](../assets/clientServer.svg)
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### Example: Invoices from desktop applications
 Local files on each desktop no longer suffice because they are not synced.
 - adding a server computer changes **both the logical and deployment views** of the invoice manager.
@@ -275,6 +295,11 @@ The client and server components form separate **tiers** as *independently deplo
 #### Applications of CS architecture
 - online gaming
 - web application software (with a web server)
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### Services and Microservices
 Architectural idea is for there to be published, network-accessible and platform agnostic interfaces.
 
@@ -301,6 +326,8 @@ One company provides browsing and merchandise purchase service. Another company,
 > - best contrasted with monolith architecture: both have distinct components, but only microservice architecture has network boundaries
 >   
 >   ![microservices-or-monolith|450](../assets/microservices-or-monolith.png)
+
+<u>Legend</u>
 - dashed arrow $\textemdash$ direct call within a single program
 - solid arrow $\textemdash$ request that crosses a network
 
@@ -514,6 +541,11 @@ Testing all pairs between `p1` and `p3` only while ensuring all `p2` values are 
 
 > [!warning] Remark
 > Pairwise testing is a heuristic, **not** a proof of minimality. 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### ==🟠Strategy 4: Random==
 Generate test cases using *one of the other strategies* 1 - 3 and then **picks a subset randomly**.
 - useful when the original set of use cases is too big.
@@ -698,6 +730,11 @@ System stores names, email addresses, registrations and organizer privileges.
 <u>Normal Workflows</u>
 - Normal user registering for event
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 <u>Edge cases</u>
 1. One student can view another's registration (IDOR)
 2. Non-organizer can obtain attendee list for an event (insufficient access control)
@@ -741,6 +778,11 @@ Describe different parts of one situation.
 > A **stakeholder** is a person or group that can benefit or suffer from the system's security decisions.
 > - i.e. students, organizers, system operators
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 > [!note] Threat
 > A **threat** is a possible way an asset could be harmed.
 > - i.e. student reading another student's registration
@@ -781,6 +823,11 @@ Privacy is related to but distinct from security.
 
 *Data Minimization Principle:* Data not collected cannot later be leaked by the system.
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### Security and Risk Management
 Secure engineering is about risk management.
 - useful security claim must: (a) say what is being protected, (b) from whom, (c) under what assumptions and (d) to what degree.
@@ -827,6 +874,11 @@ Other issues of frameworks include:
 - customization of components might be limited to some extent
 - performance penalties
 - might interfere with course learning CS2103T learning objectives.
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### APIs
 > [!note] API
 > An **Application Programming Interface** specifies the interface through which other programs can interact with a software component. It is a **contract** between the component and its clients.
@@ -898,6 +950,11 @@ A framework facilitates the **adaptation and customization** of *some* desired f
 | **Framework code calls one's code** $\implies$ Use the ==🟡***inversion of control*** technique== where we write code that is called by the framework's code (a.k.a. **Hollywood principle** $\textemdash$ don't call us, we'll call you). | **One's code calls the library code** to execute the services or functionality provided. |
 | Don't necessarily have to be bigger than libraries all the time.                                                                                                                                                                           |                                                                                          |
 | i.e. JUnit, Eclipse, Drupal, Ruby on Rails                                                                                                                                                                                                 | i.e. Windows API (collection of libraries), Natty                                        |
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### Platforms
 > [!note] Platform
 > A **platform** provides a runtime environment for applications. Platforms are often bundled with various libraries, tools, frameworks and technologies together with the runtime env.
