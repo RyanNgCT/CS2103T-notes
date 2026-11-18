@@ -394,9 +394,10 @@ Three possible execution paths (so need 3 test cases to ensure 100% path coverag
 > - **Missing Behaviour:** Path coverage measures paths that exist in the code. It cannot reveal a required path that was never implemented. This limitation applies to other code coverage measures too.
 
 > [!tip] Path Coverage and Test Intensity
-> 100% path coverage implies that all possible execution paths through the SUT has been tested and is also known as exhaustive testing.
-> - very hard to achieve this for non-trivial SUT
-> - if SUT passes all test code with 100% path coverage, it can be considered as "bug free"
+> 100% path coverage means every execution path **through the implemented code** has been tested $\implies$ this is also known as **exhaustive testing**.
+> - very hard to achieve for non-trivial SUTs (loops multiply the number of paths).
+> - exhaustive testing is still not proof of correctness: it shows the presence of bugs, not their absence.
+> - it also cannot reveal a **required path that was never implemented** (see above), so 100% path coverage *does **not** mean the SUT is guaranteed to be "bug free"* $\implies$ requires formal verification to guarantee lack of bugs.
 #### 6. Entry/exit coverage
 Based on the possible calls to and exits from operations within the SUT.
 - **entry points** are places from which the callee method is called by the rest of the code (i.e. points where control is handed to method in question)

@@ -22,7 +22,7 @@
 > [!example] Properties of branches
 > 1. All commits **reachable from the branch ref** are considered to be **part of the branch**.
 > 	- reachability depends on *each commits parent link* or the **parent pointer** (i.e. `c`, `b`, and `a` are on `main` and `f1`, `e1`, `d1`, `c`, `b`, and `a` are on `fix1`
-> 	  ![parts-of-branch|350](../assets/parts-of-branch.png)
+> 	  ![parts-of-branch|170](../assets/parts-of-branch.png)
 > <br>
 > 2. *Start of a branch*: A branch technically does not have a start point since it can start from any of its commits (since all commits are reachable by a branch ref). However, we often call the **point that a branch diverges from another** to be the **start point**.
 > 	   - $\therefore$ `c` is called the start of branches `fix1` and `fix2`
@@ -47,6 +47,11 @@ When switching branches, Git updates the staging area and working directory to m
 | **4. Add new branch**           | ![T6L1-Step4\|400](../assets/T6L1-Step4.png) | Git **adds a branch ref** pointing to a commit (default to tip of current branch, unless specified otherwise).<br>- adds `fix1` branch ref<br>- `fix1` points to the same commit as `main` (i.e. commit `c`)<br>- can use `git branch` or `git switch` depending on our use case.                     |
 | **5. Switched to new branch**   | ![T6L1-Step5\|400](../assets/T6L1-Step5.png) | We need to make the new branch active by switching to it, so that `HEAD` points to the new branch ref (i.e. `fix1`).<br>- `fix1` is now active after the switch                                                                                                                                       |
 | **6. New commit on new branch** | ![T6L1-Step6\|400](../assets/T6L1-Step6.png) | When we add new commit `d1` to `fix1` branch, the `fix1`ref is moved and along with it, since `HEAD` points to `fix1`, it moves along as well.<br><br>`main` branch ref remains as it was.                                                                                                            |
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Adding and switching
 **Option 1: `branch` $+$ `checkout`**
 > Add a branch (*step 4*) using:
@@ -106,6 +111,11 @@ git branch -a
 > - We can start branches from the current or earlier commits.
 > - Before creating a branch, one should ensure that he is at the correct commit where **the branch should start from**.
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### Adding and switching from an older commit
 To create and switch to a new branch with a given start point, we can run the command
 ```bash
@@ -138,6 +148,11 @@ git switch -c <new-branch-name> <start-point>
 > The **second parent** is the parent commit on the **source branch.**
 > - i.e. `e1` on `fix1` is the second parent of merge commit `f`
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!warning] Remark: Merging is directional
 > Merging `fix1` (src) into `main` (dest) is not the same as merging `main` (src) into `fix1` (dest)
 > 
@@ -171,6 +186,11 @@ This compares the two branches' states immediately before the merge: `HEAD^1` is
 >   
 > ![fast-fwd-merge](../assets/fast-fwd-merge.png)
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 > [!fail] Disadvantage of fast-forward
 >  Revision graph **does not show** when the source branch was merged into the destination (or current) branch as there was no merge commit made.
 >  - makes revision history *harder* to understand.
@@ -252,6 +272,11 @@ We can use Git to show how two lines of development differ, through the followin
 > git commit -am "<Some commit message>"
 > ```
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### T6L4: Renaming Branches
 We can easily rename local branches to fix a mistake in the branch's name.
 - renaming a branch changes the branch reference (i.e. the name used to uniquely identify branches and point to the branch tip)
@@ -288,6 +313,11 @@ Common branch naming convention is to prefix branch names with `<category>/`, i.
 > - ***unmerged:*** loss of the branch ref can render some commits unreachable (still recoverable or reachable if commit ID is known)
 > 	- if commit SHA is known, still can recover for some period
 > 	- commits that are lost are at risk of being lost eventually
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Unreachable commits
 ![deleting-branches|450](../assets/deleting-branches.png)
 
@@ -329,6 +359,11 @@ Instead of using worktrees, we can clone the repo separately and get AI and ones
 > **Git Worktree** allows one to *create additional working directories* (i.e. have multiple of such working directories) in the same local repository.
 > 
 > Worktrees are lightweight and share the same underlying repo data, which makes it easy to bring changes from one worktree to another.
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### Differences in terminology
 Working directory is a folder on local machine containing local repo files. 
 - it is a filesystem idea
@@ -375,6 +410,11 @@ To display all current worktrees attached to the repo:
 git worktree list
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\
+\end{align}
+$$
 ###### Deleting
 - By default, Git refuses to remove worktrees with uncommitted changes, so we can **add the `--force` option** to **remove worktrees with uncommitted changes**.
 - remove command deletes the folder where the worktree is situated, but **does not delete the branch**
@@ -403,6 +443,11 @@ git branch -d <branch-name>
 git switch feature
 git merge main
 ```
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### T7L2: Rebasing to Sync Branches
 > [!tip] Rebasing
 > **Rebasing** is another way to synchronize one branch with another, while keeping the history cleaner and more linear.
@@ -446,6 +491,11 @@ gloga
 > - Stage the files using `git add`
 > - Run `git rebase --continue` to resume (or `--abort` to return `feature` branch to its pre-rebased state $\implies$ esp. if too messy then we might want to try a merge instead)
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### T7L3: Copying specific commits
 > [!note] Cherry-picking
 > **Cherry-picking** is a Git operation that copies a specific commit from one branch to another. It is another way to synchronize branches by applying specific commits from one branch onto another.
@@ -480,6 +530,11 @@ git push <remote-name> -u <branch-name>
 ### T8L2: Pulling branches from a remote
 > [!tip] Pulling branches from a remote repo
 > Branches in a repo can be replicated with the local repo and maintained in sync with each other.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Use case 1: working with branches already existed in remote repo when we cloned it
 Git checks out the **default branch** of the repo **by default**. The (local) default branch is tracking and corresponds to the default branch in the remote $\implies$ able to easily sync changes by pushing / pulling.
 
@@ -525,6 +580,11 @@ git push origin --delete <branch-name>
 ```
 
 - deleting a branch on a remote repo is possible without even checking it out locally. We just need to know its name.
+$$
+\begin{align}
+\\\\\\\\\\\\\\
+\end{align}
+$$
 ### T8L4: Renaming branches in a remote
 Git does not have a way to rename branches in place, instead we can create a new branch with the desired name and delete the old one.
 
@@ -574,6 +634,11 @@ Most common example is to send a PR from a fork to its upstream repo to request 
 6. Submit the PR after entering a name and description
 	- can also create a draft pull request if the work is still a WIP.
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of PRs
 > 1. After submitting, the next step is **PR review** where members of the repo that received the PR.
 > 	- if they like the changes, can merge changes into the repo, which automatically closes the PR
@@ -617,6 +682,11 @@ A file detailing changes (a changelog) that one can use to propose changes befor
 > **Reviewing Pull Requests** is *another way to contribute* to a GitHub project. PR Reviews are a collaborative process where project members examine and provide feedback on PRs submitted to a remote repo.
 > - *review-refine-update*: reviewers may suggest improvements or identify issues, prompting the submitter to refine and update their code in the PR (goes through several cycles of this)
 > - once all feedback is address and the code meets the team's expectations, the PR is merged to make the changes part of the official codebase.
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 #### Steps
 1. Locate the PR
 2. Read the PR description
@@ -706,6 +776,11 @@ Gradle is a **build automation tool** used to automate build processes and a **d
 - consists of `gradle/`,`gradlew` and `gradlew.bat`
 - `settings.gradle` state which modules make up the Gradle project
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ## 3.4 JavaDoc, file I/O, packages and JARs
 ### 3.4a,b JavaDoc
 > [!note] JavaDoc
@@ -757,6 +832,11 @@ public double computeLocation(double x, double y, int zone)
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 **Example 3: Minimal JavaDoc comment for classes**
 ```java
 package ...
@@ -815,6 +895,11 @@ public class FileReadingDemo {
 	}
 }
 ```
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 #### Option 3: `FileWriter` object
 We can use a `java.io.FileWriter` object to write to a file.
 - `writeToFile()` uses `FileWriter` object to perform write operations on a file.
@@ -872,6 +957,11 @@ public class FilesClassDemo throws IOException{
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### 3.4d Packages
 Able to organize types (i.e. classes, interfaces, enumerations etc.) into packages for easier management.
 
@@ -915,6 +1005,11 @@ public class Main {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of importing packages
 > 1. Importing a package *does not import its sub-packages* (packages don't behave as hierarchies)
 > 	- i.e. `import seedu.tojava.frontend.*` does not import the classes in the sub-package `seedu.tojava.frontend.widget`.
@@ -963,6 +1058,11 @@ There are two levels of access control as follows.
 > 1. When we use classes from *another source* (i.e. classes in the Java platform), access levels determine **which members of those classes** we **can use** in our classes.
 > 2. When writing a class, we need to decide what access level every member variable and method should have.
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### 3.4f Using JAR files
 Java applications are typically delivered as Java Archive (JAR) files, which contain classes and other resources (i.e. icons, media files etc.).
 - executable JAR files can be launched with:
@@ -1038,6 +1138,11 @@ Required because delaying testing until the full product is complete:
 > - A developer may have misunderstood what the SUT is supposed to do in the first place.
 > - A developer may lack the testing expertise.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ## 3.7 Unit Testing
 Unit testing refers to testing smaller units of the applications, like the classes and methods.
 - implemented as classes with test methods with the `@Test` decorator
@@ -1074,6 +1179,11 @@ public class PayrollTest {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### 3.7b,c Test Automation Tools
 JUnit is a tool created for the automated testing of Java programs.
 - use the **`@Test` annotation** to mark the function as a test case
@@ -1133,6 +1243,11 @@ class FooTest {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### 3.7d JUnit Basic 
 [Using JUnit](https://se-education.org/guides/tutorials/junit.html)
 
@@ -1187,6 +1302,11 @@ We want to catch bugs in the code
 - test using inputs that can trigger a potentially buggy path in the code.
 - write tests that will fail if a new developer introduces a new bug.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### 3.7e Stubs
 > [!tip] Motivation for Stubs
 > A proper unit test requires the unit to be tested in isolation such that bugs in dependencies cannot influence the test.
