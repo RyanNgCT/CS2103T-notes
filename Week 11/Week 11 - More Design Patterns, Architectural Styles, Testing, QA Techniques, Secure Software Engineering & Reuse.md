@@ -1,13 +1,13 @@
 ## 11.1 More Design Patterns
 ### MVC Pattern
 #### Context
-Most apps support info retrieval, displaying info the the user (often via multiple UIs with different formats) and changing stored information based on external inputs.
+Most apps support info retrieval, displaying info to the user (often via multiple UIs with different formats) and changing stored information based on external inputs.
 #### Problem
 High coupling as a result of the interlinked nature of features.
 - elements are wired up in a very adhoc manner that makes them hard to understand.
 #### Solution
 **Decouple** data, presentation and control logic of the app by **separating them** into Model, View and Controller components.
-1. **Model** $\textemdash$ stores and maintains data, updates the view if necessary
+1. **Model** $\textemdash$ stores and maintains data, may notify observers when states change
 2. **View** $\textemdash$ displays data, interacts with the user and pulls data from the model if necessary.
 3. **Controller** $\textemdash$ detects UI events such as mouse clicks and button pushes and takes follow-up action. Updates the model/view where required.
 
@@ -26,6 +26,8 @@ Can also apply MVC pattern to a sequence diagram like in this example.
 ###### Sequence Diagram for `viewStudentData(int id)`
 ![mvc-pattern-eg|470](../assets/mvc-pattern-eg.png)
 
+There are **many variations** of the MVC model used in different domains.
+- the arrangement used in a desktop GUI can differ from the one used in a web application $\implies$ the sequence diagram above shows one of many valid arrangements.
 ### Observer Pattern
 #### Context
 One or more objects wants to be notified when another target object changes.
@@ -296,7 +298,7 @@ One company provides browsing and merchandise purchase service. Another company,
 
 > [!note] Microservice
 > **Microservice** style builds one product as a collection of ***independently deployable*** service, each focused on a capability and usually owning the data behind its interface.
-> - best contrasted with monolith architecture, where there are boundaries between each of the services.
+> - best contrasted with monolith architecture: both have distinct components, but only microservice architecture has network boundaries
 >   
 >   ![microservices-or-monolith|450](../assets/microservices-or-monolith.png)
 - dashed arrow $\textemdash$ direct call within a single program
@@ -348,7 +350,7 @@ Payment service (application) requires a given Python version with a set of libr
 <u><b>Serverless Example</b></u>
 Lambda function that generates a new thumbnail when user upload a photo.
 - User just needs to deploy the function and the provider **runs a copy of it** on **every upload**.
-- When function is not running, then nothing is built.
+- When function is not running, then nothing is billed.
 - i.e. AWS Lambda, Azure Functions and Google Cloud Functions / Cloud Run are serverless functions.
 ### Combining and choosing styles
 Many applications **combine several styles at once**, since each style addresses a different aspect.
@@ -451,7 +453,7 @@ Testing all inputs that will have an effect on each other (i.e. pairwise testing
 | ----- | ------- |
 | p1    | a, b, c |
 | p2    | 1, 2, 3 |
-2. Consider the next pair of inputs to the SUT, i.e. `p2` and `p3`.
+2. Consider the **next pair** of inputs to the SUT, i.e. `p1` and `p3`.
 	- values can generate $3 \times 2 = \boxed{6}$ combinations and test cases should cover all of them.
 
 | Input | Values  |
@@ -459,14 +461,13 @@ Testing all inputs that will have an effect on each other (i.e. pairwise testing
 | p1    | a, b, c |
 | p3    | T, F    |
 3. Consider the next pair of inputs to the SUT, i.e. `p2` and `p3`.
-	- values can generate $2 \times 3 = \boxed{6}$ combinations and test cases should cover all of them.
+	- values can generate $3 \times 2 = \boxed{6}$ combinations and test cases should cover all of them.
 
 | Input | Values  |
 | ----- | ------- |
 | p2    | 1, 2, 3 |
 | p3    | T, F    |
-4. The 9 test cases below cover the $9 + 6 + 6 = 21$ possible combinations
-	- pairwise total for inputs $a,b,c$ is $ab + ac + bc$
+4. The 9 test cases below cover the $9 + 6 + 6 = 21$ possible combinations, with the **general formula for pairwise total** for inputs $a,b,c$ is $ab + ac + bc$
 
 |Test Case|p1|p2|p3|
 |---|---|---|---|
@@ -484,7 +485,6 @@ Testing all inputs that will have an effect on each other (i.e. pairwise testing
 Ensure that each row has $\ge 1$ `T` and $\ge 1$ `F` value.
 - Each **row** ensures that its `p1` value is tested with both T and F.
 - Each **column** ensures that its `p2` value is tested with both T and F.
-
 ###### Permutation 1
 
 | `p1` \ `p2` | 1   | 2   | 3   |
@@ -494,11 +494,26 @@ Ensure that each row has $\ge 1$ `T` and $\ge 1$ `F` value.
 | c           | T   | F   | T   |
 ###### Permutation 2
 
-|`p1` \ `p2`|1|2|3|
-|---|---|---|---|
-|a|F|T|T|
-|b|T|F|T|
-|c|T|T|F|
+| `p1` \ `p2` | 1   | 2   | 3   |
+| ----------- | --- | --- | --- |
+| a           | F   | T   | T   |
+| b           | T   | F   | T   |
+| c           | T   | T   | F   |
+###### Variant
+Testing all pairs between `p1` and `p3` only while ensuring all `p2` values are tested at least once:
+- `p1` and `p3` gives $3 \times 2 = \boxed{6}$
+
+| Test Case | p1  | p2    | p3  |
+| --------- | --- | ----- | --- |
+| 1         | a   | 1     | T   |
+| 2         | a   | 2     | F   |
+| 3         | b   | 3     | T   |
+| 4         | b   | VV/IV | F   |
+| 5         | c   | VV/IV | T   |
+| 6         | c   | VV/IV | F   |
+
+> [!warning] Remark
+> Pairwise testing is a heuristic, **not** a proof of minimality. 
 #### ==🟠Strategy 4: Random==
 Generate test cases using *one of the other strategies* 1 - 3 and then **picks a subset randomly**.
 - useful when the original set of use cases is too big.
@@ -514,7 +529,7 @@ Software under test: `printLabel(String fruitName, int unitPrice)`.
 | <u>Dog</u>             | Not a valid fruit      | <u>-1</u>             | Invalid as negative prices are not allowed |
 With the possible values, we can generate the following test cases below with the *at least once strategy*.
 - **cannot determine** from test case 3 that the label is square (per Cherry) as Cherry the only label which can produce a square label is in a **negative test case** that produces an error message instead of a label.
-- test cases will **not** flag any bugs if it prints the square level
+- test cases will **not** flag any bugs if it prints the square label
 
 | Case | fruitName  | unitPrice | Expected                      |
 | ---- | ---------- | --------- | ----------------------------- |
@@ -701,7 +716,7 @@ Security Mindset does not assume all users are malicious. It recognizes that sof
 #### Example: Uni event registration system (cont.)
 Following data is sent when user requests attendee list.
 - `eventId` identifies registered events
-- `isOrganizer` is a claim made by the software. Merely hiding a button does not stop users from manually constructing and sending requests $\implies$ should be treated as untrusted input.
+- `isOrganizer` is a **claim** made by the software under user's control. Merely hiding a button does not stop users from manually constructing and sending requests $\implies$ should be treated as untrusted input.
 
 ```
 eventId = 42
@@ -889,7 +904,7 @@ A framework facilitates the **adaptation and customization** of *some* desired f
 > - i.e. Operating Systems like Windows or iOS
 
 #### Examples
-Java Enterprise Edition (JavaEE) and .NET are platforms above the OS layer used to develop enterprise applications.
+**Java Enterprise Edition** (JavaEE) and **.NET** (using Common Language Runtime) are platforms above the OS layer used to develop enterprise applications.
 - have features such as connection pooling, load balancing, remote code execution, transaction mgmt, authentication, security, messaging etc.
 - both platforms provide application services in a customizable way w/o developers having to reimplement them from scratch.
 - both are platforms and frameworks at the same time.
