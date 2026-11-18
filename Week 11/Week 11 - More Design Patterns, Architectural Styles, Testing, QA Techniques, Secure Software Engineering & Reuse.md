@@ -62,8 +62,11 @@ Force communication through an interface known to both parties.
 
 - when there is a change in the `<<Observerable>>`, the `notifyObservers()` method invokes `update()` all observers in the list.
 ##### Polymorphism in `Observer` pattern
-Polymorphism exists 
+Polymorphism **exists** in the general form above because `notifyObservers()` treats all `ConcreteObserver`s as the general `Observer` type and calls `update()` on each of them.
+- each `ConcreteObserver`'s **`update()`** can potentially have **different behaviour** depending on the actual type of the object $\implies$ displays polymorphic behaviour.
+- i.e. doing `update()` of either `StudentListUi` or `StudentStatsUi`
 
+	![observer-polymorphic-eg|450](../assets/observer-polymorphic-eg.png)
 ##### Example: `StudentUi`, `StudentStatsUi` and `StudentList`
 Steps for creating the observer pattern:
 
@@ -234,7 +237,6 @@ Distributed event-driven systems often use the **publish-subscribe** (pub-sub) p
 > [!error] Disadvantage of event-driven architecture
 > - **reduced traceability** as the list of consumers exist in the framework or broker-level, but it is no longer visible where the events is raised.
 > 	- i.e. there can be several handlers for a single event (more troublesome to figure out what they each do).
-
 ### Client-Server Architecture
 > [!note] Client-Server Style
 > In **client-server style**, a server provides a capability or data, and $\ge 1$ clients use it. Sharing data or processing amongst several installations is a common use of the client-server style.
@@ -248,11 +250,11 @@ Distributed event-driven systems often use the **publish-subscribe** (pub-sub) p
 Local files on each desktop no longer suffice because they are not synced.
 - adding a server computer changes **both the logical and deployment views** of the invoice manager.
 - `RemoteStorage` depends on the Request Handler (owning the shared data) and the `Model`.
-- Client and server are not separately deployed parts of the application, with then exchanging messages over a network.
+- Client and server are ***separately deployed parts*** of the application, with them exchanging messages over a network.
 
 ![client-server-views|480](../assets/client-server-views.png)
 #### Portability to Client-server architecture
-Adding a server requires:
+==🟡Adding a *server*== requires:
 - **location** of **data storage** to be **changed** (so that clients can share them).
 - **splits** the application into a **client-side** component that sends requests and a **server-side** component that receives and handles requests.
 - an **agreed request and response format** (i.e. protocol), so that both sides read messages in the same way.
@@ -263,12 +265,12 @@ A good interface limits the impact of moving to a client-server architecture, bu
 
 The client and server components form separate **tiers** as *independently deployed parts*, not necessarily separate physical machines.
 
-Adding a network boundary adds the following costs:
+==🟡Adding a *network boundary*== adds the following costs:
 - **longer requests** with **lower predictability** $\textemdash$ method calls within a program is orders of magnitude faster than a network request (where the transmission time varies every time).
 - **failures can be partial** $\textemdash$ timeouts don't reveal if the server failed before or after doing the work, so retrying can result in the operation being repeated.
 - **version compatibility** $\textemdash$ new version of server may receive a request from an old client.
 - **security becomes prominent** $\textemdash$ server must decide who can read or modify the write to shared data.
-#### Applications
+#### Applications of CS architecture
 - online gaming
 - web application software (with a web server)
 ### Services and Microservices
@@ -325,7 +327,7 @@ One company provides browsing and merchandise purchase service. Another company,
 Sometimes, a better starting point is the modular monolith architecture with well-defined storage, search and reminder components. 
 - clear boundaries enable the option of extracting components, without paying costs of a distributed system immediately.
 #### Related Deployment Approaches
-The deployment approaches below only are involved in the deployment of microservices and they are not architectural styles.
+The deployment approaches below are involved in the *deployment of microservices* and they are **not architectural styles**.
 - deployment approaches are not required for microservices.
 ##### 1) Container
 > [!note] Container
@@ -341,11 +343,11 @@ Payment service (application) requires a given Python version with a set of libr
 > [!note] Serverless Computing
 > **Serverless Computing** enables the deployment of code without provisioning or managing servers to run said code.
 > 
-> Most common to *deploy just a single function*, which the provider runs in response to an event and one is billed on the execution rather than for s server that is kept running.
+> Most common to *deploy just a single function*, which the provider runs in response to an event and one is billed on the execution rather than for a server that is kept running.
 
 <u><b>Serverless Example</b></u>
 Lambda function that generates a new thumbnail when user upload a photo.
-- User just needs to deploy the function and the provider runs a copy of it on every upload.
+- User just needs to deploy the function and the provider **runs a copy of it** on **every upload**.
 - When function is not running, then nothing is built.
 - i.e. AWS Lambda, Azure Functions and Google Cloud Functions / Cloud Run are serverless functions.
 ### Combining and choosing styles
@@ -402,7 +404,7 @@ SUT is `calculateGrade(participation, projectGrade, isAbsent, examScore)`.
 
 > [!note] Negative test case
 > A **negative test case** is designed to produce a behaviour indicating an *invalid or unexpected situation*, such as an error message.
-> - at least one, or a combination of inputs are valid.
+> - at least one, or a combination of inputs are **invalid**.
 #### Case Study #1 (for Strategies 1 to 4)
 SUT is: `foo(char p1, int p2, boolean p3)`
 
@@ -563,7 +565,6 @@ Does **not** mean that we should never test $\gt 1$ invalid input in a test case
 
 > [!warning] Determining exact number of test cases for given SUT
 > Not possible to use heuristics, since they are *speculative in nature* (esp. black box testing) and cannot provide a precise number of test cases for a given SUT.
-
 #### Heuristic 3: Mix method
 Using a combination of strategies and heuristics.
 
@@ -576,8 +577,7 @@ SUT is `calculateGrade(participation, projectGrade, isAbsent, examScore)`.
 | `isAbsent`      | true, false          | -                      |
 | `examScore`     | 0, 1, 69, 70,        | <u>71, 72</u>          |
 1. Apply the **at least once strategy**, where we can enter any valid or invalid values for the cells with VV/IV.
-	- `projectGrade` "missing" one test value
-	- `isAbsent` "missing" four test values
+	- `projectGrade` is "missing" one value in a *positive* test case: `F` appears only in negative TC 5.
 
 | Case No. | participation | projectGrade | isAbsent | examScore | Expected |
 | -------- | ------------- | ------------ | -------- | --------- | -------- |
@@ -587,8 +587,9 @@ SUT is `calculateGrade(participation, projectGrade, isAbsent, examScore)`.
 | 4        | 20            | D            | VV/IV    | 70        | ...      |
 | 5        | <u>21</u>     | F            | VV/IV    | <u>71</u> | Err Msg  |
 | 6        | <u>22</u>     | VV/IV        | VV/IV    | <u>72<u>  | Err Msg  |
-2. Apply the **each valid input at least once in a positive test case heuristic**.
-	- TC 5 has a valid value for `projectGrade`$=$ F that doesn't appear in any other test case.
+2. Apply the **each valid input at least once in a positive test case** heuristic.
+	- TC 5 has a valid value for `projectGrade`$=$ `F` that doesn't appear in any other ***positive*** test case $\implies$ give `F` its own positive test case.
+	- `C` and `D` are already covered by positive TCs 3 and 4, so only `F` needs the new positive case (5.1).
 
 | Case No.  | participation | projectGrade | isAbsent | examScore | Expected |
 | --------- | ------------- | ------------ | -------- | --------- | -------- |
@@ -596,16 +597,46 @@ SUT is `calculateGrade(participation, projectGrade, isAbsent, examScore)`.
 | 2         | 1             | B            | false    | 1         | ...      |
 | 3         | 19            | C            | VV       | 69        | ...      |
 | 4         | 20            | D            | VV       | 70        | ...      |
-| ==🟡5.1== | VV            | F            | VV       | VV        | ...      |
+| ==🟡5.1== | ==🟡VV==      | F            | ==🟡VV== | ==🟡VV==  | ...      |
 | ==🟡5.2== | <u>21</u>     | VV/IV        | VV/IV    | <u>71</u> | Err Msg  |
 | 6         | <u>22</u>     | VV/IV        | VV/IV    | <u>72<u>  | Err Msg  |
 
+3. Apply the **no more than one invalid input in a test case** heuristic.
+	- TCs 5.2 and 6 from Step 2 don't follow this pattern $\implies$ split them up into two
+	- original TC 5.2 needs to have the rest of the values to be valid values, so as to not violate the heuristic mentioned.
+
+| Case No. | participation | projectGrade | isAbsent | examScore | Expected |
+| -------- | ------------- | ------------ | -------- | --------- | -------- |
+| 1        | 0             | A            | true     | 0         | ...      |
+| 2        | 1             | B            | false    | 1         | ...      |
+| 3        | 19            | C            | VV       | 69        | ...      |
+| 4        | 20            | D            | VV       | 70        | ...      |
+| 5.1      | VV            | F            | VV       | VV        | ...      |
+| 5.2      | <u>21</u>     | ==VV==       | ==VV==   | ==VV==    | Err Msg  |
+| ==5.3==  | <u>22</u>     | VV           | VV       | VV        | Err Msg  |
+| ==6.1==  | VV            | VV           | VV       | <u>71</u> | Err Msg  |
+| ==6.2==  | VV            | VV           | VV       | <u>72<u>  | Err Msg  |
+4. Assume that $\exists$ dependency between `examScore` and `isAbsent` s.t. absent students can only have `examScore` $=0$.
+	- need to add a new test case where `isAbsent` is `true` and `examScore` is non-zero.
+
+| Case No. | participation | projectGrade | isAbsent  | examScore | Expected    |
+| -------- | ------------- | ------------ | --------- | --------- | ----------- |
+| 1        | 0             | A            | true      | 0         | ...         |
+| 2        | 1             | B            | false     | 1         | ...         |
+| 3        | 19            | C            | ==false== | 69        | ...         |
+| 4        | 20            | D            | ==false== | 70        | ...         |
+| 5.1      | VV            | F            | ==false== | VV        | ...         |
+| 5.2      | 21            | VV           | ==false== | VV        | Err Msg     |
+| 5.3      | 22            | VV           | ==false== | VV        | Err Msg     |
+| 6.1      | VV            | VV           | ==false== | 71        | Err Msg     |
+| 6.2      | VV            | VV           | ==false== | 72        | Err Msg     |
+| ==7==    | ==VV==        | ==VV==       | ==true==  | ==!=0==   | ==Err Msg== |
 ## 11.4 Other QA Technique
 
 > [!note] Software QA
 > **Software Quality Assurance** is the process of ensuring that the software being built has the required levels of quality.
 
-Various components of QA include **testing**, static analysis, code reviews and formal verification
+Various components of QA include **testing**, *static analysis*, *code reviews* and *formal verification*.
 ### Components of QA
 Quality Assurance $=$ Validation $+$ Verification.
 1. **Validation** $\textemdash$ building the right system with the correct requirements?
@@ -656,7 +687,6 @@ System stores names, email addresses, registrations and organizer privileges.
 1. One student can view another's registration (IDOR)
 2. Non-organizer can obtain attendee list for an event (insufficient access control)
 3. Attacker can submit many requests to make registration unavailable (DoS)
-
 ### Security Mindset
 > [!note] Security Mindset
 > The **Security Mindset** is about *questioning assumptions* and considering how a feature could be *deliberately misused*.
@@ -734,7 +764,7 @@ Privacy is related to but distinct from security.
 > [!note] Privacy
 > **Privacy** asks whether collecting, using, retaining and sharing personal information is appropriate in the first place.
 
-*Data Minimization Principle:* Data that is collected cannot later be leaked by the system.
+*Data Minimization Principle:* Data not collected cannot later be leaked by the system.
 
 ### Security and Risk Management
 Secure engineering is about risk management.
@@ -752,7 +782,7 @@ Secure engineering is about risk management.
 2. **Injection** occurs when systems interpret untrusted data as code.
 	- **Cross-Site Scripting (XSS)** occurs when web applications cause untrusted content to execute as a script in the client's browser
 	- other forms include SQLi and OS command injection
-/
+
 3. Vulnerable or outdated components expose systems to known weaknesses in reused software.
 
 Use of OWASP Top 10 as an awareness list for web application risks.
@@ -782,7 +812,6 @@ Other issues of frameworks include:
 - customization of components might be limited to some extent
 - performance penalties
 - might interfere with course learning CS2103T learning objectives.
-
 ### APIs
 > [!note] API
 > An **Application Programming Interface** specifies the interface through which other programs can interact with a software component. It is a **contract** between the component and its clients.
@@ -799,13 +828,71 @@ API should cater to needs of its users and be well-documented.
 - each component should have its own API.
 - can use UML sequence diagrams to analyze required interactions between components to discover the required API.
 
-Approaches: 
+*Approaches:* 
 - let the API emerge and evolve over time as we code.
-- define API up-front, which allows for parallel component development.
+- **define upfront**, which allows for parallel component development to be done.
 
+Usually refers to the method calls going towards the Object.
+![minesweeper-api|300](../assets/minesweeper-api.png)
+##### `MSLogic` API
+- `new()` / constructor
+- `getWidth:int`
+- `getHeight():int`
+- `getRemainingMineCount():int`
 
+Also can provide more details to increase the precision of method definitions, including:
+- **operation**: the method name itself
+- **description**: thing that the method does
+- **preconditions** and **postconditions**: state before and after the method
+- **parameters**
+### Libraries
+> [!note] Library
+> A **library** is a collection of modular code that is general and can be used by other programs (i.e. provides some form of functionality).
+> - i.e. Java JDK classes like `String`, `ArrayList`, `HashMap` are ***library classes***.
+> - i.e. *Natty*, which is a natural language date parser written in Java.
+#### Steps for reusing a library
+1. Read the docs to confirm that functionality matches needs.
+2. Check the *license* to confirm that reuse is allowed in the way we want to reuse it (i.e. non-commercial licenses).
+3. Download the library and make it accessible to the project. Or configure dependency manager to download it.
+4. Call library API from code when one needs to use library functionality.
+### Frameworks
+Makes use of the fact that there are instances where **overall structure** and **execution flow** of software systems classifications are largely similar $\implies$ large scale reuse.
+- i.e. IDEs for different programming languages for editing code, organizing project files, debugging etc.
 
+> [!note] Framework
+> A **software framework** is a *reusable implementation* of software (or part thereof) providing generic functionality that can be selectively customized to produce a specific application.
+> - i.e. Eclipse IDE framework
 
+> [!example] Properties of frameworks
+> Some frameworks provide a **complete implementation** of a default behaviour $\implies$ can be immediately usable without customization, out of the box.
+> - i.e. Eclipse is a fully functional Java IDE.
+> 
+> Some frameworks cover only a **specific component** or aspect.
+> - i.e. JavaFX as a Java GUI framework; Tkinter as a Python GUI framework.
+> - i.e. JUnit as a Java testing framework and unittest as a Python testing framework.
+> - i.e. Drupal/Laravel as a PHP web framework, Django as a Python web framework.
+
+A framework facilitates the **adaptation and customization** of *some* desired functionality.
+- i.e. Eclipse plugin system used to create *IDEs for different programming languages* while existing IDE features.
+
+### Framework vs Libraries
+
+| Framework                                                                                                                                                    | Library                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| Meant to be customized or extended based on user's needs (i.e. writing Eclipse plugins so it can be used for C++, adding test cases to JUnit)                | Meant to be used "as is"                                                                 |
+| **Framework code calls one's code** $\implies$ Use the ==🟡***inversion of control*** technique== where we write code that is called by the framework's code | **One's code calls the library code** to execute the services or functionality provided. |
+| Don't necessarily have to be bigger than libraries all the time.                                                                                             |                                                                                          |
+| i.e. JUnit, Eclipse, Drupal, Ruby on Rails                                                                                                                   | i.e. Windows API (collection of libraries), Natty                                        |
+### Platforms
+> [!note] Platform
+> A **platform** provides a runtime environment for applications. Platforms are often bundled with various libraries, tools, frameworks and technologies together with the runtime env.
+> - i.e. Operating Systems like Windows or iOS
+
+#### Examples
+Java Enterprise Edition (JavaEE) and .NET are platforms above the OS layer used to develop enterprise applications.
+- have features such as connection pooling, load balancing, remote code execution, transaction mgmt, authentication, security, messaging etc.
+- both platforms provide application services in a customizable way w/o developers having to reimplement them from scratch.
+- both are platforms and frameworks at the same time.
 
 
 
