@@ -653,7 +653,7 @@ Not to be used to **do the actual work** because they **can be disabled** $\impl
 assert writeFile() : "File writing is supposed to return true";
 ```
 
-Suitable for verifying assumptions about internal invariants, control-flow invariants, preconditions, postconditions and class invariants.
+Suitable for verifying assumptions about **internal invariants, control-flow invariants, preconditions, postconditions** and **class invariants**.
 #### Assertions vs Exceptions
 Both should be used in code.
 
@@ -662,3 +662,18 @@ Both should be used in code.
 | Assertion failures indicate coding mistakes                                           | Raising an exception indicates unusual condition creating by a user or the environment |
 | i.e. `null` value returned from method which is not supposed to return `null` at all. | i.e. user inputs wrong input or file needed for program is missing.                    |
 
+## 5.7 Java Streams
+Java 8 introduced **lambdas** and **streams**.
+- A **lambda** is a concise implementation of a *functional interface* (one abstract method). i.e. `(x) -> x + 1`.
+- A **stream** is a sequence of elements supporting aggregate operations. It is **not** a collection and stores no data.
+- A pipeline is **source → intermediate ops → terminal op**:
+	- *intermediate* (`filter`, `map`, `sorted`, `distinct`) are **lazy** and return a new stream;
+	- *terminal* (`collect`, `forEach`, `count`, `reduce`) triggers the work and consumes the stream.
+- Streams use **internal iteration**, leave the source unchanged, and can be consumed only once.
+
+#### Example of a stream
+```java
+List<String> passed = students.stream()
+    .filter(s -> s.getScore() >= 50)
+    .map(s -> s.getName())
+    .collect(Collectors.toList());

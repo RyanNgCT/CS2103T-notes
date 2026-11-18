@@ -269,7 +269,7 @@ Branch names can contain: *lowercase letters, numbers, forward slashes, dashes, 
 
 Common branch naming convention is to prefix branch names with `<category>/`, i.e.
 - `feature/login-form`: login form feature, which can correspond to `origin/feature/login-form` as its remote-tracking branch
-- `bigfix/profile-photo`: for fixing bugs (dev)
+- `bugfix/profile-photo`: for fixing bugs (dev)
 - `hotfix/payment-crash`: for urgent production fixes
 - `release/2.0`: for preparing a release
 - `experiment/ai-chatbot`: experimental features
@@ -292,13 +292,13 @@ Common branch naming convention is to prefix branch names with `<category>/`, i.
 ![deleting-branches|450](../assets/deleting-branches.png)
 
 > [!note] Reachability
-> A commit is considered **reachable** if one get get to it by starting at a branch, tag or other ref and walking backwards through parent commits.
+> A commit is considered **reachable** if one gets to it by starting at a branch, tag or other ref and ***walking backwards*** through parent commits.
 > - reachable if the normal state for commits.
 > 
 > A commit is considered **unreachable** if no branch, tag or ref in the repo can be used as a starting point to reach it.
 > - occurs when we (a) delete a branch or (b) rewrite history with `reset` or `rebase` which leaves some commits as **orphaned** or **dangling**
 >   
-> Unreachable commits are kept for a period of at least 30 days before they are garbage-collected and lost for good.
+> Unreachable commits are kept for a period of <u>at least 30 days</u> before they are garbage-collected and lost for good.
 
 Branches can be deleted using the following commands
 - normal deletion `-d` (for merged branches)
@@ -316,7 +316,7 @@ To show changes of unreachable commits, use:
 git show <SHA-value>
 ```
 
-### T6L6: Working on multiple branches with Worktrees
+### T6L6: Working on multiple branches with Worktrees*
 #### Motivation and Use cases
  - switching between branches can alter the working directory, so there is a need for worktrees.
 	 - otherwise, we will need to keep stashing things or commit changes (which make history rather messy)
@@ -378,7 +378,7 @@ git worktree list
 ###### Deleting
 - By default, Git refuses to remove worktrees with uncommitted changes, so we can **add the `--force` option** to **remove worktrees with uncommitted changes**.
 - remove command deletes the folder where the worktree is situated, but **does not delete the branch**
-- ⚠️ If we deleted a worktree folder manually without using `git worktree remove` (i.e. using `rm -rf`), then Git may keep a style entry until we run `git worktree prune`.
+- ⚠️ If we deleted a worktree folder manually without using `git worktree remove` (i.e. using `rm -rf`), then Git may keep a **stale entry** until we run `git worktree prune`.
 ```bash
 git worktree remove <worktree-name>
 
@@ -443,7 +443,7 @@ gloga
 > [!warning] Remark: conflict on rebase
 > If Git cannot automatically combine a replayed commit, i.e. $\exists$ a conflict, then it pauses the rebase and marks the conflict in the files, similar to a merge conflict. 
 > - Resolve the conflict
-> - Stage the filles using `git add`
+> - Stage the files using `git add`
 > - Run `git rebase --continue` to resume (or `--abort` to return `feature` branch to its pre-rebased state $\implies$ esp. if too messy then we might want to try a merge instead)
 
 ### T7L3: Copying specific commits
@@ -547,11 +547,13 @@ git push <remote-name> --delete <old-branch-name>
 ```
 
 > [!tip] Renaming a branch on GitHub
-> GitHub allows renaming a branch, while Git does not. Even so, the local repo still needs to be updated to reflect this change.
-> - rename local branch
-> - fetch changes from the remoye
-> - set upstream to be the newly named branch
-> - update local cache pointer (re-sync it to the new `<remote-name>/HEAD` value)
+> GitHub allows renaming a branch, while **Git does not**. Even so, the local repo still needs to be updated to reflect this change. 
+> 
+> The steps include:
+> 1. rename local branch
+> 2. fetch changes from the remote
+> 3. set upstream to be the newly named branch
+> 4. update local cache pointer (re-sync it to the new `<remote-name>/HEAD` value)
 
 ## 3.2 RCS: Creating Pull Requests
 
@@ -581,7 +583,7 @@ Most common example is to send a PR from a fork to its upstream repo to request 
 > 2. One can **update their PR** while it is under review.
 >	- PR will update with new commits as long as we commit the code to the same branch as before and push it to one's remote fork.
 ><br>
-> 3. Sending PRs on `main` is less common as compared with **sending PRs on seperate branches**.
+> 3. Sending PRs on `main` is less common as compared with **sending PRs on separate branches**.
 > 	- if we were to send two unrelated bugfixes, it would be more appropriate to have two separate PRs which can be reviewed, refined and then merged independently (on different branches) $\implies$ is the preferred method.
 > 	- every change on `main` get mixed together in one branch (bad to have unrelated issues grouped together).
 > <br>
@@ -672,7 +674,7 @@ A file detailing changes (a changelog) that one can use to propose changes befor
 > - Java $\textemdash$ Gradle, maven, Apache Ant, GNU Make
 > 
 > Some build tools also serve as dependency management tools.
-> - dependency management is important  part of build automationsince software often depends on 3rd party libraries which constantly have new versions.
+> - dependency management is important part of build automation since software often *depends on 3rd party libraries* which constantly have new versions (i.e. being updated).
 
 
 > [!note] Continuous Integration
@@ -690,7 +692,7 @@ Gradle is a **build automation tool** used to automate build processes and a **d
 > 2. **Tasks** are reusable block of logic (i.e. task `clean` to delete the project build directory)
 > 	- tasks can be composed of subtasks or dependent on other tasks
 > 3. **Properties** can change the behaviour of tasks.
-> 	- i.e. using `application` plugin requesires the `mainClass` property to tell Gradle which class is the program's entry point
+> 	- i.e. using `application` plugin requires the `mainClass` property to tell Gradle which class is the program's entry point
 > 	- Gradle favours convention over configuration (*design paradigm*)  $\implies$ not much config required once you follow the recommended directory structure.
 
 - Projects require an existing JDK on the system to run Gradle builds.
@@ -830,13 +832,13 @@ public class FileWritingDemo {
 		fw.close();
 	}
 	
-	private static void appendToFile(String filePath, String textToAppend) throws IOException {
+	private static void appendToFile(String filePath, String textToAppend) {
 	    FileWriter fw = new FileWriter(filePath, true); // create a FileWriter in append mode
 	    fw.write(textToAppend);
 	    fw.close();
 	}
 	
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		String f = "temp/lines.txt";
 		
 		try {
@@ -914,7 +916,7 @@ public class Main {
 ```
 
 > [!example] Properties of importing packages
-> 1. Importing a package *does not import its sub-packages* (packages son't behave as hierarchies)
+> 1. Importing a package *does not import its sub-packages* (packages don't behave as hierarchies)
 > 	- i.e. `import seedu.tojava.frontend.*` does not import the classes in the sub-package `seedu.tojava.frontend.widget`.
 > <br>
 >  2. If we don't use the `package` statement, then our type **does not have a package**
@@ -944,15 +946,16 @@ public class Main {
 > [!note] Access Modifiers
 > **Access level modifiers** determine whether other classes can use a particular field or invoke a method.
 
-There are two levels of access control.
-1. At class level $\textemdash$
-	- **`public`**: class is visible to *all other classes*
-	- **no modifier (default: `package-private`)**: only visible within its own package.
+There are two levels of access control as follows.
+#### 1. At **class** level
+- **`public`**: class is visible to *all other classes*
+- **no modifier (default: `package-private`)**: only visible within its own package.
 
-2. At member level $\textemdash$
-	- **`public` or no modifier (default: `package-private`)**: class is visible to *all other classes*
-	- **`protected`**: the member can only be accessed within its own package (as `package-private`) and by a subclass of its class in another package.
-	- **`private`**: member is not visible to other classes, access restricted to class in which it is declared.
+#### 2. At **member** level 
+- **`public`**: member is visible to *all other classes*
+- **no modifier (default: `package-private`)**: member is visible only within its own package
+- **`protected`**: member is visible within its own package, and to subclasses in other packages
+- **`private`**: member is visible only within its own class
 
 ![access-modifiers-summary|250](../assets/access-modifiers-summary.png)
 
@@ -974,6 +977,7 @@ Typical applications with dependencies (i.e. 3rd-party libraries) will not work 
 
 > [!note] Fat JAR
 > A **fat JAR** includes all the necessary dependencies inside the JAR file itself, which makes the archive bigger than usual.
+> - using third party libraries can cause this.
 
 ## 3.5 Code Quality $\textemdash$ Coding Standards
 ### 3.5a,b Introduction to Coding Standards
@@ -1007,7 +1011,7 @@ AI changes who applies a coding standard
 > [!note] Developer Testing
 > **Developer Testing** is testing done by developers themselves.
 > - way for developers to avoid having bugs in programs.
-> - quality assessors are also responsible for testing after developers d the test.
+> - quality assessors are also responsible for testing after developers conduct the necessary testing.
 
 Required because delaying testing until the full product is complete:
 - makes **locating test case failures difficult** due to large search space $\textemdash$ failures could be due to multiple inter-related bugs
@@ -1072,7 +1076,7 @@ public class PayrollTest {
 
 ### 3.7b,c Test Automation Tools
 JUnit is a tool created for the automated testing of Java programs.
-- use the `@Test` decorator to mark the function as a test case
+- use the **`@Test` annotation** to mark the function as a test case
 - create instance then use `assertEquals()` method to test expected behaviour.
 
 ```java
@@ -1094,8 +1098,8 @@ JUnit is a tool created for the automated testing of Java programs.
 
 
 > [!note] Unit Testing
-> **Unit testing** involves testing individual units like classes and methods to ensure each piece works correctly.
-> - for OOP code, common to write one or more unit tests for each `public` class method.
+> **Unit testing** involves testing individual units like *classes, methods and subsystems* to ensure each piece works correctly.
+> - for OOP code, common to write one or more unit tests for *each `public` method* of a class.
 > - meant to prove to oneself and other stakeholders (i.e. users/senior devs etc.) that one's code actually works.
 
 ```java
