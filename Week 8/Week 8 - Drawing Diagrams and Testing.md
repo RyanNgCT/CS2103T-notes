@@ -1,6 +1,6 @@
 ## 8.4 Testing Types
 ### Integration Testing
-Assumes that system is *divided into components* are and have **passed their own unit tests**.
+Assumes that system is *divided into components* and have **passed their own unit tests**.
 - components work perfectly when they standalone, but may not be the case when put together.
 
 > [!note] Integration Testing
@@ -211,7 +211,7 @@ A mix of scripted and exploratory testing approach is ideal.
 
 Dependency injection is often done using **polymorphism** (i.e. using the `extends` keyword).
 - are likely to have more classes as a result of implementing dependency injection.
-- can be done using inheritance and/or inheritance (need a way to ensure that we have a way to inject something that is accepted by the SUT)
+- can be done using ***inheritance and/or interfaces*** (need a way to ensure that we have a way to inject something that is accepted by the SUT)
 
 Stubs allow us to isolate our test from any side effects from the dependencies.
 - dependencies/stubs that replace them can be passed in as arguments to the SUT.
@@ -300,7 +300,6 @@ class SalaryManagerStub extends SalaryManager {
 > [!note] Testability
 > **Testability** is the indication of how easy it is to test an SUT. It depends a lot on the design and implementation of the SUT.
 > - should aim to increase the testability of software $\implies \: \uparrow$ testability $=$ easier to achieve better quality software.
-
 #### Example
 Method `getGreeting()` returns `"Good morning"` before noon and `"Good afternoon"` otherwise.
 - **Less testable:** read current time from system clock. Requires waiting for the right time or tampering with the clock to test both cases.

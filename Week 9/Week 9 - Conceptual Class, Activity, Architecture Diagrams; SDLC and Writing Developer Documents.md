@@ -14,12 +14,12 @@ It can be done using:
 
 > [!note] Conceptual Class Diagrams
 > **Conceptual Class Diagrams** capture the class structures that exist in the problem domain.
-> - are a might lighter version of class diagrams
+> - are a ***much lighter version*** of **class diagrams**
 > - a.k.a. OO domain models (or OODMs)
 
 CCDs are only one of the many types of domain model for modeling OOP problems.
 
-CCD/OODMs are the **structure** that **support certain behaviours** indicated by the *association labels*.
+CCD/OODMs capture the **structure** that **support certain behaviours** indicated by the *association labels*.
 #### Example: CCD of snakes and ladders
 - Played by two or more `Player`s using a `Board` and a `Die` 
 - The `Board` has a number `Snake`s and `Ladder`s.
@@ -51,8 +51,7 @@ Any class within an OODM should be something within the problem domain.
 > 
 > Understanding workflows is *important* for the success of software projects.
 
-Software needs to take into account workflows for various tasks in the real-world.
-- i.e. handling insurance claims for an insurance companies.
+Software needs to *account for real-world workflows* (i.e. handling insurance claims for an insurance company).
 
 > [!note] Activity Diagram
 > **UML Activity Diagrams (AD)** can model workflows. They are the UML equivalent of flow charts.
@@ -69,7 +68,7 @@ Software needs to take into account workflows for various tasks in the real-worl
 ### Linear Paths
 > [!note] Control Flow
 > **Control Flow** shows the flow of control from one action to the next. This is done by drawing a line with an arrowhead to indicate direction of flow.
-> - there is a slight different between the start and end nodes, which represent the start and end of activity respectively.
+> - there is a slight difference between the start and end nodes, which represent the start and end of activity respectively.
 >   
 > ![control-flow-linear-path|180](../assets/control-flow-linear-path.png)
 
@@ -83,7 +82,7 @@ Software needs to take into account workflows for various tasks in the real-worl
 
 ### Alternative Paths
 We can have more than two paths, with each path having a Predicate or Condition.
-> [!note] Branch Node; End Node
+> [!note] Branch Node; Merge Node
 > A **branch node** shows the start of alternative paths.
 > 
 > A **merge node** shows the end of alternative paths.
@@ -134,8 +133,7 @@ All parallel paths **should be completed** before the execution can start on the
 > [!note] Rake Notation
 > The **rake** notation indicates a part of an activity that is part of a separate diagram.
 
-Used when we want to take part of the details out into another diagram (sort of like `sd` and `ref` in UML sequence diagrams).
-- abstracts aaway the raked portion.
+Used when we want to **take details out into another diagram** (sort of like `sd` and `ref` in UML sequence diagrams), which **abstracts away** the raked portion.
 ##### Example: `Move piece` in "Snakes and Ladders"
 To not have the surrounding border for `move piece`
 ![oodm-rake-notation|550](../assets/oodm-rake-notation.png)
@@ -166,11 +164,10 @@ Class diagrams detailing components.
 ![conceptualize-design-eg-sequence-diagram|320](../assets/conceptualize-design-eg-sequence-diagram.png)
 
 Likely that a new `MineField` object is created in the call to `newGame()` (but is abstracted away).
-- see diagram below for complete diagram.
 
 ![conceptualize-design-eg-sequence-diagram-updated|400](../assets/conceptualize-design-eg-sequence-diagram-updated.png)
 
-Interactions between `Player` and `TextUi` for the game be shown also.
+Interactions between `Player` and `TextUi` can also be shown as below
 
 ![minefield-eg-sequence-diagram|170](../assets/minefield-eg-sequence-diagram.png)
 ### Intermediate Modeling*
@@ -180,7 +177,7 @@ Interactions between `Player` and `TextUi` for the game be shown also.
 Additions to *`Logic` methods*:
 - `clearCellAt(int x, int y)`
 - `markCellAt(int x, int y)`
-- `getGameState(): GAME_STATE` (not that `GAME_STATE` is an enum)
+- `getGameState(): GAME_STATE` (note that `GAME_STATE` is an enum)
 
 Additions to *`Logic` API*:
 - `getAppearanceOfCellAt(int,int): CELL_APPEARANCE` (which is also an enum)
@@ -225,7 +222,7 @@ Separation of concerns can be applied at **class levels** and **higher levels**.
 - divide app into layers and ensure that each has a well-defined responsibility that does not overlap with others.
 #### Results
 > [!quote] Results of applying SoC
-> 1. **Reduce functional overlaps** among code sections, makes changing one specific part is **less likely** to **affect other portions**.
+> 1. **Reduce functional overlaps** among code sections, makes changing one specific part **less likely** to **affect other portions**.
 > <br>
 > 2. Should lead to **higher cohesion** and **lower coupling/dependencies between components**.
 
@@ -237,7 +234,7 @@ Applies to classes and can more broadly applied to modules and packages.
 
 Class only changes when there are **changes to that specific responsibility**.
 - should gather things that change for the same reasons in class
-- i.e. `TextUi` classes parsing user commands and interacts with the user only required to change when the formatting of the UI changes or when the syntax or user commands change.
+- i.e. `TextUi` classes parsing user commands and interacting with the user is only required to change when the formatting of the UI changes or when the syntax or user commands change.
 
 ### C. Liskov Substitution Principle (LSP)
 > [!note] Liskov Substitution Principle
@@ -286,11 +283,10 @@ ArrayList admins = new ArrayList<Admin>();
 
 ### E. Law of Demeter (LoD)
 Name comes from the Greek Goddess.
-
 > [!note] Law of Demeter
-> The **Law of Demete**r states that:
-> - an object should have limited knowledge of another object.
-> - an object should only interact with objects that are closely related with it.
+> The **Law of Demeter** states that:
+> - an object should have *limited knowledge* of another object.
+> - an object should only interact with objects that are *closely related with it*.
 
 A.k.a. *==🟡don't talk to strangers==* or *==🟡principle of least knowledge.==*
 - "talking" here refers to invoking methods $\implies$ talk to ourselves or associates, or those "referred" to us.
@@ -301,7 +297,7 @@ A.k.a. *==🟡don't talk to strangers==* or *==🟡principle of least knowledge.
 > [!example] Properties of LoD
 > A method `m` of object `O` should invoke methods of:
 > - The object `O` itself
->   Objects passed as parameters of `m`
+> - Objects passed as parameters of `m`
 > - Objects instantiated inside `m` (directly or indirectly)
 > - Objects from direct association of `O` $\implies$ Objects held by instance variables of `O`
 > 	<br>
@@ -426,7 +422,7 @@ Agile approaches depend on conditions that **may not always be present**.
 >    - *start:* sprint planning, where team selects work and agrees on a **sprint goal**.
 >    - *end:*
 >      - **sprint review** $\textemdash$ team and stakeholders inspect the increment and decide what's next
->      - **sprint retrospective** $\textemdash$ team inspects how increment worked, how to improve
+>      - **sprint retrospective** $\textemdash$ team reviews how it worked and decides how to improve
 >  <br>
 >  2. Team creates a potentially deliverable **increment** during each sprint, with work coming from the product backlog.
 >  <br>
@@ -443,7 +439,7 @@ Scrum enables **self-organizing teams** relying on frequent and direct communica
 > - instead of defining all upfront, it maximises ability to *adapt to requirements* as they emerge.
 
 > [!note] Daily Scrum
-> **Daily Scrum** is a short daily meeting in which developers *synchronize their plans*, surface whatever is blocking then and decide what needs to be taken up separately.
+> **Daily Scrum** is a short daily meeting in which developers *synchronize their plans*, surface whatever is blocking them and decide what needs to be taken up separately.
 > - not about problem solving.
 > - i.e. "updates" on what each member did since the last scrum, what they plan to do next and challenges they face
 
@@ -454,7 +450,7 @@ Scrum enables **self-organizing teams** relying on frequent and direct communica
 > ![xp-process|480](../assets/xp-process.png)
 
 > [!example] Properties of XP
-> 1. AP aims to empower developers to confidently **respond to changing customer requirements**, even in later stages of the lifecycle.
+> 1. XP aims to empower developers to confidently **respond to changing customer requirements**, even in later stages of the lifecycle.
 > <br>
 > 2. XP emphasizes **teamwork**. Various stakeholders like managers, customers and developers are seen as equals in the team, which self-organizes around the problem to solve it as efficiently as possible.
 > <br>
@@ -474,8 +470,8 @@ Scrum enables **self-organizing teams** relying on frequent and direct communica
 > ###### Arguments in favour of Pair Programming
 > - could produce better quality code (since being reviewed in real-time).
 > - good to have $\ge 1$ person know about any piece of code.
-> - way for programmers to learn from each other and can be a way to train new programmmers.
-> - better discipline and time mgmt, since less likely top drift to unrelated things while working.
+> - way for programmers to learn from each other and can be a way to train new programmers.
+> - better discipline and time mgmt, since less likely to *drift to unrelated things* while working.
 > - better morale due to more interactions with co-workers.
 
 > ###### Arguments against pair programming
@@ -490,12 +486,12 @@ Scrum enables **self-organizing teams** relying on frequent and direct communica
 | ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
 | Provides a framework for **organizing work through sprints**, accountabilities, events, and artifacts. | Provides development practices such as **test-driven development, pair programming, continuous integration, and refactoring**. |
 ### iv. Choosing a Model
-$\not\exists$ a best approach for every project $\implies$ depends on project.
+$\not\exists$ a best approach for every project $\implies$ the model depends on project.
 #### Metrics for deciding sequential or iterative
 Help in guiding choice for deciding which model to follow. Also able to use a hybrid approach (both sequential and iterative at various stages).
 1. **Problem clarity** to devs $\textemdash$ if there is less certainty on what to build from the start, then one should deliver things early and learn from the feedback.
-2. **Stability of requirements** $\textemdash$ expensive to consolidate requirements that are constantly change.
-3. **Cost of late changes** $\textemdash$ changing some software that is embedded in shipped hardware is not (i.e. Spectre and Meltdown).
+2. **Stability of requirements** $\textemdash$ expensive to consolidate requirements that are constantly changing.
+3. **Cost of late changes** $\textemdash$ when changing software embedded in shipped hardware is *not cheap* (i.e. flight control software).
 4. **Availability of user feedback** $\textemdash$ frequent feedback will make short iterations worth their overhead.
 5. **External requirements** $\textemdash$ are there contractual, regulatory or safety requirements required?
 6. **Team size & experience level** $\textemdash$ coordinating many people or ones who don't know each other needs more effort than a small experienced team.
@@ -504,6 +500,9 @@ Car braking system software $\implies$ ==🟡**sequential approach**== is prefer
 - requirements prescribed using safety regulations (rule-based approach)
 - changes after release very expensive
 - evidence for each stage needs to be produced
+
+> [!warning] Remark
+> Regulated projects **can also run iteratively**. They need not only take on sequential approaches.
 
 New feature for social media app $\implies$ **iterative approach** is preferred.
 - no one knows what users want yet, so short iterations with user feedback works.
@@ -529,9 +528,9 @@ Documenting how a system or component is designed, implemented or tested to allo
 ### Alternative Classification of Docs
 Four baskets $\textemdash$ tutorials, how-to guides, explanation and reference guides.
 
-|            | Tutorials                                                                        | How-to Guide                                                                                                                               | Explanation                                                                    | Reference Guide                                                                           |
-| ---------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
-| **Properties** | - learning-oriented<br><br>- allows newcomer to get started<br><br>- is a lesson | - goal-oriented (specific to what doc user wants to get done)<br><br>- shows how to solve a specific problem<br><br>- is a series of steps | - understanding-oriented<br><br>- explains by providing background and context | - information-oriented<br><br>- described the machinery<br><br>- is accurate and complete |
+|                | Tutorials                                                                        | How-to Guide                                                                                                                               | Explanation                                                                    | Reference Guide                                                                           |
+| -------------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| **Properties** | - learning-oriented<br><br>- allows newcomer to get started<br><br>- is a lesson | - goal-oriented (specific to what doc user wants to get done)<br><br>- shows how to solve a specific problem<br><br>- is a series of steps | - understanding-oriented<br><br>- explains by providing background and context | - information-oriented<br><br>- describes the machinery<br><br>- is accurate and complete |
 | **Analogy**    | teaching a small child how to cook                                               | cookbook recipe                                                                                                                            | article on culinary history                                                    | reference encyclopedia article                                                            |
 ### Format
 Software documentation, both user and developer facing is:
@@ -551,7 +550,7 @@ Documentation needs to be comprehensible, in addition to being accurate and comp
 #### G2: Describe top-down
 Use a top-down breadth approach for explanations to improve its intuitiveness.
 - top-down document is shaped like an inverted tree with root at the top, so readers can just zoom in on the component they want to study in-depth.
-- don't need to read the whole document.
+- users don't need to read the whole document.
 
 ```mermaid
 flowchart TD

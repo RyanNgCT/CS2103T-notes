@@ -433,3 +433,157 @@ Class diagrams can show different types of relationships between classes $\texte
 > A **constraint** can be provide inside a note within curly braces. We can use natural language or formal notation to specify constraints.
 ### Modelling Inheritance Relationships
 A superclass is said to be more general than its subclass. Conversely, the subclass is said to be more specialized than its superclass.
+
+## 4.5 Varargs
+> [!note] Variable Arguments
+> **Variable Arguments** (varargs) let a method accept **zero or more arguments** of a specified type, using `Type... name`.
+
+#### Example
+`search()` method can be called with no or any number of arguments.
+- `search()`
+- `search("book", "paper")`
+```java
+public static void search(String... keywords) {
+   // method body
+}
+```
+
+- **its just an array:** Java *packs the arguments* into an array. Inside `search()`, `keywords` is of type `String[]`. With no arguments, it is empty.
+	- **An existing array also works:** `search(new String[]{"book", "paper"});`.
+- **Only one varargs parameter, placed last:** ordinary parameters can come before it. For example, `printScores(String player, int... scores)` requires a player name, followed by zero or more scores:
+
+	```java
+	public static void printScores(String player, int... scores) {
+		System.out.println(player + ": " + java.util.Arrays.toString(scores));
+	}
+	
+  printScores("Alice");         // player = "Alice", scores = []
+  printScores("Alice", 10, 20); // player = "Alice", scores = [10, 20]
+	```
+
+- **Avoid overloading varargs methods:** calls can become confusing or ambiguous.
+
+## 4.6 Code Quality: Naming
+Why we should name things properly:
+- **improves** the **readability** of the code
+- **reduces bugs** caused by **ambiguities** regarding the *intent of variables/methods*.
+
+### <u>Basic</u>: Nouns for things; Verbs for actions
+> [!quote] Clean Code
+> Every system is built from a domain-specific language designed by the programmers to describe that system. *Functions* (or methods) are the *verbs* of that language, and *classes* are the *nouns*.
+> 
+> *~ Robert C. Martin, Clean Code: a handbook of agile software craftsmanship*
+
+1. Use **nouns** for **classes and variables** and **verbs** for **methods and functions**.
+	- class names should be a *noun* or a *noun phrase*.
+#### Example
+| Name for a | **Bad** ❌                                                                      | **Good** ✅     |
+| ---------- | ------------------------------------------------------------------------------ | -------------- |
+| Class      | `CheckLimit`, as it sounds like an *action* (which should be left to a method) | `LimitChecker` |
+| Method     | `result()`, as every method will return a result anyways                       | `calculate()`  |
+
+2. Distinguish between single and multi-valued variables (using singular or plural).
+	```java
+	Person student;
+	ArrayList<Person> students;
+	```
+### <u>Basic</u>: Use standard words
+Use **correct American spelling** in names.
+- *Avoid* texting-style spelling (i.e. "I don't know" is preferred over "idk").
+- *Avoid* using foreign words, slang or names only **meaningful in specific contexts** $\implies$ readers cannot understand.
+### <u>Intermediate</u>: Use names to explain
+1. Names should explain the named entity to the reader accurately and at a sufficient level of detail. They're not only used for differentiation purposes.
+	- should be descriptive enough to be understood.
+#### Example
+
+| **Bad** ❌                          | **Good** ✅                    |
+| ---------------------------------- | ----------------------------- |
+| `processInput()` (what 'process'?) | `removeWhiteSpaceFromInput()` |
+| `flag`                             | `isValidInput`                |
+| `temp`                             |                               |
+
+2. If a name has multiple words, then they should be in a sensible order
+	- i.e. `orderBySize()` instead of `bySizeOrder()` for a method's name
+
+3. Don't use numbers or casing to distinguish names.
+
+| Bad** ❌            | **Bad** ❌        | **Good** ✅                    |
+| ------------------ | ---------------- | ----------------------------- |
+| `value1`, `value2` | `value`, `Value` | `originalValue`, `finalValue` |
+
+### <u>Intermediate</u>: Name lengths
+Names should **not** be too lengthy or too short.
+- short names are usually even worse because they *don't explain stuff*.
+- if abbreviations or acronyms are to be used, use them **consistently** and explain their full meaning at an obvious location (i.e. glossary).
+##### Guidelines
+- Short names work when their meaning is clear: `i` for a loop counter, `x` for a coordinate.
+- Descriptive names help when the purpose is less obvious: `remainingAttempts` is clearer than `ra`.
+- Long names become unhelpful when they add redundant words: `customerName` is usually sufficient instead of `theNameOfTheCustomer`.
+
+### <u>Intermediate</u>: Avoid Misleading Names
+1. ==🟡**Related things** should be **named *similarly***,== while **unrelated things** should be named *differently*.
+#### Example
+Consider these variables:
+- `colorBlack`: hex value for color black ❌ (should be `hexForBlack`)
+- `colorWhite`: hex value for color white ❌ (should be `hexForWhite`)
+- `colorBlue`: number of times blue is used ❌ (should be `blueColorCount`)
+- `hexForRed`: hex value for color red
+
+<u>Misleading ones:</u>
+- `colorBlue` is named similarly to `colorBlack` and `colorWhite`, but it represents something of a different purpose.
+- `hexForRed` is named very differently from `colorBlack` and `colorWhite`, even though it has a *very similar purpose* to the two.
+
+2. ==🟡**Avoid misleading and ambiguous names**== (ones with multiple meanings, hard to pronounce).
+
+| **Bad**                  | **Good**                                              | Reason                                                                                                    |
+| ------------------------ | ----------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `phase0`                 | `phaseZero`                                           | Is that zero or letter O?                                                                                 |
+| `rwrLgtDirn`             | `rowerLegitDirection`                                 | Hard to pronounce (and maybe known only to author)                                                        |
+| `right`, `left`, `wrong` | `rightDirection` ,`leftDirection` ,`wrongResponse`    | does `right` mean 'correct' or is it 'opposite of 'left'?                                                 |
+| `redBooks`, `readBooks`  | `redColorBooks`, `booksRead` (very clearly an action) | `red` and `read` (past tense) sound the same                                                              |
+| `FiletMignon`, `鸡蛋`      | `egg`                                                 | If the requirement is just a name of a food, `egg` is a much easier choice to type/say than `FiletMignon` |
+## 4.7 Static Analysis
+> [!note] Static Analysis
+> **Static analysis** is the analysis of code without actually executing it, which can find useful information like unused variables, unhandled exceptions, style errors (i.e. `checkStyle`) and statistics.
+> - i.e. highlighting of unused variables in IDE
+
+Static refers to the fact that code is **analyzed without execution**. 
+
+Dynamic analysis on the other hand requires code to be run to gather additional information such as performance characteristics (i.e. `valgrind`, which is a memcheck tool).
+
+> [!tip] Static Analyzers
+> High-end static analysis tools (i.e. static analyzers) can perform more complex analysis such as locating potential bugs, memory leaks and inefficient code structures.
+> - i.e. `checkStyle`, PMD, FindBugs
+
+> [!note] Linters
+> **Linters** are a ***subset of static analyzers*** that specifically aim to locate areas of code that can be made cleaner.
+#### Impact of AI on static analyzers
+1. **Lower learning curve** $\textemdash$ agent can handle setting up `checkStyle`, writing a custom rule or clearing violations. AI-written code also rarely violates style rules to begin with, so there will also be less use for linters.
+2. An analyzer **reliably checks** specific rules, such as whether a variable is unused. An AI reviewer may spot a problem in one review and *miss it in another*. This makes analyzers **more dependable** for deciding whether code changes can be merged in PRs.
+3. Analyzers **can help AI tools** as well. Agent can run analyzer on its code to fix what it flags. Also, static analyzers can detect violations via rules, rather than a written instruction given to an agent (i.e. `AGENTS.md`).
+4. Deciding which **rules to implement** is still **up to the programmer** (human-in-the-loop) $\textemdash$ People must choose which analyzer rules matter. Too many warnings can cause developers to ignore even the useful ones.
+## 4.8 Code Reviews
+> [!note] Code Review
+> **Code review** is the *systematic examination* of code with the intention of finding where it can be improved.
+### Forms of Code Review
+1. **Pull Request (PR) reviews** $\textemdash$ use project mgmt platforms like GitHub and BitBucket to allow new code to be proposed and provide mechanisms to review the code.
+<br>
+2. **Pair Programming** $\textemdash$ involves two programmers working on the same code at the same time $\implies$ implicit review of code by other member.
+<br>
+3. **Formal Inspections** $\textemdash$ involves a group of people systematically examining project artifacts to discover defects (i.e. PE). Inspection team's members play various roles:
+	- author $\textemdash$ creator of the artifact
+	- moderator $\textemdash$ planner and executor of the inspection meeting
+	- secretary $\textemdash$ recorder of inspection findings
+	- inspector or reviewer $\textemdash$  inspects or reviews artifact
+
+> [!success] Advantages of Code Review over testing
+> - can detect **functionality defects** and **other problems** such as coding standard violations.
+> - can verify **non-code artifacts** and **incomplete code**.
+> - **doesn't require** *test drivers* (code that calls SUT with params) or *stubs*.
+
+> [!fail] Disadvantage of Code Review
+> - manual process, which is **error-prone**
+#### Impact of AI on Code Reviews
+- **reading every line of code is no longer realistic** $\textemdash$ need to decide what to read and what too skim. Spend attention on where a mistake is expensive or hard to undo $\implies$ code that touches data or user accounts.
+- tools do **half of the tedious reviewing process** $\textemdash$ check every PR line w/o running out of time. Style slips, unused variables and null problems can be fixed by them.
+- **more focus on some things and less on others** $\textemdash$ focus would be on AI solving a slightly different problem than the ones that one asks about.
