@@ -30,7 +30,7 @@ CCD/OODMs are the **structure** that **support certain behaviours** indicated by
 ![ccd-snakes-and-ladders|400](../assets/ccd-snakes-and-ladders.png)
 
 > [!example] Properties of Conceptual Class Diagrams
-> 1. CCDs **==🟡model the solution==** and **do not contain solution-specific classes** (i.e. classes $\in \text{Solution Domain}, \not\in \text{Problem Domain}$) $\implies$ are about the problem domain.
+> 1. CCDs **==🟡model the problem==** and **do not contain solution-specific classes** (i.e. classes $\in \text{Solution Domain}, \not\in \text{Problem Domain}$).
 > 	- i.e. `DatabaseConnection` can appear in a class diagram, but not in a CCD since it is related to the solution but is not an entity in the problem domain.
 > 	- *Class Diagrams* are about the *solution domain*.
 > <br>
@@ -191,6 +191,7 @@ Additions to *`Logic` API*:
 ![intermediate-modeling-updated-cd|500](../assets/intermediate-modeling-updated-cd.png)
 
 ## 9.4 Drawing Architectural Diagrams
+
 > [!tip] Guidelines for drawing architectural diagrams
 > 1. **Name** each component **by** its **responsibility**, not its current implementation.
 > 	- i.e. use the more generic `Storage` instead of `JsonFileHandler` $\implies$ requirements may change from using `Json` file to an actual DB.
@@ -272,7 +273,7 @@ Often requires separating the specification (i.e. *interface*) from the (code) i
 #### Example 1: `Command` and `CommandQueue`
 `CommandQueue` (per below) can support new commands by adding classes that implement `Command` (e.g. `Delete`), without modifying `CommandQueue` itself. This follows OCP: **open for extension, closed for modification**.
 
-![OCP-eg-1|300](../assets/OCP-eg-1.png)
+![OCP-eg-1|270](../assets/OCP-eg-1.png)
 
 #### Example 2: Generic class `ArrayList<E>`
 Behaviour can be altered by passing a different class as a parameter (i.e. replacing `E`).
@@ -342,10 +343,14 @@ Refer to [[Week 2/Week 2 - SDLC, Github, Revision History and Automated Testing|
 ## 9.7 SDLC Process Models
 
 ### i. Agile Models
-Agile approaches grew out of lightweight methods that were already in use.
+Agile approaches grew out of **lightweight methods** that were previously in use.
+
+Agile processes are *generally* **iterative** and **depth-first incremental** in nature.
+- deliver small end-to-end working feature before adding.
+- existing features are revised and improved through feedback.
 
 > [!quote] Agile Manifesto
-> The **Agile Manifesto** was created by software practitioners to express the shared values of lightweight development approaches, in response to documentation-heavy processes.
+> The **Agile Manifesto** was created by software practitioners to express the shared values of lightweight development approaches, in response to documentation-driven, heavyweight processes.
 > <br>
 > It values:
 > - **Individuals and interactions** over processes and tools
@@ -359,18 +364,18 @@ Agile approaches grew out of lightweight methods that were already in use.
 > **Agile processes** refer to the ways of developing software and later approaches built on the same values.
 
 > [!example] Features of Agile Processes
-> 1. **Requirements prioritized by user need** and clarified with the whole team regularly (sometimes daily) and integrated into development schedule.
+> 1. **Requirements prioritized by user need** and clarified with the whole team *regularly* and integrated into development schedule as they changed.
 ><br>
 > 2. **Planning & design stay light and continuously evolve**.
 >	- do not have detailed design of the full project upfront.
 >	- instead, work with a rough plan with a high-level design.
 ><br>
-> 3. **Team shares responsibility of product delivery** and reports progress openly to each other and to the user.
+> 3. **Team shares responsibility of product delivery** and reports progress openly to each other and to users.
 
 **Scrum** and **Extreme Programming** are two of the several agile processes in use today.
 
 Agile approaches depend on conditions that **may not always be present**.
-- ***frequent feedback:*** ability for customer to give feedback continuously 
+- ***frequent feedback:*** ability for customer to give feedback in a continuous manner
 - ***affordable changes:*** ability for changes to be shipped cheaply
 
 > [!warning] When not to use Agile?
@@ -378,24 +383,220 @@ Agile approaches depend on conditions that **may not always be present**.
 > - **A fixed-price contract with a signed-off scope:** The customer and developer have agreed on exactly what to build and its price. Changing requirements may require renegotiating the contract, budget, or deadline.
  >   
 > - **Software that must be certified before release:** Software such as aircraft control software may need formal checks and approval before deployment. Changes can require additional testing and approval, making frequent releases costly.
+
+> [!success] Pros of Agile Processes
+> - **increased** focus on **customer satisfaction**.
+> - **lower chance** of building the **wrong product** (validation), due to frequent customer feedback.
+> - **fewer resources** wasted on bureaucracy, over-documenting and contract negotiations.
+
+> [!fail] Con of Agile Processes
+> - **hard to know in advance** what the final product looks like.
+>   
+
+> [!warning] Trade-offs of Agile Processes
+> - agile processes give **less attention** to **documentation**, as it is kept lightweight or minimal.
+> - **lack** of management **control**, as a lot of freedom is given to developers to self-organize and decide on their direction.
+
 ### ii. Scrum
 > [!note] Scrum
-> **Scrum** is a lightweight agile framework rather than a complete process.
+> **Scrum** is a *lightweight agile framework* rather than a complete process.
 > 
-> Scrum fixes a small set of roles, events and artifacts, and leaves the team to fill in the rest with practices of their choosing.
-#### Accountabilities
+> **Scrum** fixes a small set of roles, events and artifacts, and leaves the team to fill in the rest with practices of their choosing.
+#### Sprint Accountabilities
 - **Product Owner** $\textemdash$ represents stakeholders and decides what the product needs next
 - **Scrum Master** $\textemdash$ accountable for enforcing scrum practices in the team
 - **Developers** $\textemdash$ cross-functional group who can do analysis, design, implementation and testing
 
+> [!note] Sprint
+> A **sprint** is a time-boxed (i.e. restricted to a fixed duration), ***short iteration*** of a *scrum* project.
+> 
+> - Each sprint in a project has the <u>same length</u>, commonly of 1 - 4 weeks.
+
+> [!note] Product Backlog
+> The **product backlog** is a prioritized set of high-level requirements for the product as a whole.
+
+> [!note] Sprint Backlog
+> The **sprint backlog** contains all items selected *from the product backlog* for a given sprint, plus the sprint goal for developing those items.
+> $$
+> \text{selected items in Sprint Backlog} \subseteq \text{Product Backlog}
+> $$
+
+> [!example] Properties of Sprints
+> 1. A sprint contains all the work done in it, together with **all its events**. For each sprint:
+>    - *start:* sprint planning, where team selects work and agrees on a **sprint goal**.
+>    - *end:*
+>      - **sprint review** $\textemdash$ team and stakeholders inspect the increment and decide what's next
+>      - **sprint retrospective** $\textemdash$ team inspects how increment worked, how to improve
+>  <br>
+>  2. Team creates a potentially deliverable **increment** during each sprint, with work coming from the product backlog.
+>  <br>
+>  3. Sprint backlogs can be updated if the sprint goal is fixed but the plan for achieving it fails. Teams can renegotiate the scope with the Product Owner as long as the sprint goal survives.
+>     - sprint must end on time and work not completed must return to the product backlog.
+>       
+>       
+> 	 ![sprint-process|350](../assets/sprint-process.png)
+
+Scrum enables **self-organizing teams** relying on frequent and direct communication among members and discipline rather than documents.
+
+> [!warning] Remark
+> **Scrum** assumes that customers will have ***requirements churn*** (i.e. change their minds about what they want) and unforeseen circumstances that cannot be planned for in advance.
+> - instead of defining all upfront, it maximises ability to *adapt to requirements* as they emerge.
+
+> [!note] Daily Scrum
+> **Daily Scrum** is a short daily meeting in which developers *synchronize their plans*, surface whatever is blocking then and decide what needs to be taken up separately.
+> - not about problem solving.
+> - i.e. "updates" on what each member did since the last scrum, what they plan to do next and challenges they face
+
 ### iii. Extreme Programming (XP)
+> [!note] Extreme Programming
+> **Extreme Programming** stresses customer satisfaction, where developers deliver software as the customers need it, rather than some faraway date in the future (at once).
+> 
+> ![xp-process|480](../assets/xp-process.png)
 
-### iv. Unified Process*
+> [!example] Properties of XP
+> 1. AP aims to empower developers to confidently **respond to changing customer requirements**, even in later stages of the lifecycle.
+> <br>
+> 2. XP emphasizes **teamwork**. Various stakeholders like managers, customers and developers are seen as equals in the team, which self-organizes around the problem to solve it as efficiently as possible.
+> <br>
+> 3. XP aims to improve a software project in **5 essential ways**: *communication, simplicity, feedback, respect and courage.*
+> 	- extreme programmers constantly communicate w fellow programmers and customers.
+> 	- keep design clean and simple
+> 	- gain feedback through testing from day one
+> 	- courageously respond to changing requirements and technology
+#### Explaining "extreme"
+==🟡XP is “extreme”== because it takes good development practices (i.e. core practices) and uses them very frequently:
+- **small and frequent releases**, rather than a saved-up milestone
+- use of **continuous integration**
+- use of **test-driven development**, where tests are written before the SUT/code being tested
+- **constant refactoring**, as opposed to a dedicated cleanup phase
+- use of **pair programming** $\textemdash$ code review as it is written $\implies$ could be adapted
+#### Pair Programming
+> ###### Arguments in favour of Pair Programming
+> - could produce better quality code (since being reviewed in real-time).
+> - good to have $\ge 1$ person know about any piece of code.
+> - way for programmers to learn from each other and can be a way to train new programmmers.
+> - better discipline and time mgmt, since less likely top drift to unrelated things while working.
+> - better morale due to more interactions with co-workers.
 
-### v. Choosing a Model
+> ###### Arguments against pair programming
+> - increases total person-hours required to get jobs done.
+> - personality clashes between pair-members.
+> - workspaces need to be adapted to suit two devs working at one computer.
+> - if pairs are rotated, then one needs to know more parts of the system than in solo programming setup.
 
-### vi. Capability Maturity Model Integration (CMMI)
+#### Scrum vs XP
+
+| Scrum                                                                                                  | Extreme Programming (XP)                                                                                                       |
+| ------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| Provides a framework for **organizing work through sprints**, accountabilities, events, and artifacts. | Provides development practices such as **test-driven development, pair programming, continuous integration, and refactoring**. |
+### iv. Choosing a Model
+$\not\exists$ a best approach for every project $\implies$ depends on project.
+#### Metrics for deciding sequential or iterative
+Help in guiding choice for deciding which model to follow. Also able to use a hybrid approach (both sequential and iterative at various stages).
+1. **Problem clarity** to devs $\textemdash$ if there is less certainty on what to build from the start, then one should deliver things early and learn from the feedback.
+2. **Stability of requirements** $\textemdash$ expensive to consolidate requirements that are constantly change.
+3. **Cost of late changes** $\textemdash$ changing some software that is embedded in shipped hardware is not (i.e. Spectre and Meltdown).
+4. **Availability of user feedback** $\textemdash$ frequent feedback will make short iterations worth their overhead.
+5. **External requirements** $\textemdash$ are there contractual, regulatory or safety requirements required?
+6. **Team size & experience level** $\textemdash$ coordinating many people or ones who don't know each other needs more effort than a small experienced team.
+#### Examples
+Car braking system software $\implies$ ==🟡**sequential approach**== is preferred (known, non-evolving requirements, known effort levels)
+- requirements prescribed using safety regulations (rule-based approach)
+- changes after release very expensive
+- evidence for each stage needs to be produced
+
+New feature for social media app $\implies$ **iterative approach** is preferred.
+- no one knows what users want yet, so short iterations with user feedback works.
+- shipping a change costs relatively low
 
 ## 9.8 Writing Developer Documents
+### Types of Developer Docs
+The course's approach is to split it into two categories.
+#### 1. Documentation for *developer-as-user*
+Software written by developers that are **reused by other developers**. Examples include:
+- **API documentation** $\textemdash$ exposing small, independent, easy-to-use functionality, which can be documented systematically.
+	- meant for both devs who use API and maintain the API.
+	- can be generated using tools by leveraging code comments.
+	- API docs can contain code examples.
 
+- tutorial-style **instructional documentation** $\textemdash$ explaining functionalities independently $+$ having some high-level explanations of how to use the APIs.
+	- typically contains more information and separate sections with an introduction.
+#### 2. Documentation for *developer-as-maintainer*
+Documenting how a system or component is designed, implemented or tested to allow for maintenance and extension (i.e. [AB3 developer guide](https://se-edu.github.io/addressbook-level3/DeveloperGuide.html#design)).
+- usually harder, because need to explain complex internal details.
+- code and code comments are typically accessible by maintainers, so only some information needs to be included within the documentation itself.
 
+### Alternative Classification of Docs
+Four baskets $\textemdash$ tutorials, how-to guides, explanation and reference guides.
+
+|            | Tutorials                                                                        | How-to Guide                                                                                                                               | Explanation                                                                    | Reference Guide                                                                           |
+| ---------- | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
+| **Properties** | - learning-oriented<br><br>- allows newcomer to get started<br><br>- is a lesson | - goal-oriented (specific to what doc user wants to get done)<br><br>- shows how to solve a specific problem<br><br>- is a series of steps | - understanding-oriented<br><br>- explains by providing background and context | - information-oriented<br><br>- described the machinery<br><br>- is accurate and complete |
+| **Analogy**    | teaching a small child how to cook                                               | cookbook recipe                                                                                                                            | article on culinary history                                                    | reference encyclopedia article                                                            |
+### Format
+Software documentation, both user and developer facing is:
+- best kept in text format for versioning.
+- writer-friendly source format is desirable (i.e. markdown, with static site generators like Jekyll and diagramming tools like PlantUML and Mermaid).
+
+### Guidelines
+#### G1: Aim for Comprehensibility
+Documentation needs to be comprehensible, in addition to being accurate and comprehensive.
+- use plenty of **diagrams** $\textemdash$ visual illustrations complement explanations
+- use plenty of **examples** $\textemdash$ show running examples to illustrate each step of an algorithm alongside the written explanation
+- use **simple and direct explanations** $\textemdash$ avoid long sentences, fancy words and convoluted explanations
+- **rid statements that don't add value**
+- Organize documentation by **topic or feature**, rather than artifact type (i.e. having separate sections for sequence and activity diagrams). 
+- Include diagrams only when they help *explain something* and put extra diagrams in an **appendix** for reference.
+
+#### G2: Describe top-down
+Use a top-down breadth approach for explanations to improve its intuitiveness.
+- top-down document is shaped like an inverted tree with root at the top, so readers can just zoom in on the component they want to study in-depth.
+- don't need to read the whole document.
+
+```mermaid
+flowchart TD
+    subgraph L0["1 · External view — black box"]
+        S["<b>SystemFoo</b><br/>What it is, with no internal details"]
+    end
+
+    subgraph L1["2 · High-level architecture — parts + how they collaborate"]
+        FE["<b>FrontEnd</b><br/>FrontEnd's job is to ..."]
+        BE["<b>BackEnd</b><br/>BackEnd's job is to ..."]
+    end
+
+    subgraph L3["3 · FrontEnd details — parts + how they collaborate"]
+        A["<b>A</b><br/>A's job is to ..."]
+        B["<b>B</b><br/>B's job is to ..."]
+        C["<b>C</b><br/>C's job is to ..."]
+    end
+
+    BED["<b>3a · BackEnd details</b>"]
+
+    subgraph L4["4 · Internal workings"]
+        AI["In-depth description of A"]
+        BI["In-depth description of B"]
+        CI["In-depth description of C"]
+        BC["Backend's components?"]
+    end
+
+    S --> FE
+    S --> BE
+    FE --> A
+    FE --> B
+    FE --> C
+    A --> AI
+    B --> BI
+    C --> CI
+    BE -. "details omitted" .-> BED
+    BED -.-> BC
+    style BC stroke-dasharray: 5 5
+```
+
+#### G3: Minimal but sufficient
+Aim for **"just enough" documentation**.
+- attempt to minimize the overhead from writing and maintaining docs.
+- documentation should complement the code and provide **just enough guidance to get started**.
+
+Anything obvious in the code **should not be mentioned** again $\implies$ focus on *providing higher-level info* that is not readily visible.
+
+Explain similar details once using a section on similarities and highlight differences in other places so as to avoid duplicating text and adhering to DRY principle.

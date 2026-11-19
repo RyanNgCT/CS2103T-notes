@@ -425,13 +425,19 @@ Coverage analysis can help to **improve the quality of testing/test cases** (i.e
 > **Test-Driven Development** advocates writing tests before writing the SUT, while evolving functionalities and tests in small increments.
 > - first define the precise behaviour of the SUT using test code, then update the SUT to match the specified behaviour.
 
-> [!success] Advantage of TDD
-> - good way to reduce defects by guaranteeing that the code written is testable.
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
+> [!success] Advantages of TDD
+> - good way to **reduce defects** by guaranteeing that the code written is testable.
+> - testing won't be neglected due to time pressure, having been done first.
+> - forces devs to think about exactly how components should behave, before implementing them
+> - avoids wasting programmer effort (code does exactly when it's meant to do).
+> - forces programmer to automate all tests.
+
+> [!question] Debatable arguments against TDD
+> - test might be viewed as "executable specifications", leading to neglect of other forms of documentation
+> - promotes "trail and error" programming instead of making programmers think through algorithms (pass all test case $=$ good enough?)
+> - gives a false sense of security as some edge cases may not be tested
+> - not intuitive and some programmers may not like adopting it.
+
 #### Steps for TDD*
 TDD does not imply writing all test cases first before writing functional code.
 1. Decide what behaviour to implement.
