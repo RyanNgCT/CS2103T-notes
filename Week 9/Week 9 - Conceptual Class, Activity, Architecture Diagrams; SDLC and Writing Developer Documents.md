@@ -13,13 +13,10 @@ It can be done using:
 - other general-purpose notations (i.e. org chart to model organizational employee hierarchies).
 
 > [!note] Conceptual Class Diagrams
-> **Conceptual Class Diagrams** capture the class structures that exist in the problem domain.
-> - are a ***much lighter version*** of **class diagrams**
+> **Conceptual Class Diagrams** capture the class structures that *exist in the problem domain*. They are a ***much lighter version*** of **class diagrams**.
 > - a.k.a. OO domain models (or OODMs)
 
 CCDs are only one of the many types of domain model for modeling OOP problems.
-
-CCD/OODMs capture the **structure** that **support certain behaviours** indicated by the *association labels*.
 #### Example: CCD of snakes and ladders
 - Played by two or more `Player`s using a `Board` and a `Die` 
 - The `Board` has a number `Snake`s and `Ladder`s.
@@ -38,13 +35,19 @@ CCD/OODMs capture the **structure** that **support certain behaviours** indicate
 > 	   - similar to class diagrams.
 > 	   - to show behaviour, use sequence diagrams.
 > <br>
-> 3. CCD notation is a **subset of class diagram notation** that *omits methods and navigability*.
+> 3. CCD notation is a **subset of class diagram notation** that ==🟡*omits methods and navigability*.==
 > 	- navigability and methods are considered to be part of the solution
 > 	- we only concern ourselves with entities, attributes and connections.
 
-Any class within an OODM should be something within the problem domain.
+Any class within an OODM should be something **within the problem domain.**
 - A university's OODM can consist of `Student`, `Grade` and `AcademicMentor`.
 - But a `StudentArrayList` is more likely to be found in the solution domain that one may build to solve the problem.
+
+> [!warning] Defining difference btwn Class Diagram and Conceptual Class Diagram
+> Main difference is that CCD is about the problem domain while class diagrams describe the solution domain.
+> - both are UML diagrams and use class diagram notation.
+> - possible for both to have the **same** or **more** classes than the other $\implies$ building the software could require additional classes not representing concepts in problem domain.
+> - there is a *tendency* for CCDs to have less detail than class diagrams, but this is **not** the defining difference.
 ## 9.2 Activity Diagrams
 > [!note] Workflows
 > **Workflows** involved in software projects define the flow in which a process or set of tasks is executed.
@@ -68,18 +71,16 @@ Software needs to *account for real-world workflows* (i.e. handling insurance cl
 ### Linear Paths
 > [!note] Control Flow
 > **Control Flow** shows the flow of control from one action to the next. This is done by drawing a line with an arrowhead to indicate direction of flow.
-> - there is a slight difference between the start and end nodes, which represent the start and end of activity respectively.
+> - the **start node** is a **filled black circle**; the **end node** is a **bullseye** $\textemdash$ a filled circle inside a ring. They mark where the activity begins and ends.
 >   
 > ![control-flow-linear-path|180](../assets/control-flow-linear-path.png)
+##### Example: `bus`
+![activity-diagram-linear-path|370](../assets/activity-diagram-linear-path.png)
 
-**Example:** bus
-![activity-diagram-linear-path|350](../assets/activity-diagram-linear-path.png)
-
-#### Rules
-1. Start and end arrow heads need to be in the correct order.
-2. Action boxes should have **rounded corners**.
-3. There should not be any double-headed arrows, since a flow is sequential.
-
+> [!warning] Rules for start/end nodes
+> 1. Start and end arrow heads need to be in the *correct order*.
+> 2. Action boxes should have **rounded corners**.
+> 3. There should not be any double-headed arrows, since the **flow is sequential**.
 ### Alternative Paths
 We can have more than two paths, with each path having a Predicate or Condition.
 > [!note] Branch Node; Merge Node
@@ -404,8 +405,7 @@ Agile approaches depend on conditions that **may not always be present**.
 - **Developers** $\textemdash$ cross-functional group who can do analysis, design, implementation and testing
 
 > [!note] Sprint
-> A **sprint** is a time-boxed (i.e. restricted to a fixed duration), ***short iteration*** of a *scrum* project.
-> 
+> A **sprint** is a time-boxed (i.e. restricted to a fixed duration), ***short iteration*** of a *scrum* project, which ==🟠span **one month or less**==.
 > - Each sprint in a project has the <u>same length</u>, commonly of 1 - 4 weeks.
 
 > [!note] Product Backlog
@@ -467,15 +467,15 @@ Scrum enables **self-organizing teams** relying on frequent and direct communica
 - **constant refactoring**, as opposed to a dedicated cleanup phase
 - use of **pair programming** $\textemdash$ code review as it is written $\implies$ could be adapted
 #### Pair Programming
-> ###### Arguments in favour of Pair Programming
-> - could produce better quality code (since being reviewed in real-time).
+> [!success] Arguments in favour of Pair Programming
+> - could produce **better quality code** (since being reviewed in real-time).
 > - good to have $\ge 1$ person know about any piece of code.
-> - way for programmers to learn from each other and can be a way to train new programmers.
-> - better discipline and time mgmt, since less likely to *drift to unrelated things* while working.
-> - better morale due to more interactions with co-workers.
+> - way for programmers to **learn from each other** and can be a way to **train** new programmers.
+> - **better discipline and time mgmt**, since less likely to *drift to unrelated things* while working.
+> - **better morale** due to more interactions with co-workers.
 
-> ###### Arguments against pair programming
-> - increases total person-hours required to get jobs done.
+> [!fail] Arguments against pair programming
+> - **increases** total # **person-hours** required to get jobs done.
 > - personality clashes between pair-members.
 > - workspaces need to be adapted to suit two devs working at one computer.
 > - if pairs are rotated, then one needs to know more parts of the system than in solo programming setup.
