@@ -164,10 +164,10 @@ General Notation as follows.
 - Each `Command` object will have access to `DataStore` to carry out its task.
 	- `Command` can be an *abstract class* or *interface*.
 ### Abstraction Occurrence Pattern*
-#### Context
+#### Context*
 Group of similar entities that appears to be occurrences of the same thing **share lots of common** information, but also can **differ in significant ways**.
 - i.e. Multiple copies of the same book title $\textemdash$ shares common information such as book title, author, ISBN; but differ have significant differences like purchase date and unique barcode number.
-#### Problem and Antipattern
+#### Problem and Antipattern*
 Using a single class to share all the details for the entities described above, repeats the **common info** in every object $\implies$ can **cause inconsistencies** if some copies are updated while others are not.
 
 | "Initial Solution" (resulting in duplication)                                                                                                                                                                                                             | Antipattern                                                                                                                                                                                                                                                                         |
@@ -188,8 +188,13 @@ To have the `<<Abstraction>>` class hold all the common info and the `<<Occurren
 - `BookTitle` class plays the `<<Abstraction>>` role (stores the shared details once).
 - `BookCopy` class plays the `<<Occurrence>>` role (stores each copy's unique `SerialNo`).
 
-##### Example 2
+##### Example 2: `Foo`
 ![abstraction-occurrence-pattern-eg|450](../assets/abstraction-occurrence-pattern-eg2.png)
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ## 10.2 Defensive Programming
 > [!note] Defensive Programmer
 > A **defensive programmer** codes under assumption that "if you leave room for things to go wrong. they will go wrong".
@@ -197,11 +202,6 @@ To have the `<<Abstraction>>` class hold all the common info and the `<<Occurren
 > Thus, he proactively eliminates any room from things to go wrong.
 
 We don't have to worry that much about issues down the road if our code is *defensive in nature*.
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 #### Example: Immutability of `Config` object.
 `MainApp#getConfig` allows us to retrieve the `Config`object.
 ```java
@@ -224,7 +224,7 @@ If it is not meant to be modified, then one would ensure that even if the return
 ```
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ### (a) Enforcing compulsory associations
@@ -362,7 +362,7 @@ public class Marriage {
 ```
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ### (b) Enforcing 1:1 associations*
@@ -435,7 +435,7 @@ jean.setBoyfriend(yong);
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 **Defensive code** $\implies$ guarantees that one if the bf/gf before setting the variable.

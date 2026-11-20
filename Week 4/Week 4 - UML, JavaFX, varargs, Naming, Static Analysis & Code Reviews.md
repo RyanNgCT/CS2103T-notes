@@ -76,7 +76,7 @@ Object structures within the same software *can change over time*, based on rule
 ![object-class-diagrams|550](../assets/object-class-diagrams.png)
 ### Class Diagrams
 Below is the template for classes and an example of a class diagram
-![class-diagram-format.png|500](../assets/class-diagram-format.png)
+![class-diagram-format.png|450](../assets/class-diagram-format.png)
 
 **Code for the example**
 ```java
@@ -180,7 +180,7 @@ An association requires an object to **keep a reference** to another object, typ
 ![correct-notations-associations|300](../assets/correct-notations-associations.png)
 
 #### Association Decorations
-Association Decorations include:
+Association Decorations include the following which will be described below.
 - association labels
 - association roles
 - navigability
@@ -420,23 +420,415 @@ Following the earlier exercise of the Class Diagram relating `Box`, `Lid` and `I
 ![obj-diagram|350](../assets/obj-diagram.png)
 
 ## 4.3 Intermediate Class Diagrams
-
-Class diagrams can show different types of relationships between classes $\textemdash$ including inheritance, compositions, aggregations and dependencies.
-### Notes
+### Notes and Modelling Structure
 
 > [!note] UML Notes
 > **UML Notes** can augment UML diagrams with additional information and can be shown either connected to a particular element or not connected at all.
 > 
-> ![UML-note-eg|400](../assets/UML-note-eg.png)
+> ![UML-note-eg|420](../assets/UML-note-eg.png)
 
-> [!note] Constraint**
-> A **constraint** can be provide inside a note within curly braces. We can use natural language or formal notation to specify constraints.
-### Modelling Inheritance Relationships
-A superclass is said to be more general than its subclass. Conversely, the subclass is said to be more specialized than its superclass.
+> [!note] Constraint*
+> A **constraint** can be provide *inside a note within curly braces*. We can use natural language or formal notation to specify constraints.
+> 
+> ![constraint-example|350](../assets/constraint-example.png)
+#### Modelling
+Class diagrams can show different types of relationships between classes $\textemdash$ including **inheritance, compositions, aggregations and dependencies** (as discussed below).
+### 1. Inheritance
+> [!tip] Inheritance
+> Inheritance allows us to define new classes based on an existing class.
+> - i.e. use the attributes and functionality already provided by `Report` to define an `EvaluationReport` class, so that there is no duplication of attributes and behaviours $\implies$ `EvaluationReport` inherits from its parent `Report`.
+
+A superclass (i.e. parent) is said to be **more general** than its subclass (i.e. child). 
+- Conversely, the subclass is said to be **more specialized** than its superclass.
+
+Applying inheritance to a group of similar classes can result in **commonalities extracted** into *more general classes.*
+- `Man` and `Woman` behave similarly, but we cannot **replace** them with a more general `Person` class $\implies$ need to still differentiate between the two for other aspects.
+- Solution is to create `Person` as a superclass to contain code that both `Man` and `Woman` will inherit from.
+
+Inheritance often means that the *derived class* is a **type of** the *base class*, producing an **==🟡"is-a" relationship==**. The derived class is called a **subtype**, and the base class a **supertype**.
+- not always true, but we can assume that $\boxed{\text{inheritance} \implies \text{sub-type relationship}}$
+- `Man` is-a `Human` and `Woman` is-a `Human`.
+
+> [!note] Inheritance trees/hierarchies
+> Inheritance relationships through a chain of classes can result in **inheritance hierarchies** (a.k.a. *inheritance trees*).
+> - triangle points towards the parent/superclass
+> 
+> ![inheritance-trees|420](../assets/inheritance-trees.png)
+
+> [!note] Multiple inheritance
+> **Multiple inheritance** is when a class directly inherits from multiple classes. Multiple inheritance is *allowed in some languages* like Python and C++ but **not** in Java and C#.
+> 
+> ![multiple-asset-inheritance|370](../assets/multiple-asset-inheritance.png)
+
+A change in a superclass *may* result in changes in its subclasses because the latter inherits the former's behaviour.
+#### Modeling inheritance
+Use a **triangle with a solid line** (⚠️ **not** an arrow) to indicate class inheritance.
+- does not matter if triangle is filled or hollowed (though hollowed is more common).
+
+![inheritance-notation|120](../assets/inheritance-notation.png)
+
+Inheritance is also **possible** with **generics**.
+- use the `<<bind>>` keyword to indicate the dependency results from binding `Foo<String>` to `Foo<T>` or using the annotation `Foo<T -> String>` to clarify such a dependency.
+
+	![inheritance-generics-eg|400](../assets/inheritance-generics-eg.png)
+
+	```java
+	Foo<string> newGoo = new Goo();
+	```
+### 2. Composition
+> [!note] Composition
+> A **composition** is an association that represents a **whole-part relationship**.
+> - i.e. a chess board *consists of* squares.
+#### Basic Properties of Composition
+**Composition** *implies* that:
+1. when the whole is destroyed, then the parts are destroyed as well $\implies$ part cannot exist without the while
+2. there **cannot** be *cyclical links*
+#### Example
+<u>Class diagram</u>
+```plantuml
+@startuml
+hide empty members
+scale 1.5
+class Folder
+
+Folder "1" *--> "0..*" Folder : sub-folder
+@enduml
+```
+<u>Object diagram</u>
+- `F` owns `subF`; the reverse link cannot exist.
+- if `F` is deleted, then `subF` will also be deleted accordingly.
+
+```plantuml
+@startuml
+left to right direction
+
+object "<u>F : Folder</u>" as F
+object "<u>subF : Folder</u>" as subF
+
+F *--> subF : sub-folder
+subF *-[#red,dashed]--> F : <color:red>cannot exist</color>
+@enduml
+```
+#### Other Properties of Composition
+Composition relationships are **context-dependent**.
+- `EmailSubject` cannot exist without `Email` when the application in question sends emails.
+- However, `EmailSubject` may exist without `Email` when gathering analytics about email subjects.
+
+**Cascading deletion** is *not alone a sufficient condition* for composition.
+- i.e. `Person` object gets deleted when `Task` objects are deleted $\centernot\implies$ that $\exists$ a composition between `Person` and `Task`.
+- for a composition to exist, `Person` must be an ***integral part* of `Task`** in the context of the **association** at the conceptual level.
+
+> [!success] Benefits of tracking composition r/s
+> - **maintain data integrity** in the system $\implies$ need to have extra care in implementation that parts are deleted when the whole is removed.
+#### Implementing Composition in code
+**Composition** is implemented using a ==🟡**normal attribute variable**==. Rules are that:
+- **part objects** are **deleted** when the whole object is deleted
+- ideally, part objects should **not be visible** to the *clients of the whole object*
+
+```java
+class Email {
+	private Subject subject;
+}
+```
+- `Email` is the whole and `Subject` is the part, so when `Email` is nuked, its `Subject` follows as well.
+#### Composition Notation
+*Notation*: Use a **solid diamond** with an association line to denote composition.
+
+![composition-notation|230](../assets/composition-notation.png)
+
+>[!warning] Differences between Composition and Aggregation
+>Distinction is blurred, so we should **omit** the aggregation symbol altogether because it brings more confusion than clarity.
+### 3. Aggregation
+> [!note] Aggregation
+> **Aggregation** represents a container-containee relationship, which is weaker than *composition*.
+>- i.e. `SportsClub` is a container for `Person`s who are members of the club. But `Person`s ***can survive*** w/o the `SportsClub`. 
+
+Aggregation is similar to composition, but the *containee object* **can exist** after its *container* is **deleted**.
+
+#### Example: `Team` and `Person`
+```java
+class Team {
+    Person leader;
+    // ...
+    void setLeader(Person p) {
+        leader = p;
+    }
+}
+```
+- `Team` contains a `Person` who is the team leader, but the `Person` won't be deleted once the team is disbanded
+#### Aggregation Notation
+*Notation*: use a **hollow diamond** with an association line to denote aggregation.
+
+![aggregation-notation|300](../assets/aggregation-notation.png)
+
+### 4. Dependencies
+> [!note] Dependency
+> A **dependency** is the need for one class to depend on another w/o having a direct association in the same direction.
+> - looking for non-obvious dependencies.
+> - dependencies are *weaker* than associations.
+#### Causes of dependencies
+1. A class *accessing* a **class level member** (i.e. constant) of another. (`Course → Registrar`)
+	```java
+	class Registrar {
+	    public static final int MAX_COURSE_CAPACITY = 100;
+	}
+	
+	class Course {
+	    private String courseCode;
+	
+	    public int getMaxCapacity() {
+	        return Registrar.MAX_COURSE_CAPACITY; // accesses Registrar variable
+	    }
+	}
+	```
+<br>
+2. Interactions between objects don't have a **long-term** link between them. (`Foo → Bar`)
+	- transient interactions between objects; no long-term relationship (i.e. `Foo` temporarily uses a `Bar` object within `calculate`, without storing a reference to it).
+	- using the class type as a parameter type.
+
+	```java
+	class Foo {
+		int calculate(Bar bar) {
+			return bar.getValue();
+		}
+	}
+	
+	class Bar {
+		int value;
+		
+		int getValue() {
+			return value;
+		}
+	}
+	```
+<br>
+3.  Creating an object without retaining it in a field. (`Foo → Bar`)
+	```java
+	class Foo {
+		void createBar() {
+			// newBar is a local variable -> no reference once method is done.
+			Bar newBar = new Bar();
+		}
+	}
+	
+	class Bar {
+		// stuff
+	}
+	```
+<br>
+3. Using another class as its **return type**. (`Foo → Bar`)
+	```java
+	class Foo {
+		Bar getResult() {
+			return new Bar("Hello");
+		}
+	}
+	
+	class Bar {
+		String str;
+		Bar(String str) {
+			this.str = str;
+		}
+	}
+	```
+<br>
+4. Declaring, throwing or catching **exception** types. (`Foo → CustomException`)
+	```java
+	class Foo {
+		void validate(int value) throws CustomException {
+			if (value < 0) {
+				throw new CustomException();
+			}
+		}
+		
+		void run() {
+			try {
+				validate(-1);
+			} catch (CustomException e) {
+				// handle the exception
+			}
+		}
+	}
+	
+	class CustomException extends Exception {
+		// stuff
+	}
+	```
+<br>
+5. Checking or **casting** to another class type. (`Foo → Bar`)
+	```java
+	class Foo {
+		int castObject(Object obj) {
+			Bar bar = (Bar) obj; // casts the reference to Bar
+			return bar.getValue();
+		}
+	}
+	
+	class Bar {
+		int value;
+		int getValue() {
+			return value;
+		}
+	}
+	```
+
+#### Dependency Notation
+*Notation*: Use **dashed arrow** to show dependencies.
+![dependency-notation|300](../assets/dependency-notation.png)
+
+<u>Examples</u>
+![dependency-example|470](../assets/dependency-example.png)
+#### Dependencies vs other relationships
+**Association** is a relationship resulting from one object keeping a reference to another (i.e. storing another object's instance variable).
+- this r/s also *==🟡creates a dependency==*, but we don't show it if the association is already indicated in the diagram $\implies$ does not value-add to diagram.
+
+**Inheritance** results in a *==🟡dependency==* from child to parent class, but we don't show this, since we already have the inheritance notation.
+
+> [!warning] Remark: use of dependency arrow
+> We use the **dependency arrow** only if it has not already been captured by the diagram in some other way.
+> 
+> | Redundant dependency arrow                                                                                                                                                                    | Redundant dependency arrow                                                                                                                                                                    | Dependency arrow adds useful information                                                                                                                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![](https://nus-cs2103-ay2627-s1.github.io/website/book/uml/classDiagrams/dependencies/what/images/incorrectDependencyWithAssociation.png)  <br>The association *already implies* dependency. | ![](https://nus-cs2103-ay2627-s1.github.io/website/book/uml/classDiagrams/dependencies/what/images/incorrectDependencyWithInheritance.png)  <br>The inheritance *already implies* dependency. | ![](https://nus-cs2103-ay2627-s1.github.io/website/book/uml/classDiagrams/dependencies/what/images/correctDependencyWithAssociation.png)  <br>The dependency arrow shows a dependency **not already implied** by the association. |
+### Modeling class-like entities
+#### i. Enumeration
+> [!note] Enumeration
+> An **enumeration** is a fixed set of values that can be considered as a data type. It is useful when otherwise using a regular data type like `int` or `String` would allow **invalid values** to be assigned to a variable.
+##### Motivation
+Using an `int` for priority allows invalid values like `9`, outside the allowable range of {`0`, `1`, `2`}.
+
+An enum `Priority { HIGH, MEDIUM, LOW }` restricts it to the three valid levels, with the compiler rejecting other values.
+
+##### Enumeration Notation
+*Notation*: Use the `<<enumeration>>` built-in classifier to denote the enumeration.
+
+![enum-notation|150](../assets/enum-notation.png)
+
+##### Example
+- can just use the enumerations directly in the class diagram to show associations, then display them on the side.
+
+	![enum-example|550](../assets/enum-example.png)
+
+##### Enumeration Exercise
+Show (in UML notation) an enumeration called `WeekDay` where the value can only be `Monday` ... `Friday`.
+
+![enum-exercise|150](../assets/enum-exercise.png)
+#### ii. Abstract Class
+> [!note] Abstract Class
+> An **abstract class** cannot be **instantiated**, but it can be subclassed. We use this when a class is merely a representation of commonalities amongst its subclasses, but it doesn't make sense for it to be instantiated.
+> - i.e. `Animal` class can be abstract because it has subclasses `Cat`, `Dog` and `Horse`that implement it.
+
+> [!note] Abstract method
+> An **abstract method** is a method signature without the method implementation.
+> - i.e. `move()` for `Animal` is abstract because it's better to let the subclasses implement how to they move based on the actual subtype.
+
+> [!tip] Making of an abstract class
+> A class that **has an abstract method** becomes an **abstract class** because its definition is incomplete and it is not possible to create objects using the imcomplete class definition.
+##### Notation for Abstract Classes
+*Notation*: Use italics of `{abstract}` keyword to denote abstract class and methods.
+- the `{abstract}` keyword is **preferred**.
+
+	![abstract-class-notation|420](../assets/abstract-class-notation.png)
+
+#### iii. Interfaces
+> [!note] Interface
+> **Interface** are behavioural specifications, which are a collection of method specifications.
+> 
+> A class that implements the interface is able to support behaviours specified by said interface.
+> - a contract of a service, without the need to know the underlying implementation of the service provided.
+
+```java
+// interface -> the contract
+interface SalariedStaff {
+	void setSalary(double newSalary);
+	double getSalary();
+}
+```
+
+```java
+class AcademicStaff implements SalariedStaff {
+	private String name;
+	private double salary;
+
+	@Override
+	void setSalary(double newSalary) {
+		salary = newSalary;
+	}
+	
+	@Override
+	double getSalary(){
+		return salary;
+	} 
+}
+```
+
+A class implementing inheritance results in a **"is-a" relationship.**, similar to inheritance.
+- i.e. `AcademicStaff` is a `SalariedStaff`
+
+```java
+SalariedStaff ss = new AcademicStaff();  // works
+```
+
+##### Interface Notation
+*Notation*: Similar to a class, with the `<<interface>>` built-in classifier. Use of a dashed lined with a triangle to denote interface.
+
+![interface-notation|300](../assets/interface-notation.png)
+
+#### iv. Association Class
+> [!note] Association Class
+> An **association class** represents *additional information* about an **association** relationship. It is a normal class that plays a special role.
+
+*Example:* A `Marriage` association class stores information about the relationship between `Man` and `Woman`, such as the marriage date. Such an attribute is own by the association, rather than specifically by either object.
+
+1. An **association class** can be implemented as a normal class, with **variables** to represent the endpoints of the association.
+
+> ##### Example: `Transaction` class for two `Persons` $\textemdash$ buyer and seller
+> ```java
+> class Transaction {
+> 	Person buyer;
+> 	Person seller;
+> 	Date date;
+> 	String receiptNumber;
+> 	
+> 	Transaction(Person buyer, Person seller, Date date, String receiptNumber) {
+> 		// init fields
+> 	}
+> }
+> ```
+
+2. Suitability for an association class **depends on the context**.
+	![association-class-suitability|400](../assets/association-class-suitability.png)
+	- (c) is not suitable in this case since `Mileage` is a property of just the `Car` and is not specific to the association btwn `Driver` and `Car`.
+	- can be an association class if rephrased to: `Total distance the car has been driven by a driver`
+
+##### Association Class Notation
+*Notation*: use a dashed lines as an association link. This *should touch* the association line.
+
+![association-class-notation|250](../assets/association-class-notation.png)
+
+#### v. Stereotypes
+> [!note] Stereotypes
+> **Stereotypes** are a lightweight extension mechanism for adding domain-specific meaning to existing UML elements ==🟡without changing the core UML language==.
+> 
+> They label elements like classes, objects, relationships with roles or semantics *beyond the default interpretation*, i.e. `<<create>>`, `<<entity>>` and `<<facade>>`, to help readers understand the intent, architectural responsibilities or usage patterns by **enriching them with contextual meaning**.
+
+`<< >>` notation is also used to denote ==🟣built-in classifier kinds like `<<interface>>` and `<<enumeration>>`==, which are closer to *keywords*.
+- removing this keywords, changes the type of the element into a *regular class*.
+
+Stereotypes on the other hand are ***optional information*** that <u>don't change the underlying UML element</u>.
+
+## 4.4 JavaFX
+> [!note] JavaFX
+> **JavaFX** is a Java library for building desktop **graphical user interfaces (GUIs)**.
+
+- **Structure:** a `Stage` (window) displays a `Scene`, which contains a *tree* of `Node`s (UI components, e.g. buttons and labels). See [Part 1](https://se-education.org/guides/tutorials/javaFxPart1.html).
+- **Event-driven:** event handlers respond to user actions, e.g. button clicks. See [Part 3](https://se-education.org/guides/tutorials/javaFxPart3.html).
+- **FXML:** defines the UI layout in XML, separating it from Java controller code; **Scene Builder** edits the layout visually. See [Part 4](https://se-education.org/guides/tutorials/javaFxPart4.html).
+- **CSS:** customizes appearance of the GUI using colours, fonts and borders. See [Part 5](https://se-education.org/guides/tutorials/javaFxPart5.html).
 
 ## 4.5 Varargs
 > [!note] Variable Arguments
-> **Variable Arguments** (varargs) let a method accept **zero or more arguments** of a specified type, using `Type... name`.
+> **Variable Arguments** (varargs) let a method accept **zero or more arguments**.
 
 #### Example
 `search()` method can be called with no or any number of arguments.
