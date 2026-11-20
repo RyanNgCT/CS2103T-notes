@@ -38,6 +38,8 @@ Models can be used as **instructions** for building software.
 > 
 > MDD requires the use of a very expressive modelling notation, which is often *specific to a given problem domain* and necessitates sophisticated tools to generate code and maintain links between models and code.
 
+Diagrams show the shape of design **faster** than some prose or code can $\textemdash$ allows one to get a quick grasp of what the code is doing.
+
 ### UML Models
 > [!note] Unified Modeling Language (UML)
 > **Unified Modeling Language (UML)** is a graphical notation to describe various aspects of a software system.
