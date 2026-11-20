@@ -59,13 +59,13 @@ Any class within an OODM should be something **within the problem domain.**
 > 
 > Understanding workflows is *important* for the success of software projects.
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 Software needs to *account for real-world workflows* (i.e. handling insurance claims for an insurance company).
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!note] Activity Diagram
 > **UML Activity Diagrams (AD)** can model workflows. They are the UML equivalent of flow charts.
 > 
@@ -87,11 +87,6 @@ Software needs to *account for real-world workflows* (i.e. handling insurance cl
 ##### Example: `bus`
 ![activity-diagram-linear-path|370](../assets/activity-diagram-linear-path.png)
 
-$$
-\begin{align}
-\\\\\\\\\\
-\end{align}
-$$
 > [!warning] Rules for start/end nodes
 > 1. Start and end arrow heads need to be in the *correct order*.
 > 2. Action boxes should have **rounded corners**.
@@ -127,7 +122,7 @@ Guard conditions must be in **[square brackets]**.
 
 $$
 \begin{align}
-\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ### Parallel Paths
@@ -173,11 +168,6 @@ In a situation where there are multiple entities, this tells us who will be doin
 > 
 > ![swimlane-eg|270](../assets/swimlane-eg.png)
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 ## 9.3 Conceptualizing a Design
 Can use models to analyse and design software before starting to implement it. We can find out the following:
 - class structure able to **produce behaviour** expected?
@@ -215,7 +205,7 @@ Additions to *`Logic` API*:
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 #### Updated Class
@@ -250,6 +240,11 @@ $$
 
 SoC Principle proposed by Edsger Dijkstra.
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 > [!note] Concern
 > **Concern** refers to the set of information that affects the code of a computer program.
 > - code for specific features, aspects or entities within the software.
@@ -332,7 +327,7 @@ A.k.a. *==🟡don't talk to strangers==* or *==🟡principle of least knowledge.
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\
+\\\\
 \end{align}
 $$
 > [!example] Properties of LoD
@@ -408,20 +403,15 @@ Comprises the set of the 5 OO principles (2103 focuses on the first three):
 | **ISP** — Interface Segregation | Often creates more, smaller interfaces                | **Reduces unnecessary client dependencies**                               | **Promotes cohesive interfaces**                |
 | **DIP** — Dependency Inversion  | Often increases                                       | **Reduces coupling to concrete implementations**                          | No guaranteed effect                            |
 
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 ## 9.6 SDLC Process Models Recap
 Refer to [[Week 2/Week 2 - SDLC, Github, Revision History and Automated Testing|SDLC Models]]
-## 9.7 SDLC Process Models
-
 $$
 \begin{align}
-\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
+## 9.7 SDLC Process Models
+
 ### i. Agile Models
 Agile approaches grew out of **lightweight methods** that were previously in use.
 
@@ -429,11 +419,6 @@ Agile processes are *generally* **iterative** and **depth-first incremental** in
 - deliver small end-to-end working feature before adding.
 - existing features are revised and improved through feedback.
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 > [!quote] Agile Manifesto
 > The **Agile Manifesto** was created by software practitioners to express the shared values of lightweight development approaches, in response to documentation-driven, heavyweight processes.
 > 
@@ -468,15 +453,15 @@ Agile approaches depend on conditions that **may not always be present**.
 > - **lower chance** of building the **wrong product** (validation), due to frequent customer feedback.
 > - **fewer resources** wasted on bureaucracy, over-documenting and contract negotiations.
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 > [!fail] Con of Agile Processes
 > - **hard to know in advance** what the final product looks like.
 >   
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 > [!warning] Trade-offs of Agile Processes
 > - agile processes give **less attention** to **documentation**, as it is kept lightweight or minimal.
 > - **lack** of management **control**, as a lot of freedom is given to developers to self-organize and decide on their direction.
@@ -486,11 +471,6 @@ $$
 > **Scrum** is a *lightweight agile framework* rather than a complete process.
 > 
 > **Scrum** fixes a small set of roles, events and artifacts, and leaves the team to fill in the rest with practices of their choosing.
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 #### Sprint Accountabilities
 - **Product Owner** $\textemdash$ represents stakeholders and decides what the product needs next
 - **Scrum Master** $\textemdash$ accountable for enforcing scrum practices in the team
@@ -509,11 +489,6 @@ $$
 > \text{selected items in Sprint Backlog} \subseteq \text{Product Backlog}
 > $$
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 > [!example] Properties of Sprints
 > 1. A sprint contains all the work done in it, together with **all its events**. For each sprint:
 >    - *start:* sprint planning, where team selects work and agrees on a **sprint goal**.
@@ -546,11 +521,6 @@ Scrum enables **self-organizing teams** relying on frequent and direct communica
 > 
 > ![xp-process|480](../assets/xp-process.png)
 
-$$
-\begin{align}
-\\\\\\\\\\
-\end{align}
-$$
 > [!example] Properties of XP
 > 1. XP aims to empower developers to confidently **respond to changing customer requirements**, even in later stages of the lifecycle.
 > <br>
@@ -568,6 +538,11 @@ $$
 - use of **test-driven development**, where tests are written before the SUT/code being tested
 - **constant refactoring**, as opposed to a dedicated cleanup phase
 - use of **pair programming** $\textemdash$ code review as it is written $\implies$ could be adapted
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### Pair Programming
 > [!success] Arguments in favour of Pair Programming
 > - could produce **better quality code** (since being reviewed in real-time).
@@ -610,6 +585,11 @@ New feature for social media app $\implies$ **iterative approach** is preferred.
 - no one knows what users want yet, so short iterations with user feedback works.
 - shipping a change costs relatively low
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ## 9.8 Writing Developer Documents
 ### Types of Developer Docs
 The course's approach is to split it into two categories.
@@ -651,7 +631,7 @@ Documentation needs to be comprehensible, in addition to being accurate and comp
 
 $$
 \begin{align}
-\\\\\\
+\\
 \end{align}
 $$
 #### G2: Describe top-down
@@ -698,11 +678,6 @@ flowchart TD
     style BC stroke-dasharray: 5 5
 ```
 
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 #### G3: Minimal but sufficient
 Aim for **"just enough" documentation**.
 - attempt to minimize the overhead from writing and maintaining docs.

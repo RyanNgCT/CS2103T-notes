@@ -40,11 +40,6 @@ Sample Test
    ii. Include integration tests for `Car`, `Wheel` and `Engine`
 ```
 
-$$
-\begin{align}
-\\\\\\\\\\\\
-\end{align}
-$$
 ### System Testing
 > [!note] System Testing
 > **System Testing** involves taking the whole system and testing it against the system specification.
@@ -133,11 +128,6 @@ Requirements and System specifications need not be the same, but they can be con
 > [!note] Alpha Testing
 > **Alpha Testing** is performed by the end-users, under controlled conditions set by the software dev team.
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 > [!note] Beta Testing
 > **Beta Testing** is performed by a select subset of target users of the system in their *natural work setting.*
 
@@ -170,11 +160,6 @@ Getting some employees to use email software that the company has created on a d
 > [!fail] Disadvantages of Scripted Testing
 > - Scripted Testing can be **costly to set up** and **take longer** than exploratory testing to reach certain bugs.
 > - Certain things that the tester **does not think of** will **not** get tested (worry that test cases omitted turned out to be bugging)
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 #### Exploratory Testing
 > [!note] Exploratory Testing
 > **Exploratory Testing** involves devising test cases on-the-fly, creating new test cases based on the results of past test cases.
@@ -327,11 +312,6 @@ Based on the functions executed in the system (i.e. testing 90 of 100 executed f
 Based on the **number of lines of code** that have been executed (i.e. testing 23k out of 25k executed LoC).
 - ideally, we can achieve 100% statement coverage.
 - based on the state of the program, can be a subset of the full path.
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 #### 3. Decision/branch coverage
 Based on the decision points exercised (i.e. `if` statement evaluated to both `true` and `false` in separate test cases $\implies$ conditional is considered to be covered).
 - did the overall conditional go both ways?

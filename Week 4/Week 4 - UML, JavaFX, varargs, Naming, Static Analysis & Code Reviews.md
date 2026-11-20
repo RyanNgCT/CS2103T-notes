@@ -33,7 +33,7 @@ Models can be used as **instructions** for building software.
 
 $$
 \begin{align}
-\\\\\\\\\\
+\\\\\\\\\\\\
 \end{align}
 $$
 > [!note] Model-Driven Development (MDD)
@@ -217,6 +217,11 @@ Association labels describing the same relationship.
 > 
 > ![association-role|400](../assets/association-role.png)
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ###### Example: Husband and Wife
 ![association-role-husband-wife|270](../assets/association-role-husband-wife.png)
 - *Man* is the husband of the *Woman* and *Woman* is the *wife* of the `Man`
@@ -258,6 +263,11 @@ When classes are associated, it does not mean that both objects of the classes t
 > 
 > ![two-unidirectional-vs-bidirectional-navigability|600](../assets/two-unidirectional-vs-bidirectional-navigability.png)
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 ###### Showing Navigability
 We can use **arrowheads** to show the navigability of an association.
 
@@ -354,6 +364,11 @@ class Lid {
     Box box; // the box for which this is the lid
 }
 ```
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### Object Diagrams
 > [!note] Object Diagram
 > An **Object diagram** shows *object structure* at a *given point in time*. It shows a concrete snapshot of the class structure at a given moment by depicting instances (i.e. objects) and how they are linked.
@@ -361,11 +376,6 @@ class Lid {
 > Object diagrams are the **instantiations** of class diagrams.
 #### Old Example
 ![object-class-diagrams|550](../assets/object-class-diagrams.png)
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 #### Object Diagram Properties
 Object Diagrams share a notation similar to that of class diagrams.
 
@@ -399,6 +409,11 @@ class Book {
 // somewhere else in the code
 Book myBook = new Book(13.5, 200);
 ```
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 #### Associations
 **Similarities with CDs**
 Similar to in Class Diagrams, associations are shown using solid lines.
@@ -436,6 +451,11 @@ Following the earlier exercise of the Class Diagram relating `Box`, `Lid` and `I
 
 ![obj-diagram|350](../assets/obj-diagram.png)
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ## 4.3 Intermediate Class Diagrams
 ### Notes and Modelling Structure
 
@@ -448,11 +468,6 @@ Following the earlier exercise of the Class Diagram relating `Box`, `Lid` and `I
 > A **constraint** can be provide *inside a note within curly braces*. We can use natural language or formal notation to specify constraints.
 > 
 > ![constraint-example|350](../assets/constraint-example.png)
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 #### Modelling
 Class diagrams can show different types of relationships between classes $\textemdash$ including **inheritance, compositions, aggregations and dependencies** (as discussed below).
 ### 1. Inheritance
@@ -471,6 +486,11 @@ Inheritance often means that the *derived class* is a **type of** the *base clas
 - not always true, but we can assume that $\boxed{\text{inheritance} \implies \text{sub-type relationship}}$
 - `Man` is-a `Human` and `Woman` is-a `Human`.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!note] Inheritance trees/hierarchies
 > Inheritance relationships through a chain of classes can result in **inheritance hierarchies** (a.k.a. *inheritance trees*).
 > - triangle points towards the parent/superclass
@@ -501,6 +521,11 @@ Inheritance is also **possible** with **generics**.
 > [!note] Composition
 > A **composition** is an association that represents a **whole-part relationship**.
 > - i.e. a chess board *consists of* squares.
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 #### Basic Properties of Composition
 **Composition** *implies* that:
 1. when the whole is destroyed, then the parts are destroyed as well $\implies$ part cannot exist without the while
@@ -541,11 +566,6 @@ Composition relationships are **context-dependent**.
 - i.e. `Person` object gets deleted when `Task` objects are deleted $\centernot\implies$ that $\exists$ a composition between `Person` and `Task`.
 - for a composition to exist, `Person` must be an ***integral part* of `Task`** in the context of the **association** at the conceptual level.
 
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 > [!success] Benefits of tracking composition r/s
 > - **maintain data integrity** in the system $\implies$ need to have extra care in implementation that parts are deleted when the whole is removed.
 #### Implementing Composition in code
@@ -589,11 +609,6 @@ class Team {
 
 ![aggregation-notation|300](../assets/aggregation-notation.png)
 
-$$
-\begin{align}
-\\\\\\\\\\\\
-\end{align}
-$$
 ### 4. Dependencies
 > [!note] Dependency
 > A **dependency** is the need for one class to depend on another w/o having a direct association in the same direction.
@@ -717,11 +732,6 @@ $$
 
 **Inheritance** results in a *==🟡dependency==* from child to parent class, but we don't show this, since we already have the inheritance notation.
 
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 > [!warning] Remark: use of dependency arrow
 > We use the **dependency arrow** only if it has not already been captured by the diagram in some other way.
 > 
@@ -742,6 +752,11 @@ An enum `Priority { HIGH, MEDIUM, LOW }` restricts it to the three valid levels,
 
 ![enum-notation|150](../assets/enum-notation.png)
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ##### Example
 - can just use the enumerations directly in the class diagram to show associations, then display them on the side.
 
@@ -751,11 +766,6 @@ An enum `Priority { HIGH, MEDIUM, LOW }` restricts it to the three valid levels,
 Show (in UML notation) an enumeration called `WeekDay` where the value can only be `Monday` ... `Friday`.
 
 ![enum-exercise|150](../assets/enum-exercise.png)
-$$
-\begin{align}
-\\
-\end{align}
-$$
 #### ii. Abstract Class
 > [!note] Abstract Class
 > An **abstract class** cannot be **instantiated**, but it can be subclassed. We use this when a class is merely a representation of commonalities amongst its subclasses, but it doesn't make sense for it to be instantiated.
@@ -773,6 +783,11 @@ $$
 
 	![abstract-class-notation|420](../assets/abstract-class-notation.png)
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 #### iii. Interfaces
 > [!note] Interface
 > **Interface** are behavioural specifications, which are a collection of method specifications.
@@ -860,6 +875,11 @@ SalariedStaff ss = new AcademicStaff();  // works
 
 Stereotypes on the other hand are ***optional information*** that <u>don't change the underlying UML element</u>.
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 ## 4.4 JavaFX
 > [!note] JavaFX
 > **JavaFX** is a Java library for building desktop **graphical user interfaces (GUIs)**.
@@ -869,11 +889,6 @@ Stereotypes on the other hand are ***optional information*** that <u>don't chang
 - **FXML:** defines the UI layout in XML, separating it from Java controller code; **Scene Builder** edits the layout visually. See [Part 4](https://se-education.org/guides/tutorials/javaFxPart4.html).
 - **CSS:** customizes appearance of the GUI using colours, fonts and borders. See [Part 5](https://se-education.org/guides/tutorials/javaFxPart5.html).
 
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 ## 4.5 Varargs
 > [!note] Variable Arguments
 > **Variable Arguments** (varargs) let a method accept **zero or more arguments**.
@@ -914,6 +929,11 @@ Why we should name things properly:
 > 
 > *~ Robert C. Martin, Clean Code: a handbook of agile software craftsmanship*
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 1. Use **nouns** for **classes and variables** and **verbs** for **methods and functions**.
 	- class names should be a *noun* or a *noun phrase*.
 #### Example
@@ -927,11 +947,6 @@ Why we should name things properly:
 	Person student;
 	ArrayList<Person> students;
 	```
-$$
-\begin{align}
-\\
-\end{align}
-$$
 ### <u>Basic</u>: Use standard words
 Use **correct American spelling** in names.
 - *Avoid* texting-style spelling (i.e. "I don't know" is preferred over "idk").
@@ -1007,6 +1022,11 @@ Dynamic analysis on the other hand requires code to be run to gather additional 
 2. An analyzer **reliably checks** specific rules, such as whether a variable is unused. An AI reviewer may spot a problem in one review and *miss it in another*. This makes analyzers **more dependable** for deciding whether code changes can be merged in PRs.
 3. Analyzers **can help AI tools** as well. Agent can run analyzer on its code to fix what it flags. Also, static analyzers can detect violations via rules, rather than a written instruction given to an agent (i.e. `AGENTS.md`).
 4. Deciding which **rules to implement** is still **up to the programmer** (human-in-the-loop) $\textemdash$ People must choose which analyzer rules matter. Too many warnings can cause developers to ignore even the useful ones.
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ## 4.8 Code Reviews
 > [!note] Code Review
 > **Code review** is the *systematic examination* of code with the intention of finding where it can be improved.
