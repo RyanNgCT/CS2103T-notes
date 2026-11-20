@@ -1,5 +1,5 @@
 
-As long as Bar objects get deleted when Foo objects are deleted, it is composition.
+Cascading deletion alone does not prove composition; the part must also be an integral part of the whole.
 - Example of delete cascading (it is necessary, but not sufficient for composition)
 
 #### Deciding Bidirectionality

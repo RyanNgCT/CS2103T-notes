@@ -31,6 +31,11 @@ Models can be used as **instructions** for building software.
 - senior dev draws class diagram to propose OOP design for software and passes it to junior dev for implementation
 - software tool allows users to draw UML diagram and generates the necessary code based on the model.
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 > [!note] Model-Driven Development (MDD)
 > **Model-driven development (MDD)** is an approach to SWE that strives to exploit models as blueprints (i.e. option c). 
 > 
@@ -178,6 +183,11 @@ An association requires an object to **keep a reference** to another object, typ
 - `squares:Square[100]`
 
 ![association-square-multiplicity-eg|550](../assets/association-square-multiplicity-eg.png)
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ##### Correct use of Notations
 ![correct-notations-associations|300](../assets/correct-notations-associations.png)
 
@@ -351,6 +361,11 @@ class Lid {
 > Object diagrams are the **instantiations** of class diagrams.
 #### Old Example
 ![object-class-diagrams|550](../assets/object-class-diagrams.png)
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### Object Diagram Properties
 Object Diagrams share a notation similar to that of class diagrams.
 
@@ -433,6 +448,11 @@ Following the earlier exercise of the Class Diagram relating `Box`, `Lid` and `I
 > A **constraint** can be provide *inside a note within curly braces*. We can use natural language or formal notation to specify constraints.
 > 
 > ![constraint-example|350](../assets/constraint-example.png)
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### Modelling
 Class diagrams can show different types of relationships between classes $\textemdash$ including **inheritance, compositions, aggregations and dependencies** (as discussed below).
 ### 1. Inheritance
@@ -516,10 +536,16 @@ Composition relationships are **context-dependent**.
 - `EmailSubject` cannot exist without `Email` when the application in question sends emails.
 - However, `EmailSubject` may exist without `Email` when gathering analytics about email subjects.
 
-**Cascading deletion** is *not alone a sufficient condition* for composition.
+**Cascading deletion** alone does not prove composition.
+- Objects that are deleted together $\centernot\implies$ composition
 - i.e. `Person` object gets deleted when `Task` objects are deleted $\centernot\implies$ that $\exists$ a composition between `Person` and `Task`.
 - for a composition to exist, `Person` must be an ***integral part* of `Task`** in the context of the **association** at the conceptual level.
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 > [!success] Benefits of tracking composition r/s
 > - **maintain data integrity** in the system $\implies$ need to have extra care in implementation that parts are deleted when the whole is removed.
 #### Implementing Composition in code
@@ -563,6 +589,11 @@ class Team {
 
 ![aggregation-notation|300](../assets/aggregation-notation.png)
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 ### 4. Dependencies
 > [!note] Dependency
 > A **dependency** is the need for one class to depend on another w/o having a direct association in the same direction.
@@ -686,6 +717,11 @@ class Team {
 
 **Inheritance** results in a *==🟡dependency==* from child to parent class, but we don't show this, since we already have the inheritance notation.
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 > [!warning] Remark: use of dependency arrow
 > We use the **dependency arrow** only if it has not already been captured by the diagram in some other way.
 > 
@@ -715,6 +751,11 @@ An enum `Priority { HIGH, MEDIUM, LOW }` restricts it to the three valid levels,
 Show (in UML notation) an enumeration called `WeekDay` where the value can only be `Monday` ... `Friday`.
 
 ![enum-exercise|150](../assets/enum-exercise.png)
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### ii. Abstract Class
 > [!note] Abstract Class
 > An **abstract class** cannot be **instantiated**, but it can be subclassed. We use this when a class is merely a representation of commonalities amongst its subclasses, but it doesn't make sense for it to be instantiated.
@@ -828,6 +869,11 @@ Stereotypes on the other hand are ***optional information*** that <u>don't chang
 - **FXML:** defines the UI layout in XML, separating it from Java controller code; **Scene Builder** edits the layout visually. See [Part 4](https://se-education.org/guides/tutorials/javaFxPart4.html).
 - **CSS:** customizes appearance of the GUI using colours, fonts and borders. See [Part 5](https://se-education.org/guides/tutorials/javaFxPart5.html).
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 ## 4.5 Varargs
 > [!note] Variable Arguments
 > **Variable Arguments** (varargs) let a method accept **zero or more arguments**.
@@ -881,6 +927,11 @@ Why we should name things properly:
 	Person student;
 	ArrayList<Person> students;
 	```
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### <u>Basic</u>: Use standard words
 Use **correct American spelling** in names.
 - *Avoid* texting-style spelling (i.e. "I don't know" is preferred over "idk").
@@ -960,11 +1011,11 @@ Dynamic analysis on the other hand requires code to be run to gather additional 
 > [!note] Code Review
 > **Code review** is the *systematic examination* of code with the intention of finding where it can be improved.
 ### Forms of Code Review
-1. **Pull Request (PR) reviews** $\textemdash$ use project mgmt platforms like GitHub and BitBucket to allow new code to be proposed and provide mechanisms to review the code.
+1. ==🟡**Pull Request (PR) reviews**== $\textemdash$ use project mgmt platforms like GitHub and BitBucket to allow new code to be proposed and provide mechanisms to review the code.
 <br>
-2. **Pair Programming** $\textemdash$ involves two programmers working on the same code at the same time $\implies$ implicit review of code by other member.
+2. ==🟡**Pair Programming**== $\textemdash$ involves two programmers working on the same code at the same time $\implies$ implicit review of code by other member.
 <br>
-3. **Formal Inspections** $\textemdash$ involves a group of people systematically examining project artifacts to discover defects (i.e. PE). Inspection team's members play various roles:
+3. ==🟡**Formal Inspections**== $\textemdash$ involves a group of people systematically examining project artifacts to discover defects (i.e. PE). Inspection team's members play various roles:
 	- author $\textemdash$ creator of the artifact
 	- moderator $\textemdash$ planner and executor of the inspection meeting
 	- secretary $\textemdash$ recorder of inspection findings

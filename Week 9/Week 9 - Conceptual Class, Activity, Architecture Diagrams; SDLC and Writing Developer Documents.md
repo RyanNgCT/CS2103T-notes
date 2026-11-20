@@ -26,6 +26,11 @@ CCDs are only one of the many types of domain model for modeling OOP problems.
 
 ![ccd-snakes-and-ladders|400](../assets/ccd-snakes-and-ladders.png)
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of Conceptual Class Diagrams
 > 1. CCDs **==🟡model the problem==** and **do not contain solution-specific classes** (i.e. classes $\in \text{Solution Domain}, \not\in \text{Problem Domain}$).
 > 	- i.e. `DatabaseConnection` can appear in a class diagram, but not in a CCD since it is related to the solution but is not an entity in the problem domain.
@@ -54,6 +59,11 @@ Any class within an OODM should be something **within the problem domain.**
 > 
 > Understanding workflows is *important* for the success of software projects.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 Software needs to *account for real-world workflows* (i.e. handling insurance claims for an insurance company).
 
 > [!note] Activity Diagram
@@ -77,6 +87,11 @@ Software needs to *account for real-world workflows* (i.e. handling insurance cl
 ##### Example: `bus`
 ![activity-diagram-linear-path|370](../assets/activity-diagram-linear-path.png)
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 > [!warning] Rules for start/end nodes
 > 1. Start and end arrow heads need to be in the *correct order*.
 > 2. Action boxes should have **rounded corners**.
@@ -110,6 +125,11 @@ Guard conditions must be in **[square brackets]**.
 
 	![alt-path-simplifications|300](../assets/alt-path-simplifications.png)
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 ### Parallel Paths
 Used when paths proceed in parallel.
 > [!note] Fork Node; Join Node
@@ -139,6 +159,11 @@ Used when we want to **take details out into another diagram** (sort of like `sd
 To not have the surrounding border for `move piece`
 ![oodm-rake-notation|550](../assets/oodm-rake-notation.png)
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### Swim Lanes
 In a situation where there are multiple entities, this tells us who will be doing which actions.
 - organize them into swimlanes.
@@ -148,6 +173,11 @@ In a situation where there are multiple entities, this tells us who will be doin
 > 
 > ![swimlane-eg|270](../assets/swimlane-eg.png)
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ## 9.3 Conceptualizing a Design
 Can use models to analyse and design software before starting to implement it. We can find out the following:
 - class structure able to **produce behaviour** expected?
@@ -183,6 +213,11 @@ Additions to *`Logic` methods*:
 Additions to *`Logic` API*:
 - `getAppearanceOfCellAt(int,int): CELL_APPEARANCE` (which is also an enum)
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Updated Class
 - `ConfigGenerator` class generates string containing the `MineField`'s information.
 
@@ -295,6 +330,11 @@ A.k.a. *==🟡don't talk to strangers==* or *==🟡principle of least knowledge.
 - prevent access to another object inside an existing object that we already have access to $\implies$ hard to see
 	- method is dependent on the type of a parameter passed to a class method.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of LoD
 > A method `m` of object `O` should invoke methods of:
 > - The object `O` itself
@@ -328,6 +368,29 @@ Following **Law of Demeter** helps us to ==🟠**reduce coupling**== (*degree of
 	}
 	```
 
+### F. Interface Segregation Principle*
+> [!note] Interface Segregation Principle
+> The **Interface Segregation Principle** states that no client should be forced to depend on methods it does not use.
+
+If `AdminStaff` implements the `SalariedStaff` interface, then a new `Payroll` class should depend on the **interface** and not the implementation.
+- i.e. `Payroll` has a method with a `SalariedStaff` parameter.
+
+	![isp-example|350](../assets/isp-example.png)
+
+### G. Dependency Inversion Principle
+> [!note] Dependency Inversion Principle
+> Dependency Inversion Principle states that:
+> - high-level modules **should not depend** on **low level modules**. Rather, both should depend on abstractions.
+> - abstractions should not depend on details. Instead, details should depend on abstractions (i.e. level of abstraction).
+
+Dependency Inversion principle can **complicate the design** by introducing *additional abstractions*, but **has benefits**.
+- can potentially *increase number of dependencies* in a design.
+#### Example: `Payroll` and `Employee`
+If high-level `Payroll` class depends on low-level `Employee` class $\implies$ violation of DIP.
+- implement a design such that `Payroll` and `Employee` depend on a `Payee` interface instead $\implies$ flexible because `Payroll` need not change if `Employee` changes.
+
+	![dependency-inversion-example|450](../assets/dependency-inversion-example.png)
+
 ### H. SOLID Principles
 Comprises the set of the 5 OO principles (2103 focuses on the first three):
 - Single Responsibility Principle
@@ -335,10 +398,30 @@ Comprises the set of the 5 OO principles (2103 focuses on the first three):
 - Liskov Substitution Principle
 - Interface Segregation Principle
 - Dependency Inversion Principle
+
+##### Summary on effect of principles on abstraction, coupling and cohesion
+| Principle                       | Abstraction                                           | Coupling                                                                  | Cohesion                                        |
+| ------------------------------- | ----------------------------------------------------- | ------------------------------------------------------------------------- | ----------------------------------------------- |
+| **SRP** — Single Responsibility | No necessary increase                                 | Can reduce coupling by separating responsibilities                        | **Promotes higher cohesion** within each module |
+| **OCP** — Open–Closed           | Often increases through extension points              | Can reduce coupling to specific implementations                           | No guaranteed effect                            |
+| **LSP** — Liskov Substitution   | No necessary increase; constrains how subtypes behave | No necessary reduction; clients can use subtypes without special handling | No guaranteed effect                            |
+| **ISP** — Interface Segregation | Often creates more, smaller interfaces                | **Reduces unnecessary client dependencies**                               | **Promotes cohesive interfaces**                |
+| **DIP** — Dependency Inversion  | Often increases                                       | **Reduces coupling to concrete implementations**                          | No guaranteed effect                            |
+
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 ## 9.6 SDLC Process Models Recap
 Refer to [[Week 2/Week 2 - SDLC, Github, Revision History and Automated Testing|SDLC Models]]
 ## 9.7 SDLC Process Models
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ### i. Agile Models
 Agile approaches grew out of **lightweight methods** that were previously in use.
 
@@ -346,9 +429,14 @@ Agile processes are *generally* **iterative** and **depth-first incremental** in
 - deliver small end-to-end working feature before adding.
 - existing features are revised and improved through feedback.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!quote] Agile Manifesto
 > The **Agile Manifesto** was created by software practitioners to express the shared values of lightweight development approaches, in response to documentation-driven, heavyweight processes.
-> <br>
+> 
 > It values:
 > - **Individuals and interactions** over processes and tools
 > - **Working software** over comprehensive documentation
@@ -375,17 +463,16 @@ Agile approaches depend on conditions that **may not always be present**.
 - ***frequent feedback:*** ability for customer to give feedback in a continuous manner
 - ***affordable changes:*** ability for changes to be shipped cheaply
 
-> [!warning] When not to use Agile?
-> Agile approaches are **not suitable** when the above conditions are **absent** (i.e. adapting to changes is expensive or difficult).
-> - **A fixed-price contract with a signed-off scope:** The customer and developer have agreed on exactly what to build and its price. Changing requirements may require renegotiating the contract, budget, or deadline.
- >   
-> - **Software that must be certified before release:** Software such as aircraft control software may need formal checks and approval before deployment. Changes can require additional testing and approval, making frequent releases costly.
-
 > [!success] Pros of Agile Processes
 > - **increased** focus on **customer satisfaction**.
 > - **lower chance** of building the **wrong product** (validation), due to frequent customer feedback.
 > - **fewer resources** wasted on bureaucracy, over-documenting and contract negotiations.
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 > [!fail] Con of Agile Processes
 > - **hard to know in advance** what the final product looks like.
 >   
@@ -399,6 +486,11 @@ Agile approaches depend on conditions that **may not always be present**.
 > **Scrum** is a *lightweight agile framework* rather than a complete process.
 > 
 > **Scrum** fixes a small set of roles, events and artifacts, and leaves the team to fill in the rest with practices of their choosing.
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 #### Sprint Accountabilities
 - **Product Owner** $\textemdash$ represents stakeholders and decides what the product needs next
 - **Scrum Master** $\textemdash$ accountable for enforcing scrum practices in the team
@@ -417,6 +509,11 @@ Agile approaches depend on conditions that **may not always be present**.
 > \text{selected items in Sprint Backlog} \subseteq \text{Product Backlog}
 > $$
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of Sprints
 > 1. A sprint contains all the work done in it, together with **all its events**. For each sprint:
 >    - *start:* sprint planning, where team selects work and agrees on a **sprint goal**.
@@ -449,6 +546,11 @@ Scrum enables **self-organizing teams** relying on frequent and direct communica
 > 
 > ![xp-process|480](../assets/xp-process.png)
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of XP
 > 1. XP aims to empower developers to confidently **respond to changing customer requirements**, even in later stages of the lifecycle.
 > <br>
@@ -547,6 +649,11 @@ Documentation needs to be comprehensible, in addition to being accurate and comp
 - Organize documentation by **topic or feature**, rather than artifact type (i.e. having separate sections for sequence and activity diagrams). 
 - Include diagrams only when they help *explain something* and put extra diagrams in an **appendix** for reference.
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### G2: Describe top-down
 Use a top-down breadth approach for explanations to improve its intuitiveness.
 - top-down document is shaped like an inverted tree with root at the top, so readers can just zoom in on the component they want to study in-depth.
@@ -591,6 +698,11 @@ flowchart TD
     style BC stroke-dasharray: 5 5
 ```
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### G3: Minimal but sufficient
 Aim for **"just enough" documentation**.
 - attempt to minimize the overhead from writing and maintaining docs.
