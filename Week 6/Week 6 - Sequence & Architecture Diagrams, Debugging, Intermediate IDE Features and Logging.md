@@ -157,7 +157,7 @@ $$
 \end{align}
 $$
 ### Self-invocation
-We can show an object calling its own method as follows.
+We can show an object *calling its own methods* as follows.
 
 1. call `foo()` on `:Gizmo`
 2. when executing `foo()`, call `bar()` on `:Gizmo`
@@ -210,7 +210,7 @@ Break down the above into three steps.
 ![unrolling-methods-2|250](../assets/unrolling-methods-2.png)
 
 ### Alternative Paths
-UML uses `alt` frames to indicate alternative paths.
+UML uses **`alt` frames** to indicate **alternative paths.**
 - each frame consists of $\ge 1$ partition.
 - **no more than one alternative partition** is executed in an `alt` frame $\implies$ can have none of the partition execute; but cannot have multiple partitions executing.
 - meant for `if`-`else` blocks
@@ -227,7 +227,7 @@ Otherwise:
 	![sequence-diagram-alt-paths-eg|220](../assets/sequence-diagram-alt-paths-eg.png)
 
 ### Optional Paths
-UML uses `opt` frames to indicate optional paths.
+UML uses **`opt` frames** to indicate **optional paths.**
 - each frame has an `opt` label with a condition associated with it.
 
 	![sequence-diagram-opt-paths|200](../assets/sequence-diagram-opt-paths.png)
@@ -279,7 +279,7 @@ Parallel paths are indicated using `par` frames in UML.
 	![sequence-diagram-parallel-paths-eg|330](../assets/sequence-diagram-parallel-paths-eg.png)
 ### Reference Frames
 > [!note] `ref` frame
-> A reference frame is used to allow a segment of the interaction to be omitted and shown as a separate sequence diagram.
+> A **reference frame** is used to allow a segment of the interaction to be omitted and shown as a separate sequence diagram.
 > - help to break complicated sequence diagram into multiple parts or omit details not worth showing (i.e. abstraction) $\implies$ similar to another method call
 > - somewhat like a map inset
 
@@ -313,30 +313,30 @@ Architectural diagrams are beneficial as software and teams grow. They help to a
 Users can create invoices, set due dates and mark invoices as paid.
 ![architecture-diagram-sample|100](../assets/architecture-diagram-sample.png)
 
-Dashed arrows show a dependency relationship between components
+Dashed arrows show a **dependency relationship** between components
 - the part at the tail required the part at the head (i.e. `Ui` requires `Logic` and `Logic` requires `Storage` etc.)
 
 > [!example] Properties of Architectural Diagrams
-> - architectural description deliberately leaves out the details of each part (i.e. doesn't say how many classes inside the `Logic` component or how commands are validated)
+> - architectural description **deliberately leaves out details of each part** (i.e. doesn't say how many classes inside the `Logic` component or how commands are validated)
 > <br>
-> - architecture and detailed design differ in how far a decision reaches
+> - *architecture* and *detailed design* differ in **how far** a decision reaches
 > 	- architecture decision: constraints what parts can do and the qualities the system can achieve
 > 	- detailed design: how many classes a component uses
 > <br>
-> - boundary between architectural and detailed design is not absolute
+> - *boundary* between architectural and detailed design is ***not absolute***
 > 	- internal choice becomes architecturally significant when it affects the rest of the system
 > <br>
 > - every software system has an architecture, even if not deliberately designed.
 > 	- deciding on an architecture provides value because the team can understand and reason about it.
 > <br>
-> - architecture is a shared and evolving technical understanding.
+> - architecture is a shared and *evolving* technical understanding.
 > 	- if archi is determined early, then decisions are expensive to reverse as project progresses, but they can test it against real requirements
 > 	- it is possible that one person is appointed an architect, but everyone building the system needs to understand it
 > <br>
 > - architecture is more than a diagram, as it shows the constraints that everyone must work within and the *reasons for those choices*
 ### Why architecture?
 Useful architecture **limits the "reach" of changes** throughout the system.
-###### Example
+##### Example
 - If we store invoices in a DB instead of a file: main change will just stay within the `Storage` class (provided the existing interface can still express what is required)
 - Adding a new GUI alongside a GUI: new code belongs within `Ui`, since both have the same `Logic`.
 - Able to test operations in `Logic` directly without launching the `Ui`, since logic does not depend on `Ui`
@@ -347,11 +347,11 @@ Architecture **does not restrain** the spread of **every change**
 - i.e. a new property is created affecting all components like an optional `priority` field affecting `Ui`, `Logic`, `Storage` and `Model`
 
 Architecture **shapes** the system's **quality attributes** (i.e. the properties determining whether the software is good enough for its intended purpose)
-- **modifiability:** ease of adaptation
-- **performance:** how fast it responds
-- **reliability:** how well it keeps working, given that something has failed
-- **security:** resistance and protection against data misuse
-- **deployability:** how easier new versions reach users
+- ==🟠**modifiability:**== ease of adaptation
+- ==🟠**performance:**== how fast it responds
+- ==🟠**reliability:**== how well it keeps working, given that something has failed
+- ==🟠**security:**== resistance and protection against data misuse
+- ==🟠**deployability:**== how easier new versions reach users
 
 No one architecture is best at every attribute.
 
@@ -401,13 +401,13 @@ Architecture diagrams can differ in what and how much detail is shown.
 - both 4 $+$ 1 and C4 models are meant for large systems as they value-add when a system has many components in several places.
 
 Some of the common views of the system include:
-1. Logical view $\textemdash$ show major parts and which parts depend on which (i.e. dependency relations)
+1. **Logical view** $\textemdash$ show major parts and which parts depend on which (i.e. dependency relations)
 	- says nothing about where any of it runs
 
-2. Deployment view  $\textemdash$ show *where* the parts actually run
+2. **Deployment view**  $\textemdash$ show *where* the parts actually run
 	- i.e. Desktop invoice manager is ran inside on program on a computer
 
-	![logical-deployment-view|270](../assets/logical-deployment-view.png)
+	![logical-deployment-view|300](../assets/logical-deployment-view.png)
 
 > [!warning] Remark: separation of views
 > Ideally, we should keep the views separate to prevent confusion.
@@ -444,10 +444,10 @@ There are **no universally adopted notations** for architecture diagrams, unlike
 - can use different shapes, colours and errors
 - relies on the reader to work out what the symbols mean (via the legend)
 #### Questions to ask (when reading)
-1. What view is this? $\textemdash$ code organization, deployment etc.
-2. What are the major parts?
+1. What *view* is this? $\textemdash$ code organization, deployment etc.
+2. What are the **major parts**?
 3. What is each part responsible for? $\textemdash$ names, labels and text help us determine this
-4. What do the relationships mean? $\textemdash$ follow direction, use legend to find out the meaning (i.e. dependency, sequencing etc.)
+4. What do the **relationships** mean? $\textemdash$ follow direction, use legend to find out the meaning (i.e. dependency, sequencing etc.)
 ### Multi-level design
 We can show the design of the entire system in one place, but this is not possible for bigger systems.
 - need to show design of large systems at **multiple levels.**
@@ -455,10 +455,15 @@ We can show the design of the entire system in one place, but this is not possib
 #### Address Book Diagrams
 Better to have the AB3 diagram (high + low levels) as compared to the below (AB2).
 ![AB2-archi-diagram|550](../assets/AB2-archi-diagram.png)
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
+##### Architecture of high-level component interactions vs sub-components interactions
 
 | ![AB3-archi-diagram\|250](../assets/AB3-archi-diagram.png) | ![AB3-UI\|700](../assets/AB3-UI.png) |
 | ---------------------------------------------------------- | ------------------------------------ |
-
 ## 6.3 Logging
 
 > [!note] Logging
@@ -477,7 +482,7 @@ Better to have the AB3 diagram (high + low levels) as compared to the below (AB2
 	- `Handler` or `Logger` can pass `LogRecord` through `Filter` to determine if it should be forwarded or not.
 	- `Handler` can use `Formatter` to format `LogRecord`s
 #### Log Level
- - log level is an `integer` determining the importance of a message (i.e. SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST). Higher number $=$ more important
+ - log level is an **`integer`** determining the *importance of a message* (i.e. SEVERE, WARNING, INFO, CONFIG, FINE, FINER, FINEST). Higher number $=$ more important
 - `Logger` can have a minimum log level set on it, which determines if it gets forwarded.
 
 #### Hierachy of `Logger`s
@@ -485,6 +490,11 @@ Better to have the AB3 diagram (high + low levels) as compared to the below (AB2
 - Log levels and messages can be filtered, switched on/off for branches of the hierarchy as required.
 #### `LogManager`
 Holds the `Logger` hierarchy, with the global logging configuration (typically stored in a file).
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 ### Implementing Logging
 Most programming environments come with logging systems that allow sophisticated forms of logging.
 - features include ability to enable/disable logs, as well as changing logging intensity (amount of info to record).
@@ -545,6 +555,11 @@ Output:
 08-01-2012 14:45:12 logging.LoggingExamples main
 SEVERE: Hello logging: P1
 ```
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 #### Handlers
 Each Logger object has access to *several handlers*, which **receives the log message** and **exports it** to a certain target.
 - can add handlers with `logger.addHandler()`
@@ -582,23 +597,31 @@ The output of each handler can be configured using a formatter.
 > [!note] Debugging
 > Debugging is the process of **finding the cause** of and then **fixing** a known problem in a program.
 ### Terminology
-**Mistakes** are the human/AI act that started the known problem.
+> [!note] Mistakes
+> **Mistakes** are the human/AI act that started the known problem.
 
-**Defects** are the resulting error in the software.
-- what is commonly referred to as a bug
-- usually in code or from a configuration, data from a previous version, dependencies or wrong requirement(s).
+> [!note] Defects
+> **Defects** are the *resulting errors* in the software.
+> - what is commonly referred to as a bug
+> - usually in code or from a configuration, data from a previous version, dependencies or wrong requirement(s).
 
-An **infection** is the resulting error in the program state at runtime.
-- when defective line executes, some variable holds a wrong value.
-- can spread or propagate: one wrong variable can cause another variable to have a wrong value too.
-	- becomes a failure only when it propagates out to something **observable**
-- possible for defect to stay unnoticed
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
+> [!note] Infection
+> An **infection** is the resulting error in the program state at runtime.
+> - when the defective line executes, some variable holds a wrong value.
+> - it can spread or propagate: one wrong variable can cause another variable to have a wrong value too.
+> 	- becomes a failure only when it *propagates out* to something **observable**
+> 	- possible for defect to stay unnoticed too if it does not propagate..
 
-A **failure** is the visible wrong behaviour.
-- result emitted
-- program crash
+> [!note] Failure
+> A **failure** is the visible wrong behaviour.
+> - i.e. result emitted, program crash
 
-They **form a chain**. 
+These **form a chain**. 
 
 The **biggest part** of debugging is searching for the defect from the observed failure.
 - chain makes it hard to find defect, which infects the state only when the line executes.
@@ -630,11 +653,16 @@ class Cart {
 
 **Intended contracts**
 Computing a total must not change the cart, and `getItems()` lets callers read the items without owning the list.
-- _Mistake_: the programmer assumed `getItems()` hands back a copy.
-- _Defect_: `getItems()` hands out the live internal list, which `computeTotal()` then empties $\textemdash$ breaking both contracts at once.
-- _Infection_: after `computeTotal()` returns, the cart's own `items` list is empty.
-- _Failure_: the next attempt to display the cart **shows nothing**.
+- **_Mistake_**: the programmer assumed `getItems()` hands back a copy.
+- **_Defect_**: `getItems()` hands out the live internal list, which `computeTotal()` then empties $\textemdash$ breaking both contracts at once.
+- **_Infection_**: after `computeTotal()` returns, the cart's own `items` list is empty.
+- **_Failure_**: the next attempt to display the cart **shows nothing**.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\
+\end{align}
+$$
 ##### Possible Solutions
 **Option 1: Make `getItems()` return a copy**
 ```java
@@ -654,16 +682,11 @@ int computeTotal() {
 }
 ```
 ### Difficulties in debugging
-1. Distance between defect and failure $\textemdash$ focusing only on code around area indicated by error message may not yield results.
-2. Not possible to inspect everything $\textemdash$ can only look at a small part of running state of programs
+1. Distance between *defect and failure* $\textemdash$ focusing only on code around area indicated by error message may not yield results.
+2. **Not possible** to inspect everything $\textemdash$ can only look at a small part of running state of programs (very time consuming otherwise).
 3. Mental model of the code is wrong $\textemdash$ debugging while holding pre-existing incorrect assumptions can reproduce blind spots. 
 	- debugging needs to be driven by evidence from running the program, in addition to reasoning.
 
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 > [!tip] How to not debug programs
 > When debugging programs, we should produce information instead of just producing activity (which the following do not do).
 > 1. **Stare and hope** (for the bug to reveal itself) $\textemdash$ inspection of code, but not the state
@@ -677,14 +700,18 @@ Adding print statements is ok for diagnosis, but it is not often not enough to t
 TRAFFIC is the mnemonic for the debugging process by Andreas Zeller.
 - Steps 4 to 6 (FFI) form a loop that requires several runs before landing on the cause
 - should not just jump straight to the correct step (Step 7)
-
-**Sample Debugging log**
-![sample-debugging-log|482](../assets/sample-debugging-log.png)
+##### Sample Debugging log
+![sample-debugging-log|500](../assets/sample-debugging-log.png)
 #### 1. Track
 State what the **correct behaviour** is and **why** it is such.
 - need to justify why the behaviour is correct or risk searching in code that was actually correct.
 - "for this case, `XYZ` is the exact result expected".
 - sometimes the fault is with the test written and not the code under investigation.
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### 2. Reproduce (the failure)
 Reliable reproduction makes the experiment cheap and serves as a way to confirm that later fix worked.
 - recreate everything that the failure depends on (i.e. input data, program version, environment and config, sequence of actions etc.)
@@ -702,11 +729,6 @@ We can still investigate a failure despite not being able to reproduce it.
 - every element removed while failure still persists eliminates a whole category of possible causes.
 - ==*shrinking the input space:*== keep cutting input space in half and test each half (kind of like binary search). Sometimes halving search space doesn't work as failure needs two elements that were separated.
 - ==*simplify the code path:*== strip away unrelated features, config and method calls until only the failing core remains.
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 #### 4. Find origins
 Origins are place where the state could have first gone wrong.
 - state is correct before and wrong after it.
@@ -721,35 +743,35 @@ Origins are place where the state could have first gone wrong.
 - i.e. exception message (failing expression), stack trace (method calls leading there) or diffs (what has changed)
 #### 5. Focus
 Order in which we check candidate origins determines how long the search takes.
-- Prioritize recently changed code to stable code, written code to library code and library code to compiler / OS.
+- Prioritize **recently changed code** to stable code, written code to library code and library code to compiler / OS.
 - Hypothesize about the chosen origin before checking: makes debugging more systematic and narrowed-down.
 #### 6. Isolate
-Running one check, then discarding that part of the search space that is ruled out and repeating until we find the root issue.
-- binary search over the execution of the program to find where state infections occur.
+Running **one check** (at a time), then *discarding that part of the search space that is ruled out* and repeating until we find the root issue.
+- binary search over the execution of the program to find where state **infections** occur.
 
-- binary search over versions to find when code used to work. Use the `git bisect` tool to check the history rather than the code.
+- binary search over versions to find when code used to work. Use the **`git bisect` tool** to check the *history* rather than the code.
 	- works best for self-contained commits
 	- a.k.a. diff debugging
 
-- swap a suspect component that one is trusted
+- swap a suspect component that one is trusted (somewhat like stub idea).
 
-- change one thing at a time
+- change *one thing at a time* so that we can narrow down where the infection is.
 
-- record conclusions, then start the next turn of the loop
+- *record conclusions*, then start the next turn of the loop.
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 > [!tip] Making bugs easier to find
-> Easier to have bugs "announce themselves".
+> Easier to have bugs that "announce themselves".
 > - **fail fast:** check preconditions and invariants on entry to methods
 > - **keep scopes small**
 > - **prefer immutability**: value cannot be changed cannot be changed incorrectly
 > - **develop incrementally and test as you go**
-> **- use pre-existing static checks** $\textemdash$ compiler warnings, linters, `@Override`, generics and `final`
+> - **use pre-existing static checks** $\textemdash$ compiler warnings, linters, `@Override`, generics and `final`
 > - **Log at component boundaries** so that failures reported from field arrives with context attached.
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 #### 7. Correct
 
 > [!example] Principles of Correcting / Fixing Bugs
@@ -775,30 +797,25 @@ Once a candidate fix surfaces, we can:
 > [!note] Probe
 > A prove describes every way of looking inside a running program. Probing is a means of answering a specific question about the program's state.
 #### Probe Examples
-1. **`print` statements**, which are the easiest to start with but most expensive to iterate with.
+1. ==🟡**`print` statements**==, which are the easiest to start with but most expensive to iterate with.
 	- easiest to insert, but each needs an edit-run-build cycle
 	- guessing where the bug may be (which may require a few iterations to identify the defect site)
 	- edits are chances to insert fresh defects
 
-2. **Logging**, which is the disciplined and permanent form of printing
+2. **==🟡Logging==**, which is the disciplined and permanent form of printing
 	- they are levelled and filterable
 	- log statements stay in the code always
 
-3. **assertions** are probes that check themselves
+3. **==🟡assertions==** are probes that check themselves
 	- assertion states what should be the case and fail when it is not $\implies$ turns silent infection into a loud, located failure
 	- need to enable them in run configuration
 
-4. **debugger**, which attaches itself to a running program and can be used to answer questions interactively w/o changes made to the code.
+4. **==🟡debugger==**, which attaches itself to running programs and can be used to answer questions interactively w/o changing the code.
 
 > [!quote] When to use each?
 > - reproducible and local $\implies$ debugger
 > - needs to survive production $\implies$ logging
 > - want to catch problem @ origin $\implies$ assertions
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 #### Using a Debugger
 Enables on to pause running program, inspect and control it without modifying the code.
 ##### Breakpoints
@@ -829,6 +846,11 @@ Tells us the state of the program.
 > - circumvent the instance where agents give wrong diagnosis or change code until the symptom disappears without finding and fixing the cause.
 > - need good debugging skills as there will be more code that one does not write.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Reading Stack Traces
 Stack traces are precise reports of where program failed and the call path leading there.
 
@@ -853,6 +875,11 @@ Need to start program in debug mode after setting a breakpoint.
 Can use add watch to keep track of variables or expressions that can be evaluated.
 
 ![week6-tutorial-task|800](../assets/week6-tutorial-task.png)
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 #### Setting conditional breakpoint
 Right click an existing breakpoint and then set a condition
 - use `.equals(<expression>)` for strings
@@ -870,10 +897,5 @@ Navigate to previous location using `Ctrl-Alt-Left Arrow`.
 
 Navigating between tests and methods they are testing using `Ctrl-Shift-T`
 
-## Tutorial Notes
-In sequence diagram, no such thing as italics in sequence diagrams.
 
-Arrow is a representation of the control, not the return values that it returns.
-
-`checkParams()` is contained within the `createParser()` method
 

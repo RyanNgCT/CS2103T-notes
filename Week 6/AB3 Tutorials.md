@@ -121,7 +121,6 @@ Better OO design is to store the list of tags within `AddressBook` and then have
 	- **Clearer types:** `DeleteCommand(Index targetIndex)` communicates that the argument represents a list position. Passing a raw `int` requires explicitly creating an `Index` first.
 	- **Shared validation:** the class centralizes checks on its internal zero-based value; `ParserUtil.parseIndex()` also validates that user input is a positive integer.
 
-
 ### `CommandException`
 - One argument used to invoke the error message
 - Two argument used when there is an exception present that caused the command to fail $\implies$ passed on as a second argument.

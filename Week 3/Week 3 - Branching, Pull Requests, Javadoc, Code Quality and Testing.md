@@ -5,7 +5,7 @@
 **Branches** allow us to create *multiple parallel changes* in a single repository without one of the changes affecting the others.
 - leverage the Directed Acyclic Graph property of Git revision graphs to implement and maintain parallel timelines.
 	- Git can maintain two timelines that ***diverge*** from the *main timeline* at commit `c`, allowing us to switch, compare and choose which timeline to keep.
-	![branch-timelines-diverge|130](../assets/branch-timelines-diverge.png)
+	![branch-timelines-diverge|170](../assets/branch-timelines-diverge.png)
 
 - branches allow us to manage diverged timelines in practical ways as branch name ***points to the latest commit*** in the timeline.
 	- i.e. experimenting with *multiple alternative fixes* for a given bug in parallel.
@@ -17,12 +17,13 @@
 > The latest commit that a **branch ref** points to is the **tip** of the branch.
 > - i.e. `c` is the tip of `main`, `f1` is the tip of `fix1` and `e2` is the tip of `fix2`
 > 
-> ![branch-ref-example|130](../assets/branch-ref-example.png)
+> ![branch-ref-example|170](../assets/branch-ref-example.png)
 
 > [!example] Properties of branches
 > 1. All commits **reachable from the branch ref** are considered to be **part of the branch**.
 > 	- reachability depends on *each commits parent link* or the **parent pointer** (i.e. `c`, `b`, and `a` are on `main` and `f1`, `e1`, `d1`, `c`, `b`, and `a` are on `fix1`
-> 	  ![parts-of-branch|170](../assets/parts-of-branch.png)
+> 	
+> 	  ![parts-of-branch|370](../assets/parts-of-branch.png)
 > <br>
 > 2. *Start of a branch*: A branch technically does not have a start point since it can start from any of its commits (since all commits are reachable by a branch ref). However, we often call the **point that a branch diverges from another** to be the **start point**.
 > 	   - $\therefore$ `c` is called the start of branches `fix1` and `fix2`
@@ -36,7 +37,7 @@ When switching branches, Git updates the staging area and working directory to m
 - Non-conflicting uncommitted changes may be preserved.
 - Conflicting changes cause the switch to fail unless handled.
 
-![branches-changes-in-working-dir|450](../assets/branches-changes-in-working-dir.png)
+![branches-changes-in-working-dir|470](../assets/branches-changes-in-working-dir.png)
 
 #### Behaviour of branches
 | Step                            | Diagram                                      | Description                                                                                                                                                                                                                                                                                           |
@@ -129,7 +130,7 @@ git switch -c <new-branch-name> <start-point>
 > - branch which we are merging is the **source branch** (*a.k.a. incoming or merge branch*)
 > - i.e. `main` is the *destination branch* and `fix1` is the *source branch*.
 >   
->   ![merging-src-dest-branches|200](../assets/merging-src-dest-branches.png)
+>   ![merging-src-dest-branches|220](../assets/merging-src-dest-branches.png)
 #### Steps for normal merge
 1. Git compares how two branches have diverged since their **merge base**, i.e. *most recent common ancestor* commit.
 	- commit `c` is the merge base in this case.
@@ -184,7 +185,7 @@ This compares the two branches' states immediately before the merge: `HEAD^1` is
 > 
 > After the fast-forward merge, the revision graph looks as if ***changes were made directly on the destination branch*** (i.e. Git no longer records the diversion).
 >   
-> ![fast-fwd-merge](../assets/fast-fwd-merge.png)
+> ![fast-fwd-merge|630](../assets/fast-fwd-merge.png)
 
 $$
 \begin{align}
@@ -223,7 +224,7 @@ Behaviour of the three different types of merge
 - fast-forward merge (without any new commits)
 - squash merge (with squash commit)
 
-![types-of-merge|436](../assets/types-of-merge.png)
+![types-of-merge|550](../assets/types-of-merge.png)
 
 #### Undoing a merge
 **Steps**
@@ -319,7 +320,7 @@ $$
 \end{align}
 $$
 #### Unreachable commits
-![deleting-branches|450](../assets/deleting-branches.png)
+![deleting-branches|550](../assets/deleting-branches.png)
 
 > [!note] Reachability
 > A commit is considered **reachable** if one gets to it by starting at a branch, tag or other ref and ***walking backwards*** through parent commits.
@@ -435,7 +436,7 @@ git branch -d <branch-name>
 > [!tip] Merging
 > Merging is the simplest way to synchronize branches.
 > - can periodically merge `main` into feature branches to keep in sync with the changes introduced in `main`
-> ![merge-to-sync](../assets/merge-to-sync.png)
+> ![merge-to-sync|600](../assets/merge-to-sync.png)
 
 ```bash
 <merged other branches into main>
@@ -454,7 +455,7 @@ $$
 > - moves the entire sequence of commits from one branch to the tip of the other *instead of creating a new merge commit*
 > - useful when we want to update the feature branches with latest changes from a `main` branch with less clutter
 >   
->   ![rebase-to-sync](../assets/rebase-to-sync.png)
+>   ![rebase-to-sync|600](../assets/rebase-to-sync.png)
 
 Changes from the `main` branch are more visible to the `feature` branch.
 - after the rebase, the commits from `feature` branch have new SHA values (i.e. `f1` $\neq$ `f1a` and `f2` $\neq$ `f2a`).
@@ -500,7 +501,7 @@ $$
 > [!note] Cherry-picking
 > **Cherry-picking** is a Git operation that copies a specific commit from one branch to another. It is another way to synchronize branches by applying specific commits from one branch onto another.
 > - creates new commits on the branch with the *same changes* but ***different SHA values***.
-> ![cherry-pick-to-sync](../assets/cherry-pick-to-sync.png)
+> ![cherry-pick-to-sync|620](../assets/cherry-pick-to-sync.png)
 
 > [!success] Advantages of cherry-picking
 > - more granularity in picking individual commits and apply just those one at a time.

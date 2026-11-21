@@ -83,7 +83,7 @@ Requirements are bound to keep changing while the product is being built because
 
 $$
 \begin{align}
-\\\\\\\\\\\\
+\\\\\\\\\\
 \end{align}
 $$
 > [!warning] Remarks
@@ -192,7 +192,7 @@ User stories can be written using a *physical medium* or using a *digital tool*.
 	- As an ==expert== user, I can tweak the underlying formatting tags of the document, so that I can format the document exactly as I need.
 <br>
 3. Stories can be written at **different levels**.
-	- **Epics** (or ***themes***) are **high-level user stories** that cover bigger functionality that can be broken down into multiple user stories f a normal size.
+	- **Epics** (or ***themes***) are **high-level user stories** that cover bigger functionality that can be broken down into multiple user stories of a normal size.
 
 	```
 	As a lecturer, I can monitor student participation levels
@@ -270,7 +270,7 @@ $$
 Use the above two to create lists of features
 $$
 \begin{align}
-\text{Prose } + \text{ User Stories} \implies \text{Feature Lists} \\\\\\\\
+\text{Prose } + \text{ User Stories} \implies \text{Feature Lists} \\\\
 \end{align}
 $$
 **Example of Feature List (truncated)**
@@ -311,6 +311,11 @@ Used to capture requires that don't fit in the rest of the gathering types.
 
 ![arrowhead-style-code|300](../assets/arrowhead-style-code.png)
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### 3. Simplify complicated expressions
 - Avoid expressions with many negations or nested parentheses.
 - Break complex conditions into intermediate variables with meaningful names.
@@ -365,9 +370,14 @@ Avoid unnecessary confusion such as:
 > _Kiang tio ho, mai gei kiang_
 #### 4. Avoid premature optimisation
 Premature optimization has several drawbacks:
-1. **may not know** which parts are the **actual performance bottlenecks**, because the code can undergo transformations before it becomes an exexcutable $\implies$ should ideally use profiler tools to identify bottlenecks
+1. **may not know** which parts are the **actual performance bottlenecks**, because the code can undergo transformations before it becomes an executable $\implies$ should ideally use profiler tools to identify bottlenecks
 2. optimizing can **overcomplicate** code, affecting readability and correctness.
 3. **hand-optimized code can be harder to optimize:** easier for simpler code to be optimized by compiler
+$$
+\begin{align}
+\\
+\end{align}
+$$
 
 Use this development order:
 1. Make it work.
@@ -427,6 +437,11 @@ for (condition1)
     statement D
 statement E
 ```
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 ### Unsafe Practices
 Safer to use language constructs in the way they are intended to be used.
 - shortcuts are a common source of bugs.
@@ -483,11 +498,6 @@ void trimInput() {
 }
 ```
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 #### 3. Explain the `What` and `Why`, but NOT the `How`
 Should explain:
 - **what the code is supposed to do** $\textemdash$ so that user can verify correctness of implementation $\implies$ helps readers to detect bugs
@@ -520,6 +530,11 @@ Some examples are listed below. [Full List](https://refactoring.com/catalog/)
 If there are same code fragments used in all branches, it might be better to consolidate them *outside of the expression*.
 
 ![consolidate-code-fragments|330](../assets/consolidate-code-fragments.png)
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### Extract Method
 Turn code fragments that can be grouped together into a method, whose name explains its purpose.
 
@@ -534,11 +549,6 @@ void printOwing() {
 }
 ```
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 
 **Refactored Version**
 ```java
@@ -577,6 +587,11 @@ Code smells are a way to identify refactoring opportunities.
 > A **code smell** is a surface level indication that usually corresponds to deeper system issues. 
 > - a smell is quick to spot
 > - smells don't always indicate problems
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 #### Examples
 - [Long Method](https://refactoring.guru/smells/long-method): A method does too many things, so extract coherent parts into small methods with names that explain their purpose.
 - [Large Class](https://refactoring.guru/smells/large-class): A class has accumulated too many responsibilities, so split related data and behaviour into focused classes.
@@ -585,11 +600,6 @@ Code smells are a way to identify refactoring opportunities.
 - [Shotgun Surgery](https://refactoring.guru/smells/shotgun-surgery): One feature change requires many small edits across many classes, so bring the scattered responsibility together.
 - [Data Class](https://refactoring.guru/smells/data-class): A class merely exposes data through fields/getters/setters while other classes implement its behaviour, so move relevant behaviour into the class that owns the data.
 
-$$
-\begin{align}
-\\\\\\\\\\\\
-\end{align}
-$$
 > [!tip] Periodic refactoring
 > **Periodic refactoring** is a good way to pay off technical debt that a codebase has accumulated.
 > - technical debt is a metaphor referring to cruft or deficiencies that make it harder to modify and extend the system further.
@@ -629,6 +639,11 @@ java -ea <Class-to-run>
 - can check that it is working by inserting a temporary `assert false` statement.
 
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 Disable with (**==default behaviour==**):
 ```bash
 java -disableassertions <Class-to-run>
@@ -638,11 +653,6 @@ java -disableassertions <Class-to-run>
 > JUnit assertions are more powerful and customized for testing.
 > - JUnit assertions are not disabled by default.
 > - use *JUnit assertions in testing*; Java `assert` in *functional code (production code)*.
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 ### Usage of Assertions
 **Can be used liberally** in code as performance impact is low and provide additional safety, to confirm that programmer's assumptions are correct.
 

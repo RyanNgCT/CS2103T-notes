@@ -40,6 +40,11 @@ Sample Test
    ii. Include integration tests for `Car`, `Wheel` and `Engine`
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 ### System Testing
 > [!note] System Testing
 > **System Testing** involves taking the whole system and testing it against the system specification.
@@ -84,6 +89,11 @@ For a GUI application, product-level testing needs to be done through the GUI, w
 - Visual Studio "record replay"
 - Selenium, Playwright, Cypress and Puppeteer for web GUIs.
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 ### Acceptance Testing
 > [!note] Acceptance Testing
 > **(User) Acceptance Testing** are tests performed to ensure that the system *meets the user requirements*.
@@ -160,6 +170,11 @@ Getting some employees to use email software that the company has created on a d
 > [!fail] Disadvantages of Scripted Testing
 > - Scripted Testing can be **costly to set up** and **take longer** than exploratory testing to reach certain bugs.
 > - Certain things that the tester **does not think of** will **not** get tested (worry that test cases omitted turned out to be bugging)
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 #### Exploratory Testing
 > [!note] Exploratory Testing
 > **Exploratory Testing** involves devising test cases on-the-fly, creating new test cases based on the results of past test cases.
@@ -399,6 +414,11 @@ Coverage analysis can help to **improve the quality of testing/test cases** (i.e
 > Able to export coverage reports.
 > - colours to indicate lines that have good or poor test coverage.
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 ### Test-Driven Development
 > [!note] Test-Driven Development
 > **Test-Driven Development** advocates writing tests before writing the SUT, while evolving functionalities and tests in small increments.
