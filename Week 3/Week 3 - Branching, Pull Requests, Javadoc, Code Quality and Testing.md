@@ -17,7 +17,7 @@
 > The latest commit that a **branch ref** points to is the **tip** of the branch.
 > - i.e. `c` is the tip of `main`, `f1` is the tip of `fix1` and `e2` is the tip of `fix2`
 > 
-> ![branch-ref-example|170](../assets/branch-ref-example.png)
+> ![branch-ref-example|160](../assets/branch-ref-example.png)
 
 > [!example] Properties of branches
 > 1. All commits **reachable from the branch ref** are considered to be **part of the branch**.
@@ -1053,7 +1053,7 @@ There are two levels of access control as follows.
 - **`protected`**: member is visible within its own package, and to subclasses in other packages
 - **`private`**: member is visible only within its own class
 
-![access-modifiers-summary|250](../assets/access-modifiers-summary.png)
+![access-modifiers-summary|300](../assets/access-modifiers-summary.png)
 
 > [!warning] Remark: access modifier implications
 > 1. When we use classes from *another source* (i.e. classes in the Java platform), access levels determine **which members of those classes** we **can use** in our classes.
@@ -1122,7 +1122,7 @@ Required because delaying testing until the full product is complete:
 
 > [!warning] Remark: importance of early testing
 > The earlier a bug is found, the easier and cheaper it is to fix. And so early testing of software should be done by developers themselves.
-> 	![importance-early-testing|250](../assets/importance-early-testing.png)
+> 	![importance-early-testing|300](../assets/importance-early-testing.png)
 > 
 > When a bug is found during deployment, the line of code is logged and traced back to the developer who wrote the code.
 
@@ -1292,16 +1292,16 @@ public class IntPairTest {
 ##### Guidelines when writing tests
 - each test method is marked with a `@Test` annotation
 
-- Tests use JUnit's `assertEquals(expected, actual)` to compare the expected vs actual output. If they don't match, then the test will fail.
+- Tests use JUnit's **`assertEquals(expected, actual)`** to compare the ***expected vs actual output***. If they don't match, then the test will fail.
 	- can use other methods like `assertNull()`, `assertNotNull()`, `assertTrue()` and `assertFalse()`
 
 - Need to follow the coding standards when naming tests, i.e. `<featureUnderTest>_<testScenario>_<expectedBehavior>()`
 
 - there are several ways to verify code throws correct exception $\implies$ i.e. use `catch` block to verify exception message
 ##### What to test for?
-We want to catch bugs in the code
-- test using inputs that can trigger a potentially buggy path in the code.
-- write tests that will fail if a new developer introduces a new bug.
+We want to catch bugs in the code.
+- test using inputs that can **trigger a potentially buggy path** in the code.
+- write tests that will **fail** if a new developer introduces a new bug (i.e. regression testing).
 
 $$
 \begin{align}
@@ -1318,7 +1318,7 @@ $$
 > [!note] Stubs
 > A **stub** (*is a type of test double that*) has the same interface as the component it replaces but it has a implementation so *simple that is unlikely to have bugs*.
 > 
-> The stub mimics the responses of the component for a limited set of predefined inputs (and not respond to others), which are  hard-coded in the stub rather than computed or retrieved from elsewhere.
+> The *stub* **mimics** the responses of the component for a limited set of predefined inputs (and not respond to others), which are  hard-coded in the stub rather than computed or retrieved from elsewhere.
 
 **Stub Example**
 - `DatabaseStorage` is an *impure unit test* since it has side effects, i.e. can have exceptions and is not testing a class in isolation from its dependencies
