@@ -19,6 +19,11 @@
 > 
 > ![branch-ref-example|160](../assets/branch-ref-example.png)
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of branches
 > 1. All commits **reachable from the branch ref** are considered to be **part of the branch**.
 > 	- reachability depends on *each commits parent link* or the **parent pointer** (i.e. `c`, `b`, and `a` are on `main` and `f1`, `e1`, `d1`, `c`, `b`, and `a` are on `fix1`
@@ -48,11 +53,6 @@ When switching branches, Git updates the staging area and working directory to m
 | **4. Add new branch**           | ![T6L1-Step4\|400](../assets/T6L1-Step4.png) | Git **adds a branch ref** pointing to a commit (default to tip of current branch, unless specified otherwise).<br>- adds `fix1` branch ref<br>- `fix1` points to the same commit as `main` (i.e. commit `c`)<br>- can use `git branch` or `git switch` depending on our use case.                     |
 | **5. Switched to new branch**   | ![T6L1-Step5\|400](../assets/T6L1-Step5.png) | We need to make the new branch active by switching to it, so that `HEAD` points to the new branch ref (i.e. `fix1`).<br>- `fix1` is now active after the switch                                                                                                                                       |
 | **6. New commit on new branch** | ![T6L1-Step6\|400](../assets/T6L1-Step6.png) | When we add new commit `d1` to `fix1` branch, the `fix1`ref is moved and along with it, since `HEAD` points to `fix1`, it moves along as well.<br><br>`main` branch ref remains as it was.                                                                                                            |
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 #### Adding and switching
 **Option 1: `branch` $+$ `checkout`**
 > Add a branch (*step 4*) using:
@@ -83,6 +83,11 @@ $$
 > git switch <new-branch-name>
 > ```
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 **Option 4: `switch` create**
 > We can do the add a branch and switch to it in one combined step.
 > - valid only if branch not yet exists
@@ -112,11 +117,6 @@ git branch -a
 > - We can start branches from the current or earlier commits.
 > - Before creating a branch, one should ensure that he is at the correct commit where **the branch should start from**.
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 #### Adding and switching from an older commit
 To create and switch to a new branch with a given start point, we can run the command
 ```bash
@@ -131,6 +131,11 @@ git switch -c <new-branch-name> <start-point>
 > - i.e. `main` is the *destination branch* and `fix1` is the *source branch*.
 >   
 >   ![merging-src-dest-branches|220](../assets/merging-src-dest-branches.png)
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 #### Steps for normal merge
 1. Git compares how two branches have diverged since their **merge base**, i.e. *most recent common ancestor* commit.
 	- commit `c` is the merge base in this case.
@@ -149,11 +154,6 @@ git switch -c <new-branch-name> <start-point>
 > The **second parent** is the parent commit on the **source branch.**
 > - i.e. `e1` on `fix1` is the second parent of merge commit `f`
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 > [!warning] Remark: Merging is directional
 > Merging `fix1` (src) into `main` (dest) is not the same as merging `main` (src) into `fix1` (dest)
 > 
@@ -187,11 +187,6 @@ This compares the two branches' states immediately before the merge: `HEAD^1` is
 >   
 > ![fast-fwd-merge|630](../assets/fast-fwd-merge.png)
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 > [!fail] Disadvantage of fast-forward
 >  Revision graph **does not show** when the source branch was merged into the destination (or current) branch as there was no merge commit made.
 >  - makes revision history *harder* to understand.
@@ -211,6 +206,11 @@ git merge --no-ff <src-branch-name>
 >   
 > ![squash-merge|500](../assets/squash-merge.png)
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 **Squash merge command**
 - use the `--squash` switch.
 - the merge is to be done before the commit (i.e. creating the squash commit).
@@ -273,11 +273,6 @@ We can use Git to show how two lines of development differ, through the followin
 > git commit -am "<Some commit message>"
 > ```
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 ### T6L4: Renaming Branches
 We can easily rename local branches to fix a mistake in the branch's name.
 - renaming a branch changes the branch reference (i.e. the name used to uniquely identify branches and point to the branch tip)
@@ -306,6 +301,11 @@ Common branch naming convention is to prefix branch names with `<category>/`, i.
 > [!warning] Remark
 > Deleting branches only remove the branch tracking pointer, all the commits are still there.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!tip] Deleted Branch consequences
 > Impact of the loss of branch ref depends on whether the branch has been merged.
 > - ***merged:*** commits of branch remain in history and only the branch ref is lost.
@@ -314,11 +314,6 @@ Common branch naming convention is to prefix branch names with `<category>/`, i.
 > - ***unmerged:*** loss of the branch ref can render some commits unreachable (still recoverable or reachable if commit ID is known)
 > 	- if commit SHA is known, still can recover for some period
 > 	- commits that are lost are at risk of being lost eventually
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 #### Unreachable commits
 ![deleting-branches|550](../assets/deleting-branches.png)
 
@@ -347,6 +342,11 @@ To show changes of unreachable commits, use:
 git show <SHA-value>
 ```
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 ### T6L6: Working on multiple branches with Worktrees*
 #### Motivation and Use cases
  - switching between branches can alter the working directory, so there is a need for worktrees.
@@ -360,11 +360,6 @@ Instead of using worktrees, we can clone the repo separately and get AI and ones
 > **Git Worktree** allows one to *create additional working directories* (i.e. have multiple of such working directories) in the same local repository.
 > 
 > Worktrees are lightweight and share the same underlying repo data, which makes it easy to bring changes from one worktree to another.
-$$
-\begin{align}
-\\
-\end{align}
-$$
 #### Differences in terminology
 Working directory is a folder on local machine containing local repo files. 
 - it is a filesystem idea
@@ -393,6 +388,11 @@ Local repos start with one worktree checked out in a single working directory.
 Git generally allows a branch to be checked out in only one worktree at a time to prevent independent worktrees from moving the same branch ref.
 
 We cannot switch back to a branch on another worktree.
+$$
+\begin{align}
+\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Adding and remove worktrees
 ###### Adding
 - by default, the current `HEAD` ref is the start of the new worktree
@@ -411,11 +411,6 @@ To display all current worktrees attached to the repo:
 git worktree list
 ```
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\
-\end{align}
-$$
 ###### Deleting
 - By default, Git refuses to remove worktrees with uncommitted changes, so we can **add the `--force` option** to **remove worktrees with uncommitted changes**.
 - remove command deletes the folder where the worktree is situated, but **does not delete the branch**
@@ -446,7 +441,7 @@ git merge main
 ```
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\
 \end{align}
 $$
 ### T7L2: Rebasing to Sync Branches
@@ -494,7 +489,7 @@ gloga
 
 $$
 \begin{align}
-\\
+\\\\\\\\
 \end{align}
 $$
 ### T7L3: Copying specific commits
@@ -533,7 +528,7 @@ git push <remote-name> -u <branch-name>
 > Branches in a repo can be replicated with the local repo and maintained in sync with each other.
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 #### Use case 1: working with branches already existed in remote repo when we cloned it
@@ -729,7 +724,12 @@ $$
 > [!note] Integration
 > **Integration** is combining parts of a software product to form a whole one.
 > - one of the most troublesome tasks and rarely goes smoothly.
-> 
+
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 > [!note] Build automation tools
 > **Build automation tools** are used to automate steps of the build process, usually by the means of build scripts.
 > - serves as an aid since building a product from source can be a complex multistep process
@@ -770,6 +770,11 @@ Gradle is a **build automation tool** used to automate build processes and a **d
 ##### `build.gradle`
 - JUnit Jupiter engine is required to run JUnit tests.
 - adding new dependencies with  `Alt+Insert` or use code completion (need to be reloaded to apply changes)
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ##### Gradle Source Sets
 - are where sources live (i.e. Java has one called source main Java)
 ##### Gradle wrapper
@@ -777,11 +782,6 @@ Gradle is a **build automation tool** used to automate build processes and a **d
 - consists of `gradle/`,`gradlew` and `gradlew.bat`
 - `settings.gradle` state which modules make up the Gradle project
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 ## 3.4 JavaDoc, file I/O, packages and JARs
 ### 3.4a,b JavaDoc
 > [!note] JavaDoc
@@ -835,7 +835,7 @@ public double computeLocation(double x, double y, int zone)
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\
 \end{align}
 $$
 **Example 3: Minimal JavaDoc comment for classes**
@@ -1059,11 +1059,6 @@ There are two levels of access control as follows.
 > 1. When we use classes from *another source* (i.e. classes in the Java platform), access levels determine **which members of those classes** we **can use** in our classes.
 > 2. When writing a class, we need to decide what access level every member variable and method should have.
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 ### 3.4f Using JAR files
 Java applications are typically delivered as Java Archive (JAR) files, which contain classes and other resources (i.e. icons, media files etc.).
 - executable JAR files can be launched with:
@@ -1141,7 +1136,7 @@ Required because delaying testing until the full product is complete:
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ## 3.7 Unit Testing
@@ -1180,11 +1175,6 @@ public class PayrollTest {
 }
 ```
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 ### 3.7b,c Test Automation Tools
 JUnit is a tool created for the automated testing of Java programs.
 - use the **`@Test` annotation** to mark the function as a test case
@@ -1208,6 +1198,11 @@ JUnit is a tool created for the automated testing of Java programs.
 ```
 
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 > [!note] Unit Testing
 > **Unit testing** involves testing individual units like *classes, methods and subsystems* to ensure each piece works correctly.
 > - for OOP code, common to write one or more unit tests for *each `public` method* of a class.
@@ -1246,7 +1241,7 @@ class FooTest {
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ### 3.7d JUnit Basic 
@@ -1303,11 +1298,6 @@ We want to catch bugs in the code.
 - test using inputs that can **trigger a potentially buggy path** in the code.
 - write tests that will **fail** if a new developer introduces a new bug (i.e. regression testing).
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 ### 3.7e Stubs
 > [!tip] Motivation for Stubs
 > A proper unit test requires the unit to be tested in isolation such that bugs in dependencies cannot influence the test.

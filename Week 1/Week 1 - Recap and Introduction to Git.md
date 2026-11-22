@@ -24,6 +24,11 @@ Programming languages can *support more than one paradigm*, such as (a combinati
 > - state comes in the form of data
 > - behaviour (i.e. *the ability to do things*) comes in the form of operations on said data
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of Objects
 >1. OOP views the world as a network of interacting objects.
 ><br>
@@ -63,6 +68,11 @@ Encapsulation has the connotation of **containing something**, *does not* have t
 |`Main`|an object to represent you (i.e., the one who manages the whole operation)|
 `Person` class with objects `Alice`, `Beth`, `Charlie` and `Daisy`.
 - have the same properties (i.e. `name`, `dateOfBirth`) and behaviour (i.e. `getAge(date)`,`getName()`).
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 ### 1.1f Defining Classes
 > [!example] Properties of Classes
 > 1. Defining a class introduces a *new object type*
@@ -112,6 +122,11 @@ public Time(int h, int m, int s) {
 
 Time justBeforeMidnight = new Time(11, 59, 59);
 ```
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 #### `this` keyword
 > [!note] `this`
 > `this` is a **reference variable** in Java referring to the *current object*. `this` can be used the same way that we use the name of an object (i.e. passed as an argument to other methods).
@@ -156,6 +171,11 @@ Usage:
 Time t = new Time(0, 2, 5);
 System.out.println(t.secondsSinceMidnight() + " seconds since midnight!");
 ```
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ##### Exercise: Defining the `Circle` Class
 ```java
 public class Circle {
@@ -215,6 +235,11 @@ public void setSecond(int second) {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ##### Exercise: accessors for `Circle`
 - attributes cannot be `final` because need to be able to set their value
 ```java
@@ -263,6 +288,11 @@ public class Circle {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### 1.1h,i Class-level Members
 All objects of a class have the same attribute (types), but each object has it own value for the attributes.
 - i.e. each `Person`'s `name` attribute of type `String`, but the actual value differs.
@@ -309,6 +339,11 @@ Variables common to all objects are accomplished by using the `static` modifier.
 - `static`: no need to instantiate class
 - `final`: immutable object (i.e. value cannot be changed)
 
+$$
+\begin{align}
+\\\\\\\\
+\end{align}
+$$
 > [!example] Example: `System.out.println()`
 > - `out` is a class-level public attribute of the `System` class.
 > - `println` is an instance level method of the `out` object.
@@ -404,6 +439,11 @@ public class Main {
 - Other names for Base class: _Parent_ class, _Superclass_
 - Other names for Derived class: _Child_ class, _Subclass_, _Extended_ class
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!example] Properties of inheritance
 > 1. Superclasses are *more general* than subclasses $\iff$ subclasses are more specialized than superclasses. 
 >   <br>
@@ -441,6 +481,11 @@ If we have two methods `calculate(String): void` and `calculate(int): void`, the
 > [!warning] Remark
 > Overloaded methods can have the same or different return types. What matters is the **parameter list** instead.
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 ### 1.2c Overriding
 > [!note] Overriding
 > **Method Overriding** occurs when a subclass changes the behaviour of the parent class by re-implementing the parent's methods. Overridden methods have the *same name*, *same type signature* and the *same* (or a subtype of the original) *return type*.
@@ -492,6 +537,11 @@ public class Bicycle {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 **MountainBike Class**
 - inherits all fields and methods from `Bicycle`, besides the constructor.
 - adds the field `seatHeight` and the method `setHeight()`
@@ -538,15 +588,15 @@ public MountainBike(int startSpeed, int startGear, int startHeight) {
 > **Access level modifiers** determine whether other classes can use a particular field or invoke a particular method for a given class.
 
 The access control levels below assume that classes are **not placed in different packages**.
-1. At class level $\textemdash$
-	- `public`: class is visible to *all other classes*
-	- no modifier $\implies$ treat as `public` access
+1. At **class level** $\textemdash$
+	- **`public`**: class is visible to *all other classes*
+	- no modifier: package-private access
 
-2. At member level $\textemdash$
-	- `public`: class is visible to *all other classes*
-	- `protected`: "same as public"
-	- no modifier $\implies$ treat as `public` access
-	- `private`: member is not visible to other classes, access restricted to class in which it is declared.
+2. At **member** level $\textemdash$
+	- **`public`**: class is visible to *all other classes*
+	- **`protected`**: visible within its own package *and* to **subclasses in other packages** (not to unrelated classes)
+	- no modifier: package-private access.
+	- **`private`**: member is not visible to other classes, access restricted to class in which it is declared.
 #### Exercise: inherit the `Task` class
 ```mermaid
 classDiagram
@@ -567,7 +617,6 @@ public class Task {
 	}
 }
 
-
 public class Todo extends Task {
 	private boolean isDone = false;
 
@@ -582,8 +631,7 @@ public class Todo extends Task {
 	public void setDone(boolean newVal) {
 		isDone = newVal;
 	}
-},
-
+}
 
 public class Deadline extends Todo {
 	private String by;
@@ -603,6 +651,11 @@ public class Deadline extends Todo {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 ## Object-Oriented Programming: Polymorphism
 ### 1.3a,b Polymorphism Intro & Implementations
 > [!note] Polymorphism
@@ -621,8 +674,8 @@ public class Deadline extends Todo {
 > - `dog.speak()` $\rightarrow$ `Woof`
 > - `cat.speak()` $\rightarrow$ `Meow`
 
-Java is strongly typed so code only works with object types that it targets. The strong typing can lead to unwanted verbosity of creating similar code to so similar things for different object types.
-- solution is to write a superclass that works with all the subclass objects (i.e. use `Animal` array and iterate over it).
+Java is **strongly typed** so code only works with object types that it targets. The strong typing can lead to *unwanted verbosity* of creating similar code to so similar things for different object types.
+- solution is to write a **superclass** that works with all the subclass objects (i.e. use `Animal` array and iterate over it).
 ```java
 public class PetShelter {
 	// instead of having seperate arrays for Cats and Dogs
@@ -641,7 +694,12 @@ public class PetShelter {
 ```
 
 > [!success] Advantages of Polymorphism
-> Code is shorter, simpler and more flexible (i.e. accommodate multiple `Animal` types).
+> Code is **shorter**, **simpler** and **more flexible** (i.e. accommodate multiple `Animal` types).
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Exercise: print shape area
 Modifications made to `Main` include:
 - addition of `addShape()` and `printAreas()` methods
@@ -685,7 +743,7 @@ public class Main {
 > - i.e. `Animal` exists as an abstract generalization of subclasses `Cat`, `Dog` etc.
 
 > [!note] Abstract Method
-> An abstract method is a method signature ***without*** a method implementation.
+> An **abstract method** is a method signature ***without*** a method implementation.
 > - ⚠️defined with the keyword `abstract`
 > - i.e. `move()` method of `Animal` is likely to be abstract as $\not\exists$ a common movement type for all animals.
 
@@ -696,8 +754,13 @@ public class Main {
 >    
 > $\therefore$ class w defined abstract methods $\implies$ *abstract class*
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 > [!example] Properties of abstract classes
-> 1. Declared with the keyword `abstract`.
+> 1. Declared with the **keyword `abstract`**.
 > <br>
 > 2. Can be used as reference types, but cannot be instantiated.
 > 	```java
@@ -716,7 +779,7 @@ public class Main {
 > 4. When an abstract class is subclassed, the subclass **should provide implementations** for all `abstract` methods in said superclass, otherwise it must also be declared as `abstract`, per below.
 > 	```
 >	┌──────────────────────────────┐
->	│         <<abstract>>         │
+>	│          {abstract}          │
 >	│            Animal            │
 >	├──────────────────────────────┤
 >	│ - name : String              │
@@ -729,10 +792,8 @@ public class Main {
 > 	               │
 > 	               │
 >	┌──────────────┴───────────────┐
->	│         <<abstract>>         │
+>	│          {abstract}          │
 >	│            Feline            │
->	├──────────────────────────────┤
->	│                              │
 >	├──────────────────────────────┤
 >	│ + Feline(name : String)      │
 >	└──────────────▲───────────────┘
@@ -740,8 +801,6 @@ public class Main {
 > 	               │
 >	┌──────────────┴───────────────┐
 >	│         DomesticCat          │
->	├──────────────────────────────┤
->	│                              │
 >	├──────────────────────────────┤
 >	│ + DomesticCat(name : String) │
 >	│ + speak() : String           │
@@ -759,6 +818,11 @@ public abstract class Shape {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
  >[!warning] Remarks
  > - Concrete classes **cannot** contain even one single abstract method.
  > <br>
@@ -797,7 +861,8 @@ public abstract class Shape {
 > <br>
 > 3. Method signatures have **no braces, no method body** and are **semicolon-terminated**.
 > <br>
-> 4. Cannot be instantiated, only implemented by classes. Use the **`implements` keyword** to specify that a class implements said interface.
+> 4. Interfaces <i><u>cannot be instantiated directly</u></i>. They can be **implemented by classes** using `implements`, or **extended by other interfaces** using `extends`.
+>    
 > 	```java
 > 	public interface DrivableVehicle {
 > 	   void turn(Direction direction);
@@ -817,22 +882,23 @@ public abstract class Shape {
 >	}
 > 	```
 > 	<br>
-> 5. Interfaces can be used as a type as well
+> 1. Interfaces can be **used as a type** as well (refer to the earlier example).
 > 	```java
-> 	DrivableVehicle = new CarModelX();
+> 	DrivableVehicle dv = new CarModelX();
 > 	```
 > <br>
-> 6. Interfaces can inherit from other interfaces, forming a chain (similar to chain of inheritance).
+> 2. Interfaces can **inherit from other interfaces**, forming a chain (similar to chain of inheritance).
 > <br>
-> 7. Java allows for multiple inheritance (i.e. a single class can inherit from multiple interfaces).
-> 	- solid line with triangle: inheritance (`extends`)
-> 	- dashed line with triangle: interface implementation (`implements`)
+> 3. Java allows **multiple inheritance of interfaces**: a single **interface can extend multiple interfaces**. A single **class can also implement multiple interfaces**.
+> 	- ==🟠solid line with hollow triangle==: *inheritance of interfaces* (`extends`)
+> 	- ==🟠dashed line with hollow triangle==: *interface implementation by classes* (`implements`)
+> 	  
 > 	![multiple-interface-implementation|420](../assets/multiple-interface-implementation.png)
 > 	- `Staff` inherits from both `TaxPayer` and `Citizen` classes
 > 	- `TA` implements methods from both `Student` and `Staff` interfaces (also `TaxPayer` and `Staff`)
 > 	- `TA` is a `Staff`, `TaxPayer`, `Citizen` and `Student`
 > <br>
-> 8. Interfaces can contain constants and static methods.
+> 4. Interfaces can contain **constants** and **static methods**.
 > 	```java
 >	public interface DrivableVehicle {
 > 	   int MAX_SPEED = 150;
@@ -846,8 +912,13 @@ public abstract class Shape {
 >	}
 >	```
 >	<br>
->1. [Optional] Interfaces can contain default method implementations and nested types
+>1. Interfaces can contain **default methods**, **private helper methods**, and **nested types**.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Exercise: print `Printable` items
 **Interface `Printable`**
 ```java
@@ -877,7 +948,7 @@ Every instance of a subclass is an instance of a superclass, but **not vice-vers
 > **Substitutability** is the ability to substitute a child class object wherever a parent class object is expected.
 
 > [!example] Properties of Substitutability
-> ![Staff-hierarchy|160](../assets/Staff-hierarchy.png)
+> ![Staff-hierarchy|180](../assets/Staff-hierarchy.png)
 > Can substitute an `Staff` for either an `AdminStaff` or an `AcademicStaff`, since `AdminStaff` **is-a** `Staff`.
 > ```java
 > Staff stf = new AcademicStaff();
@@ -889,6 +960,11 @@ Every instance of a subclass is an instance of a superclass, but **not vice-vers
 > [!note] Dynamic Binding
 > **Dynamic Binding** (a.k.a. late binding) is the mechanism in which the method calls code which is resolved at runtime and not during compile time.
 > - overridden methods (*same signature across superclass/subclass*) use the object's actual type at runtime to determine the appropriate method implementation to run.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ##### Example
 Referring to the earlier example in [[#1.3g Substitutability]], we can have a method`adjustSalary(int)`, taking in the salary list of all staffs (i.e. not found in `Staff` or any of its subclasses).
 ```java
@@ -920,11 +996,11 @@ Polymorphism is achieved by substitutability, operation overriding and dynamic b
 
 > [!tip] Collections Framework
 > The collections framework is a unified architecture for representing and manipulating collections, consisting of:
-> - **Interfaces:** ADTs that represent collections and allow them to be manipulated independently of the details of their representation.
+> - ==🟠**Interfaces:**== ADTs that represent collections and allow them to be manipulated independently of the details of their representation.
 > 	- i.e. Use `List<E>` interface to manipulate list-like collections, e.g. `ArrayList<E>`, `LinkedList<E>`
-> - **Implementations:** concrete implementations of collection interfaces; reusable data structures
+> - ==🟠**Implementations:**== concrete implementations of collection interfaces; reusable data structures
 > 	- i.e. `ArrayList<E> implements List<E>` and `HashMap<K,V> implements Map<K,V>`
-> - **Algorithms:** methods to perform computations like searching on sorting on objects implementing collection interfaces.
+> - ==🟠**Algorithms:**== methods to perform computations like searching on sorting on objects implementing collection interfaces.
 > 	- algorithms are polymorphic (same method for manipulating different implementations of collection interface)
 > 	- i.e. `sort(List<E>)` can sort a collection that implements `List<E>` interface.
 
@@ -953,6 +1029,11 @@ Example of collections framework: C++ Standard Template Library (STL).
 - `remove(E)`: remove specified element
 - `size()`, `indexOf(E)`
 - `get(int pos)`: retrieve element at specified position
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ##### Exercise: Numbers list
 ```java
 import java.util.ArrayList;
@@ -1006,6 +1087,11 @@ public class Main {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ### 1.4c `HashMap<K,V>` class
 - implementation of `Map` interface, can store collections of key-value pairs
 ##### Exercise: Weekly roster
@@ -1119,6 +1205,11 @@ public void writeList() {
 }
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 - `finally` used for clean up, regardless of the presence of the exception (i.e. will run for all three cases)
 ```java
 public void writeList() {
@@ -1162,6 +1253,11 @@ if (size == 0) {
 >- have a method specifying the ability to throw the exception; the method must provide a `throws` clause that lists the exception.
 >
 >Unchecked exceptions (i.e. Errors and Runtime Exceptions) **not subject** to *catch and specify requirement*.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ##### Example: Callee-Caller exception throwing
 **Callee**
 ```java
@@ -1217,16 +1313,20 @@ public class Main {
     }
 }
 ```
-
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ## Software Engineering: An Introduction
 ### 1.6 SWE
 > [!note] Software Engineering
 > **SWE** is the application of a systemic, disciplined and quantifiable approach to the development, operation and maintenance of software.
 
 SWE turns human needs into *dependable software* while dealing with real-world limitations.
-- limitations include scarce resources like time, money, manpower and incomplete information.
+- limitations include **scarce resources** like time, money, manpower and incomplete information.
 - SWE includes programming, what to build, testing/verification and relevance as requirements change.
-- joys of participating in SWE draw people $\textemdash$ building products that help people, solving problems that feel like puzzles and turning ideas into working software without high overheads.
+- joys of participating in SWE processes draw people $\textemdash$ building products that help people, solving problems that feel like puzzles and turning ideas into working software without high overheads.
 
 > [!tip] Software Crisis
 > Software had become larger and grew in importance in the late 1960s. Projects were late, costly, failed after released (unreliable) or were not finished.
@@ -1248,16 +1348,23 @@ Generating code faster doesn't automatically produce better software $\implies$ 
 AI amplifies both strengths and weaknesses of the engineering process around SWE.
 - clear goals, good tests, effective reviews and fast feedback to AI models.
 - humans still need to decide what to build and come up with metrics to measure if it has been built well.
-
-**Future**
+##### Future
 > [!note] AI-native Software Engineering
-> **AI-native Software Engineering** involves designing the workflows for ongoing collaboration between humans and AI.
-> - AI works inside processes directed by humans
+> **AI-native Software Engineering** involves designing the workflows for collaboration between humans and AI.
 >   
+
+> [!note] AI-assisted Software Engineering
+> **AI-assisted Software Engineering** involves humans directing processes that the AI works in.
+
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
+> [!note] Agentic Software Engineering
 > **Agentic Software Engineering** involves humans providing the AI tasks with several steps.
-> - Humans need to record goals, constraints, designs and acceptance criteria in forms where agents can use.
-> - Humans set goals, make difficult decisions and decide suitability for deployment.
-> 	- designing food benchmarks for AI is similar to designing the software itself (requires gathering requirements, design, testing and validation etc.).
+> - Humans need to record *goals*, *constraints*, *designs* and *acceptance criteria* in forms where agents can use.
+> - Humans set goals, make difficult decisions and decide when it is safe to deploy the systems.
 
 ##### Tips
 - understand the work at hand before directing, evaluating or fixing it
@@ -1267,11 +1374,11 @@ AI amplifies both strengths and weaknesses of the engineering process around SWE
 
 ### T1L1: Intro to Revision Control
 > [!note] Revision Control
-> Revision Control is the process of managing versions of artifacts (i.e. source files, build scripts, logs and configs etc.) as they evolving, tracking the versions of a project's files.
+> **Revision Control** is the process of managing versions of artifacts (i.e. source files, build scripts, logs and configs etc.) as they evolving, tracking the versions of a project's files.
 > - doing this automatically saves time and is not error-prone unlike doing it manually.
 
 > [!note] Revision Control Software (RCS)
-> Revision Control Software (RCS) automates revision control. RCS tools can handle large teams working together on projects with thousands of files.
+> **Revision Control Software (RCS)** automates revision control. RCS tools can handle large teams working together on projects with *thousands of files*.
 > - a.k.a. version control software, source control management
 
 > [!tip] Revision versus Version
@@ -1297,6 +1404,11 @@ We can use Git to manage revision history of a specific folder $\textemdash$ pro
 > To put a folder under Git's control, *initialize a repository* in the folder.
 > - we can create different repos in different folders $\implies$ enables revision-control of clusters of files independently
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ##### Repo Initialization
 ```bash
 git init .
@@ -1336,17 +1448,23 @@ By default, git treats new files added to the working directory as *untracked* (
 
 ![staging-area|500](../assets/staging-area.png)
 
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
 #### Modifying a staged file
 We just need to modify the staged file and then add the new version to the staging area again for it to be included in the next snapshot.
 - i.e. `M` flag in VSCode badge
+
 ![modifying-staged-file|500](../assets/modifying-staged-file.png)
 
 > [!example] Properties of Staging
-> 1. Staging applies regardless if whether a file is currently being tracked.
+> 1. Staging applies **regardless** if whether a file is currently being *tracked*.
 > 	- staging an untracked file $\textemdash$ file will be tracked $+$ file will be included in next commit. Copy of file is now created in staging area.
 > 	- staging an already tracked file $\textemdash$ marks current changes for inclusion is next commit. Current version of file in staging area is overridden with one from the working directory.
-> 2. Git support for fine-grained selective staging (covered later) $\textemdash$ staging only specific changes in a file.
-> 3. Git does not tracked empty folders, only folders with tracked files.
+> 2. Git support for fine-grained selective staging (covered later) $\textemdash$ staging only **specific changes in a file**.
+> 3. Git *does not track empty folders*, only folders with files.
 
 > [!tip] Change staging tips
 > `pathspecs` are patterns that tell Git about the files and directories to operate on.
@@ -1371,6 +1489,11 @@ We just need to modify the staged file and then add the new version to the stagi
 > [!note] Commit
 > Saving a snapshot of a repo is known as **committing** and the saved snapshot is called a **commit**.
 > - commits are constructed based on staging area
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### Staging area
 The **index / staging area** is a complete record of the exact version of every tracked file that would be written into the next commit.
 - ⚠️ it is not a record of staged changes (or delta captured)
@@ -1389,35 +1512,38 @@ Staging area is only empty of changes after a commit. Still contains record of *
 > 1. **working directory** (a.k.a. ***working tree***) which is the local folder containing the repo files or the workspace for editing files.
 > 2. **staging area** (a.k.a. **index**) which contains a copy of the exact versions of all tracked files (modified $+$ unmodified) that will be written into next commit. Resides within `.git` folder.
 > 3. **committed history** which stores commits and other metadata related to revision history. Also resides within `.git`
-> ![repository|100](../assets/repository.png)
+> ![repository|160](../assets/repository.png)
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Git Operations
-Mostly are for transferring information from one internal zone to another.
-- staging: copy current version from working directory to staging area.
-- committing: save staged versions of all tracked files in staging area to commit history.
-	![git-operations|500](../assets/git-operations.png)
-##### File States in Git
-Files can have one of three states in Git:
-- **committed** $\textemdash$ The current version of the file has been added to a commit, and Git has stored it in committed history
-- **staged** $\textemdash$ The file has been marked for inclusion in the next commit, but hasn't been committed yet (and Git hasn't stored it yet). 
-- **modified** $\textemdash$ The file has been modified since the last commit, but *isn't staged yet*.
+Mostly are for transferring information from *one internal zone to another*.
+- **staging**: copy current version from working directory $\to$ staging area.
+- **committing**: save staged versions of all tracked files in staging area $\to$ committed history.
 
+	![git-operations|600](../assets/git-operations.png)
+##### File States in Git
+Files can have either one of three states in Git:
+- **==🟠committed==** $\textemdash$ The current version of the file has been added to a commit, and Git has stored it in committed history
+- **==🟠staged==** $\textemdash$ The file has been marked for inclusion in the next commit, but hasn't been committed yet (and Git hasn't stored it yet). 
+- **==🟠modified==** $\textemdash$ The file has been modified since the last commit, but *isn't staged yet*.
 #### Staging File Deletions
-We need to stage deletions explicitly since Git doesn't automatically assume deletions are wanted in the next commit. This can be done in two ways.
+Need to stage deletions **explicitly** since Git doesn't automatically assume deletions are wanted in the next commit, which is done using either:
 1. Delete file $+$ stage deletion $\textemdash$ use of `git rm <pathspec>`
 ```bash
-git rm data/list.txt plan.txt
+git rm data/list.txt plan.txt    # removing multiple files
 ```
 
 2. Remove manually, then run `stage` or its synonym `add`
 ```bash
-git stage data/list.txt # same as: git add data/list.txt
+git stage data/list.txt          # same as: git add data/list.txt
 ```
 #### Unstaging Changes
-Unstaging a change **removes it from staging area**, but **changes in working directory's** file(s) are **kept**.
-- useful when we actually want to stage file for subsequent / later commits after the next one.
-
+Unstaging a change **removes it from staging area**, but **changes in working directory's** file(s) are **kept**. This is useful when we actually want to stage files for *subsequent commits after the next one*.
 1. When there are already commits present.
-	- "modern way" of unstaging files because it is more intuitive
+	- "modern way" of **unstaging files** because it is more **intuitive**
 	- fails with `fatal: could not resolve HEAD` if $\not\exists$ commits
 ```bash
 git restore --staged data/list.txt plan.txt
@@ -1428,54 +1554,48 @@ git restore --staged data/list.txt plan.txt
 ```bash
 git reset plan.txt
 ```
-
 #### `restore` command
 Can accept multiple files or paths as inputs (i.e. `pathspec`).
 ```bash
 git restore --staged .  # unstages all changes in cwd and subdirectories
 ```
 
-To unstage file deletions staged using `git rm`, we can use `git restore --staged <pathspec>`.
+To unstage file deletions staged using `git rm`, we can use `git restore --staged <pathspec>`. 
 
-To rid all staged and unstaged changes to *tracked files*, we can add `--worktree` to the command.
+Meanwhile, To rid all staged and unstaged changes to ***tracked files***, we can add `--worktree` to the command.
 ```bash
 git restore --staged --worktree . # nuke all changes in current folder and subfolders
 ```
-
 #### Related detours
 - able to amend most recent commit, like fixing a typo in a commit message or excluding an unwanted change from commit.
-- able to reset (get rid of ) uncommitted changes so that we can have a fresh start for new commit
-- able to undo or delete the last few commits as well
-
+- able to reset (get rid of) uncommitted changes so that we can have a *fresh start* for new commit.
 ### T1L6: Examining Revision History
 Git commits form a timeline of snapshots of the tracked files in the staging area.
 - each commits links to $\ge 1$ previous / parent commit (except the initial one). Some commits can have multiple parent commits.
 
 > [!note] Branch
 > A named timeline of commits is called a **branch**.
-> - default to the name `master`, but now `main`.
-
+> - defaults to the name `master`, but now `main`.
 #### Git data model
 The Git data model consists of **objects** and **refs** (references).
 
 > [!note] Revision Graph
-> A Git commit graph (a.k.a. ***revision graph***) is a visualization of a repo's revision history, consisting of one or more branches.
+> A Git commit graph (a.k.a. ***revision graph***) is a visualization of a repo's revision history, consisting of *one or more branches*.
 > - edges in the revision graph represent the links between a commits and its parent(s). We can have both arrows or lines showing how each commit points to its parent.
 
 <b><u>Object types</u></b>
-- **commits** $\textemdash$ nodes in the revision graph, a snapshot of the repo's state
-- **blob** (binary large object) $\textemdash$ stores file contents
-- **tree** $\textemdash$ represents a directory and records hierarchy of contents by referencing other blobs and trees
-- (annotated) **tag** $\textemdash$ label-like object that can store additional metadata and point to a specific commit
+- **==🟡commits==** $\textemdash$ nodes in the revision graph, a snapshot of the repo's state
+- **==🟣blob==** (binary large object) $\textemdash$ stores file contents
+- **==🔴tree==** $\textemdash$ represents a directory and records hierarchy of contents by referencing other blobs and trees
+- ==🟢(annotated) **tag**== $\textemdash$ label-like object that can store additional metadata and point to a specific commit
 
 > [!warning] Remark: Commits and SHA
-> Commits are identified by its SHA value, a 40 character hexadecimal string that acts like a **fingerprint**.
-> - property: every commit has a unique hash value such that it can be reference unambiguously.
+> Commits are identified by its SHA value, a 40-character hexadecimal string that acts like a **fingerprint**. Every commit has a *unique hash value* that is used to reference it unambiguously.
 
 <b><u>Refs</u></b>
-References are used to name and track various points in a repository's history (i.e. they are pointers to serve as bookmarks).
-![revision-graph-sample|120](../assets/revision-graph-sample.png)
-- *`main`* is a branch ref that points to the **latest commit** on a branch. When we create new commits, the ref moves along to the new commit
+References are used to name and track various points in a repository's history (i.e. they are **pointers** to serve as bookmarks).
+![revision-graph-sample|150](../assets/revision-graph-sample.png)
+- *`main`* is a **branch ref** pointing to the **latest commit** on a branch. When one creates a new commit, the ref moves to it.
 - *`HEAD`* is a special ref typically pointing to the current branch and moves along with that of branch ref.
 	- in some cases, *`HEAD`* can point to a specific commit instead of a branch (i.e. a detached *`HEAD`*)
 
@@ -1483,5 +1603,5 @@ References are used to name and track various points in a repository's history (
 ```bash
 git log --oneline --graph    # one line per commit w message in graph view
 git log --stat               # more verbose log with number of inserts and deletes
-git show <SHA_value>         # show the detailed changes, even more verbose
+git show <SHA_value>         # shows the detailed changes, even more verbose
 ```
