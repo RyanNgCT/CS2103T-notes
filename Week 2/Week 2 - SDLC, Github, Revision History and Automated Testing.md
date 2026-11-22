@@ -1,12 +1,12 @@
-## SDLC Models
+## 2.1 SDLC Models
 ### 2.1a Introduction to SDLC Process Models
 We can follow different process models in software development.
 > [!note] Code-and-fix
-> Code-and-fix is the process of building software by coding and then keep fixing what breaks, without explicit stages.
+> **Code-and-fix** is the process of building software by coding and then keep fixing what breaks, without explicit stages.
 > - no overhead, works well for small program by one person and in a short period
 
 > [!warning] Remark
-> Code-and-fix stops working when software dev team grows since there is:
+> Code-and-fix ***stops working*** when software dev team grows since there is:
 > - no way to tell the progress of the work $\implies$ cannot effectively divide the work.
 > - no record of decisions being made $\implies$ cannot divide work without developers writing over each other.
 
@@ -30,22 +30,22 @@ User feedback and defect reporting goes back into development process (spends th
 > 
 > 	![waterfall-model|450](../assets/SDLC-waterfall-model.png)
 
+
 $$
 \begin{align}
 \\\\\\\\\\
 \end{align}
 $$
-
 > [!example] Properties of waterfall model
 > 1. After a stage is complete, it produces artifacts that flow into the next stage
 > 	- i.e. requirements stage produces comprehensive requirements list for use in the design stage
 > 	 ![sequential-model-analogy|300](../assets/sequential-model-analogy.png)
 > <br>
-> 2. Strict sequential model moves only in the forward direction ($\not\exists$ any backtracking and every stage is **complete** before the next is started)
+> 2. Strict sequential model <u>moves only in the forward direction</u> ($\not\exists$ any backtracking and every stage is **complete** before the next is started)
 > 	- i.e. no provisions for revising the requirements at a later stage.
 > 	- in reality, the strict model is often relaxed to allow stages to work back to their predecessor
 > <br>
-> 3. Works well for a project solving a well-understood problem $\textemdash$ requirements remain relatively stable with effort required estimated accurately.
+> 3. Works well for a project solving a **well-understood problem** $\textemdash$ requirements remain relatively stable with effort required estimated accurately.
 > 	- each stage has a well defined and measurable outcome $\textemdash$ easy to track and transparency is present (know exactly about current state)
 > 	- progress within a long stage, where overruns are common is harder to see
 
@@ -53,17 +53,17 @@ $$
 > 1. Real-world projects have problems which are *not always well-understood* (at the beginning)
 > 	- if users cannot state requirements accurately if they have not used a similar product previously
 > <br>
-> 2. Feedback arrives late: output of each stage is checked by the stage directly succeeding it. Integration and contact with actual users are delayed to near the end.
+> 2. **Feedback arrives late**: output of each stage is checked by the stage directly succeeding it. Integration and contact with actual users are delayed to near the end.
 > 	- Mistakes made while gathering requirements or designing surfaces at points where reverting or amending the solution is the most costly
 > <br>
->   3. Vulnerable to **budget or deadlines overruns**; **cutting down on certain later stages** of the project like testing.
+>  3. Vulnerable to **budget or deadlines overruns**; **cutting down on certain later stages** of the project like testing.
 >      - higher risk of overruning deadlines or non-delivery
 >      - due to underestimating efforts or unanticipated problems
 ><br>
->4. Risk that we might not have a product at all if there is a hard deadline.
+>4. Risk that we **may not have a product** at all if there is a hard deadline.
 >	- unlike iterative where we can have intermediate products.
 
-Sequential model is preferred for a beginner Software Engineering course, but we still need to learn the iterative model as it is also used (i.e. during internships).
+Sequential model is *preferred* for a beginner Software Engineering course, but we still need to learn the **iterative model** as it is also used (i.e. during internships).
 ### 2.1c Iterative model
 > [!note] Iterative Model
 > The **iterative model** advocates *producing software* through *several iterations*, consisting of some or all of the stages of the SDLC, from requirements gathering to deployment.
@@ -82,7 +82,7 @@ Sequential model is preferred for a beginner Software Engineering course, but we
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A little progress across everything                                                                                                                                                                                                                                                              | Substantial progress in certain areas                                                                                                                                                                                                                 |
 | Evolves all major components and all functionality areas concurrently to produce a **working product** at the end of each iteration.<br><br>Each subsequent iteration becomes closer and closer to the actual final product.<br><br>At every stage, we have the flexibility to change direction. | Creating certain components or functionality areas (i.e. build a while, then the chassis etc.).  Each iteration ***may not*** always produce working products, but rather a **complete component**.<br><br>We keep adding to the existing components. |
-| ![iterative-breadth-first-approach\|500](../assets/iterative-breadth-first-approach.png)                                                                                                                                                                                                         | ![iterative-depth-first-approach\|300](../assets/iterative-depth-first-approach.png)                                                                                                                                                                  |
+| ![iterative-breadth-first-approach\|500](../assets/iterative-breadth-first-approach.png)                                                                                                                                                                                                         | ![iterative-depth-first-approach\|350](../assets/iterative-depth-first-approach.png)                                                                                                                                                                  |
 #### Iterating vs Incrementing
 Most projects do both iterating and incrementing in what is an *iterative and incremental* approach.
 
@@ -100,30 +100,29 @@ An iteration should ***produce evidence*** that helps the team learn and make a 
 
 #### Metrics
 Before starting, define **how success will be measured** (i.e. a test or user demo to be passed, conditions to be met) and **what decision the result will inform**.
-- breadth-first iterations: deliver fully playable version early
+- ==🟠breadth-first iteration:== deliver fully playable version early
 	- primitive functionalities (rudimentary UI, fixed board size and limited layouts or options) included with initial playable version
 	- functionality and components to be improved in later iterations
 
-- depth-first iteration: full UI without game logic or just the logic for a specific functionality
+- ==🟠depth-first iteration:== full UI without game logic or just the logic for a specific functionality
 	- neither is a playable version but can be used to collect early feedback
 	- feedback guides the development of future iterations
+
 $$
 \begin{align}
-\\\\\\\\
+\\\\\\
 \end{align}
 $$
-
 > [!tip] Tips
 > - Projects can use a mixture of breath-first and depth-first iterations, up to us to order them.
 > - Using iterations allows us to find mistakes early where the costs of changing course are still low. Ordering iterations by the risk of making costly course-changing decisions follows the **spiral model**.
 > - deciding what to build and confirming the correctness of solutions have not become cheaper because of AI advancements $\implies$ there is still high value about being precise about what we want
 
 > [!success] Advantage of iterative model
-> - risk of overrunning the deadline is lower as compared with sequential model
+> - risk of **overrunning** the deadline is **lower** as compared with sequential model
 
 > [!fail] Disadvantages of iterative model
-> - higher wastage and overhead for intermediate efforts, not very efficient
-> 	- breadth first it the model with the most wastage (we throw away everything)
+> - **higher wastage and overhead** for intermediate efforts, not very efficient. Breadth-first approach is the model with the most wastage (we throw away everything)
 
 Iterative approach is better suited for projects with ***fuzzy and evolving requirements***, unlike the Waterfall approach.
 
@@ -131,12 +130,12 @@ Iterative approach is better suited for projects with ***fuzzy and evolving requ
 > Both process models are used in industry
 > - first version built using sequential approach, then subsequent versions can be built using the iterative approach
 > - there is no best case for which is better, the answer is that **it depends**.
-### 2.1(extra) Greenfield vs Brownfield
-Greenfield (`iP`) is building a new system from the ground up.
+### 2.1d Greenfield vs Brownfield
+**Greenfield** (`iP`) is building a new system from the ground up.
 - iterative breadth-first chatbot application. Slowly add features, working at all stages
 - even though code was given for `iP` to give structure, in spirit, it is a Greenfield project.
 
-Brownfield (`tP`) is building on an existing system, but it is harder since it has a steeper learning curve.
+**Brownfield** (`tP`) is building on an existing system, but it is harder since it has a steeper learning curve.
 - iterative breadth-first as well
 - start with existing codebase Address Book Level 3 (AB3) then we improve that code iteratively
 
@@ -144,12 +143,7 @@ Iterative approach requires ***more prior knowledge***.
 - each topic is taught iteratively rather than at one shot.
 
 Iterative approach is harder to manage in general.
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
-## Getting started with GitHub
+## 2.2 Getting started with GitHub
 
 ### T2L1: Remote Repositories
 > [!note] Remote Repository
@@ -162,6 +156,11 @@ $$
 
 Enables us to create a backup of the repository on Git servers and enables both repos to be in sync.
 
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ### T2L2: Preparing to use GitHub
 > [!note] GitHub
 > **GitHub** is a web-based service that hosts Git repositories and adds collaboration features on top of Git.
@@ -191,11 +190,6 @@ Linking the local repo to the remote one on GitHub is the second step of backing
 > - allows local Git repo to communicate with its remote copy (i.e. upload local commits that are missing in the remote copy).
 > - it is a pointer to the remote repo and not the remote repo itself.
 
-$$
-\begin{align}
-\\\\\\\\\\\\\
-\end{align}
-$$
 #### Authentication
 By adding a remote, we provide the local repo with details required to communicate with the remote repo (i.e. location and name for the remote repo). We can do so in two ways:
 - HTTPS
@@ -207,6 +201,11 @@ https://github.com/username/repo-name.git
 git@github.com:username/repo-name.git
 ```
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
  > [!warning] Remark: Remotes
  > A single Git repo can have ***multiple remotes***. We just need to specify different **names** and **locations** (usually in the form or URLs) to uniquely identify each of the remotes.
  > 
@@ -247,11 +246,6 @@ Pushing local commits to a branch in a remote repo is the third step of backing 
 #### Requirements for pushing
 - write access to the remote repository
 - a branch being specified, since pushing is perform on a per-branch basis
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 #### Configuring Git
 Able to configure Git to **remember** which remote corresponds to which local branch that pushing should occur (don't have to respecify subsequently).
 - i.e. configure local `main` branch to use `main` on the remote `origin` as its corresponding branch (i.e. `main` $\rightarrow$ `main`)
@@ -261,8 +255,9 @@ Able to configure Git to **remember** which remote corresponds to which local br
 
 | Refs on local only                                                   | Refs after connecting to remote (and no changes)                                                                                                                                                                                                                                      |
 | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ![revision-graph-sample\|130](../assets/revision-graph-sample.png)   | ![revision-graph-w-remote\|230](../assets/revision-graph-w-remote.png)                                                                                                                                                                                                                |
+| ![revision-graph-sample\|150](../assets/revision-graph-sample.png)   | ![revision-graph-w-remote\|260](../assets/revision-graph-w-remote.png)                                                                                                                                                                                                                |
 | Only have `main` (latest commit) and `HEAD` (curr branch) refs here. | *`origin/main`* is a local reference (like a bookmark) to the latest known state of the remote `main` branch<br>- *`origin/main`* is stored in `.git/refs/remotes/origin/main`<br>- latest known state is based on either latest `fetch` or `pull` action or successful `push` action |
+
 We can push our code using the command: `git push -u <remote-name> <branch-name>`. 
 - `-u` is short for `--set-upstream` such that `origin/main` is the **upstream branch** of the local branch being pushed in question. Set upstream only required once per local branch.
 
@@ -283,7 +278,7 @@ After a new commit is made, a new commit `C4` is added, with both *`main`* and *
 
 | Before Commit                                                          | After Commit                                                                                     |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| ![revision-graph-w-remote\|230](../assets/revision-graph-w-remote.png) | ![revision-graph-after-commit-w-remote\|140](../assets/revision-graph-after-commit-w-remote.png) |
+| ![revision-graph-w-remote\|300](../assets/revision-graph-w-remote.png) | ![revision-graph-after-commit-w-remote\|180](../assets/revision-graph-after-commit-w-remote.png) |
 ##### Sample Exercise
 Notice how *`origin/main`* remains at the 3rd commit, similar to the above.
 ```bash
@@ -320,7 +315,7 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 > 1. `.gitignore` can either be tracked or ignored
 > 	- add it to revision control, per committing any other file $\textemdash$ can track `.gitignore` changes over time.
 > 	- ignore it by simply adding its name to the `.gitignore` file itself.
-> 
+> <br>
 > 2. supports file patterns to prevent or allow Git from tracking stuff
 > 	- **blank lines** are **ignored**
 > 	- **comments** begin with `#`
@@ -333,14 +328,9 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 > 		- `logs/` (add trailing forward slash to match directories)
 > 		- patterns starting with `/` are relative to location of `.gitignore` $\implies$ relative pathing
 > 	- **negations:** use of `!` to ignore something, i.e. `*.log\n!important.txt` means ignore all log files besides important.
-> 
+> <br>
 > 3. is a hidden file that is not shown usually. Need to enable hidden files to locate it.
 
-$$
-\begin{align}
-\\\\\\\\\\\\\
-\end{align}
-$$
 
 > [!warning] Tip: recommended files to omit from version control
 > 1. Binary **build files** (i.e. `*.class`, `*.jar`, `*.exe`) $\textemdash$ can be generated again by compiling, RCS are not optimized for binary files
@@ -349,10 +339,15 @@ $$
 > 4. **Auto-fetched files** by build tools and package managers
 > 5. **Sensitive content**
 
+$$
+\begin{align}
+\\\\
+\end{align}
+$$
 > [!tip] Optional: Ignoring previously tracked files
-> Adding a file to `.gitignore` is **not enough** if the file was already tracked in previous commits. We need to do the following:
-> 6. Untrack the file, i.e. remove from staging area and stop tracking in future using `git rm --cached <file>`
-> 7. Add it to `.gitignore` as usual.
+> Adding a file to `.gitignore` is **not enough** if the file was already tracked in previous commits. We need to do the following steps:
+> 1. Untrack the file, i.e. remove from staging area and stop tracking in future using `git rm --cached <file>`
+> 2. Add it to `.gitignore` as usual.
 >    
 
 ### T3L1: Duplicating a remote repo on the Cloud
@@ -365,7 +360,7 @@ $$
 > - forking is not only a feature of GitHub, but also provided by other hosted Git services.
 
  > [!warning] Remark: Forking
- > We are not allowed to fork the same repo more than once to the same definition. We will need to delete previous forks as such.
+ > We are not allowed to fork the same repo **more than once**, based on the same definition. We will need to delete previous forks as such.
 
 ### T3L2: Create a local copy of a repo
 > [!note] Clone
@@ -381,7 +376,7 @@ $$
 
 $$
 \begin{align}
-\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 > [!note] Upstream
@@ -431,7 +426,7 @@ Your branch is up to date with 'origin/main'.
 ```
 #### Pulling
 > [!note] Pull
-> `Pull` is a shortcut combining `fetch` and `merge` as it downloads the latest changes from the remote and immediately merges them into the current branch.
+> **`Pull`** is a shortcut combining **`fetch` and `merge`** as it downloads the latest changes from the remote and immediately merges them into the current branch.
 > - usually used in practice instead of doing `fetch` and `merge` separately.
 > - able to configure how `pull` behaves aside from the default behaviour mentioned above.
 
@@ -473,7 +468,7 @@ One is able to pull from multiple remote repos as long as they have a shared his
 Can also be done using GitHub's **sync fork feature** (provided by GitHub and not Git).
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ### T3L3a: Distributed vs Centralized Revision Control
@@ -489,10 +484,10 @@ Revision control can follow one of two models $\textemdash$ centralized or distr
 >   ![centralized-rcs|300](../assets/centralized-rcs.png)
 
 > [!success] Advantage of Centralized RCS
-> One single source of truth.
+> **Single source of truth**.
 
 > [!fail] Disadvantage of Centralized RCS
-> Central server is a single point of failure. Commits and history queries beyond the local copy are blocked if it is down.
+> Central server is a **single point of failure**. Commits and history queries beyond the local copy are blocked if it is down.
 
 > [!note] Distributed RCS
 > **Distributed RCS** (or *decentralized RCS*) allows multiple remote and local repositories to work together. The workflows will vary by team.
@@ -502,14 +497,14 @@ Revision control can follow one of two models $\textemdash$ centralized or distr
 > ![distributed-rcs|300](../assets/distributed-rcs.png)
 
 > [!success] Advantages of Distributed RCS
-> - enables offline work, fast local operations and more flexible workflows
-> - supports multiple integration points (i.e. forks or alternative remotes) and use of checksums to ensure integrity.
+> - enables **offline work**, fast local operations and more flexible workflows
+> - supports **multiple integration points** (i.e. forks or alternative remotes) and use of checksums to ensure integrity.
 
 > [!fail] Disadvantages of Distributed RCS
 > - more conceptual complexity (multiple repos, remotes and sync patterns)
 > - requirement to establish conventions for authoritative integration flow
 
-## Doing more with Revision History
+## 2.3 Doing more with Revision History
 ### T4L1: Examining a commit
 When we look at a commit, what we typically see is a diff of the changes made when compared with the previous commit (as revealed by tools used for commit examination, as these changes are the most informative).
 - changes shown in a commit are calculated dynamically based on the differences between the target commit and its parent, since Git stores full snapshots of the working directory.
@@ -517,8 +512,8 @@ When we look at a commit, what we typically see is a diff of the changes made wh
 However, the commit can contain other changes.
 #### Space Optimization
 Git uses space efficiently by:
-- **reusing unchanged data:** if file is unchanged since previous commit, the new commit simply points to the already stored version of the file instead of making a copy $\implies$ only newly tracked or modified files take up extra space
-- **compression:** Git compresses all data and files using the `zlib` algorithm $\implies$ all objects stored take up less disk space than they would uncompressed.
+- ==🟡**reusing unchanged data:**== if file is unchanged since previous commit, the new commit simply points to the already stored version of the file instead of making a copy $\implies$ only newly tracked or modified files take up extra space
+- ==🟡**compression:**== Git compresses all data and files using the `zlib` algorithm $\implies$ all objects stored take up less disk space than they would uncompressed.
 #### SHA and diffing
 We can address a specific commit using:
 1. its **SHA value** or the first first characters of the hash (or **partial SHA**).
@@ -526,7 +521,7 @@ We can address a specific commit using:
 3. We can also use the **commit's relative reference offsets**, i.e. *`<ref>~<n>` notation* to address a commit that is positioned $n$ commits before the reference `<ref>`.
 	- `HEAD~` $=$ `HEAD~1` $=1$  commit before `HEAD`
 	- `HEAD~~` $=$ `HEAD~2` $=2$ commits before `HEAD`
-		![commit-relative-offsets|400](../assets/commit-relative-offsets.png)
+		![commit-relative-offsets|440](../assets/commit-relative-offsets.png)
 
 > [!note] Git diff
 > Git uses the `diff` format to show file changes in a commit, containing metadata about the commits.
@@ -548,7 +543,7 @@ git show HEAD~2   # show two commits before HEAD
 ```
 $$
 \begin{align}
-\\\\\\\\\\\\\
+\\\\\\\\\\\\
 \end{align}
 $$
 ### T4L2: Tagging Commits
@@ -599,7 +594,7 @@ Add an annotated tag using: `git tag -a <tag-name> <reference> -m <message>`.
 git tag -a v0.9 HEAD~2 -m "First beta release"
 ```
 
-Again we can use `git show <tag-name>` to show the details of the commit.
+Again we can use `git show <tag-name>` to ***show the details*** of the commit.
 
 #### Moving or Deleting tags
 We can delete tags with the `-d` flag as follows:
@@ -650,6 +645,11 @@ Use the `git diff <commit1> <commit2>` command to compare the two commits.
 > `diff` is directional as `git diff <commit1> <commit2>` as it shows the changes to get from `<commit1>` to `<commit2>`. If we swap this around, the lines previously shown as added will now be shown as deleted.
 > - to see forward history, then the older commit should come first.
 > - to see what you will lose by reverting to an older commit, then the newer commit should come first.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Examining changes in the working directory
 Useful when we want to verify that the next commit will include exactly what we want to include.
 
@@ -663,11 +663,6 @@ git diff
 git diff --staged  # or git diff --cached
 ```
 
-$$
-\begin{align}
-\\
-\end{align}
-$$
 For both **staged and unstaged changes**, use the following:
 ```bash
 git diff HEAD
@@ -706,11 +701,6 @@ We can verify that new commits made after the target are still in the repo using
 ```bash
 git log --oneline --decorate --all --date-order
 ```
-$$
-\begin{align}
-\\\\\\\\\\\\\
-\end{align}
-$$
 #### Uncommitted changes
 If there are uncommitted changes, Git only proceeds with the `checkout` action if doing so will not overwrite or remove the changes.
 
@@ -740,6 +730,11 @@ If $\exists$ a new uncommitted file in working directory, Git will perform the f
 > - unlike *checkout*, we **rewrite history and start over from a past state** by moving the branch ref to a new location.
 >   
 >   ![git-reset-diagram|550](../assets/git-reset-diagram.png)
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 #### Types of `reset`
 | Command                   | `HEAD` / branch  | Staging area (index)    | Working directory       | Result                                                                                            | Use Case                                                                                                                  |
 | ------------------------- | ---------------- | ----------------------- | ----------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -792,11 +787,6 @@ Resetting history can cause the local repo to **diverge** from its remote counte
 ```bash
 git push -f origin main
 ```
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 
 **Force push command (safer):** `git push --force-with-lease <remote-name> <branch-name>`
 - overwrites `remote` only if it has not changed since the last fetch (i.e. doesn't have new commits made by teammates).
@@ -835,6 +825,11 @@ git reset HEAD~n
 ```bash
 git reset --soft HEAD~n
 ```
+$$
+\begin{align}
+\\
+\end{align}
+$$
 #### Resetting a remote-tracking branch ref
 Making the local repo "forget" about commits.
 ```bash
@@ -842,15 +837,10 @@ git reset --hard HEAD~n          # reset to n commands before head
 
 git update-ref refs/remotes/<remote-name>/<branch-name> HEAD    # reset tracking of remote branch
 ```
-
+#### `update-ref`
 `update-ref` command resets the remote-tracking branch to follow the current `HEAD` in the local repo.
-- `update-ref` is a **plumbing command** that is used internally by Git to do low level work
+- `update-ref` is a **plumbing command** that is used internally by Git to do low-level work
 
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 
 > [!warning] Remark: Porcelain Commands
 > Day-to-day commands that users interact with (i.e. `commit`, `log` and `push`) are **porcelain commands** unlike the lower level plumbing commands.
@@ -861,7 +851,7 @@ $$
 > Reverting creates a new commit and cancels out the changes of the earlier one by computing the opposite of changes introduced by said commit and applies the new opposing commit on the top of the current branch.
 > - allows us to preserve full history, including the bad commit and the fix.
 >
-> 	![git-revert|350](../assets/git-revert.png)
+> 	![git-revert|400](../assets/git-revert.png)
 
 We can specify a particular commit to revert to.
 - can be more than `1` commit before `HEAD`.
@@ -877,6 +867,11 @@ Crafting a commit has two aspects.
 1. **What to include in the commit** $\textemdash$ deciding which changes belong in a single commit, relates to **commit granularity** to ensure that each commit represents a *meaningful, self-contained change*.
 2. **How to include the changes** $\textemdash$ carefully and precisely staging just the changes to be included.
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
 > [!tip] Commit Best Practices
 > A good commit represents a single, logical unit of change that can be described clearly in one sentence. Each commit tells a clear storage of changes made and what it achieves
 > - fixing a specific bug
@@ -887,18 +882,13 @@ Crafting a commit has two aspects.
 > 3. **Small enough to review easily, but large enough to stand on its own** $\textemdash$ can do $5$ files in one commit if they relate to a single feature or fix. Break down a big feature into a series of smaller meaningful steps to the final goal (i.e. implement the feature).
 
 Git allows one to choose specific files and specific changes within those files to include in a commit.
-- able to select hunks or even individual lines of a file (being part of a single logical change) to stage
-- able to separate unrelated changes and avoid committing unnecessary edits.
+- able to **select hunks** or even individual lines of a file (being part of a single logical change) to stage
+- able to **separate unrelated changes** and avoid committing unnecessary edits.
 
 This level of control is useful when:
 - *fixing small, unrelated issues* while working on another feature
 - only want to *commit the final clean solution* after various experiments
 - want commit history to have *separation of concerns*, even when edits touch the same files.
-$$
-\begin{align}
-\\
-\end{align}
-$$
 #### `add patch`
 Command that enables us to stage specific hunks by going through sort of a menu with all the hunks listed.
 ```bash
@@ -918,17 +908,22 @@ Some GUI tools do selective staging better than CLI tools.
 > 
 > A ***commit message*** is meant to *explain the intent* behind the changes, not just what was changed. A complete commit message can include a **subject** (short summary line / concise description of change) and a more detailed **body** (context, rationale, side effect elaboration) where required.
 
-> [!example] Properties of Well-written commit messages
-> - are an important source of information to help others understand the rationale behind a specific change.
+> [!example] Properties of well-written commit messages
+> - are an important source of **information** to help others understand the **rationale** behind a specific change.
 > - makes collaboration, code reviews, debugging and future maintenance easier $\implies$ enables you and other devs to quickly understand the project's history. 
 
-Structure of a commit message:
+$$
+\begin{align}
+\\\\\\\\\\
+\end{align}
+$$
+#### Structure of a Commit Message
 ```bash
 Subject line
 <blank line>
 Body
 
-# lines starting with '#' are ignored (they will not be included in the commit message)
+# lines starting with '#' are ignored (will not be included in the commit message)
 ```
 
 Example:
@@ -947,11 +942,6 @@ Let us:
 
 Running `git commit` without arguments opens up the default text editor to enter a commit message.
 
-$$
-\begin{align}
-\\\\\\\\
-\end{align}
-$$
 
 > [!warning] Style Guide for commit messages
 > - keep the subject line under $72$ characters
@@ -981,6 +971,11 @@ Then when we edit the file, we specify the **earliest** commit at the **top** an
 
 We can also perform actions like dropping commits with `drop`, renaming with `reword` and merging commits with `merge`.
 
+$$
+\begin{align}
+\\\\\\
+\end{align}
+$$
 An example:
 ```bash
 pick 774f636 # C2: Add Stuart.txt  (earliest commit)
@@ -1002,11 +997,6 @@ pick 97a8c4a C3: Add Sheldon.txt
 reword 8ab6941 C4: Adddd Howard.txt
 ```
 
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 
 > [!success] Advantage of interactive rebasing's squash
 > - preserves commit history in feature branch while allowing us to "tidy up" history in the `main` branch
@@ -1035,14 +1025,19 @@ Perform a soft reset so that the staging area and working directory are restored
 - can update the staging area and then commit again.
 - by updating, we mean creating a new commit and "throwing away" the old one in the repo for garbage collection.
 
-## IDE Features
-IDEs support most development-related work within the same tool (hence they are integrated). IDEs consist of:
-- **source code editor** with syntax colouring, auto-complete, code navigation, error highlighting and code-snippet generation.
-- **compiler / interpreter** (w build automation support) facilitating compilation, linking, running and deployment of programs
-- **debugger** to execute and step through the program and observe the runtime to locate bugs.
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\
+\end{align}
+$$
+## 2.4 Basic IDE Features
+IDEs support most development-related work within the same tool (hence they are integrated).
+- ==🟣**source code editor**== with syntax colouring, auto-complete, code navigation, error highlighting and code-snippet generation.
+- ==🟣**compiler / interpreter**== (w build automation support) facilitating compilation, linking, running and deployment of programs
+- ==🟣**debugger**== to execute and step through the program and observe the runtime to locate bugs.
 - other aids to support various aspects like automated testing, drag/drop construction of UI elements, version management support, peer development, documentation, code analysis etc.
 
-## Introduction to Automated Testing
+## 2.5 Introduction to Automated Testing
 ### 2.5a Definitions
 > [!note] Testing
 > **Testing** involves operating a system or component under specified condition, then observing or recording the results and makingan evaluation of some aspect of said system or component.
@@ -1071,6 +1066,11 @@ Test cases can be derived from the specification, reviewing similar existing sys
 > - i.e. when a bug fix breaks some other code.
 > - should be avoided, detected and fixed
 
+$$
+\begin{align}
+\\\\\\\\\\\\
+\end{align}
+$$
 > [!note] Regression Testing
 > **Regression Testing** is the re-testing of software (and all of its components) to detect regressions (regardless of if they have been tested before).
 > - is more effective when done frequently and after each small change
@@ -1096,11 +1096,6 @@ Cases where *Manual $\gt$ Automated*
 > - increase test coverage and execution speed
 > - reduction of errors due to human error
 
-$$
-\begin{align}
-\\\\\\
-\end{align}
-$$
 ### 2.5d Automated testing of CLI apps
 1. AI greatly reduces the effort needed to automate tasks including the steps needed to:
 	- draft test cases and write test code
