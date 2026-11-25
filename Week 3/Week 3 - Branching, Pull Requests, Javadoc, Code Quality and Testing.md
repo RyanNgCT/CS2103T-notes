@@ -26,7 +26,7 @@ $$
 $$
 > [!example] Properties of branches
 > 1. All commits **reachable from the branch ref** are considered to be **part of the branch**.
-> 	- reachability depends on *each commits parent link* or the **parent pointer** (i.e. `c`, `b`, and `a` are on `main` and `f1`, `e1`, `d1`, `c`, `b`, and `a` are on `fix1`
+> 	- reachability depends on *each commit's parent link* or the **parent pointer** (i.e. `c`, `b`, and `a` are on `main` and `f1`, `e1`, `d1`, `c`, `b`, and `a` are on `fix1`
 > 	
 > 	  ![parts-of-branch|370](../assets/parts-of-branch.png)
 > <br>
@@ -35,7 +35,7 @@ $$
 > <br>
 > 3. `HEAD` is a **special ref** that points to the *branch ref of the current branch* (or active branch).
 > 	- i.e. can point to the ref `main` which points to the latest commit on `main`.
-> 	- Git automatically updates the working directory to match the branch tip $\implies$ changes made only in other diverge branches don't affect it (isolation property of branches)
+> 	- Git automatically updates the working directory to match the branch tip $\implies$ changes made only in other diverged branches don't affect it (isolation property of branches)
 > 	- ⚠️ important to be mindful that when switching branches, uncommitted changes could be ***carried across, conflict with other changes or block the switch***.
 
 When switching branches, Git updates the staging area and working directory to match the target branch where necessary. 
@@ -52,7 +52,7 @@ When switching branches, Git updates the staging area and working directory to m
 | **3. Add new commit**           | ![T6L1-Step3\|500](../assets/T6L1-Step3.png) | 1. new commit `b` uses the commit that `HEAD` points to as its parent (i.e. commit `a`).<br><br><br>2. branch ref that `HEAD` points to moves to the new commit (i.e. `b`)<br>- `main` branch ref moves to `b`<br>- `HEAD` continues to point to `main`, and so `main` is still the **active branch** |
 | **4. Add new branch**           | ![T6L1-Step4\|400](../assets/T6L1-Step4.png) | Git **adds a branch ref** pointing to a commit (default to tip of current branch, unless specified otherwise).<br>- adds `fix1` branch ref<br>- `fix1` points to the same commit as `main` (i.e. commit `c`)<br>- can use `git branch` or `git switch` depending on our use case.                     |
 | **5. Switched to new branch**   | ![T6L1-Step5\|400](../assets/T6L1-Step5.png) | We need to make the new branch active by switching to it, so that `HEAD` points to the new branch ref (i.e. `fix1`).<br>- `fix1` is now active after the switch                                                                                                                                       |
-| **6. New commit on new branch** | ![T6L1-Step6\|400](../assets/T6L1-Step6.png) | When we add new commit `d1` to `fix1` branch, the `fix1`ref is moved and along with it, since `HEAD` points to `fix1`, it moves along as well.<br><br>`main` branch ref remains as it was.                                                                                                            |
+| **6. New commit on new branch** | ![T6L1-Step6\|400](../assets/T6L1-Step6.png) | When we add new commit `d1` to `fix1` branch, the `fix1` ref is moved and along with it, since `HEAD` points to `fix1`, it moves along as well.<br><br>`main` branch ref remains as it was.                                                                                                            |
 #### Adding and switching
 **Option 1: `branch` $+$ `checkout`**
 > Add a branch (*step 4*) using:
@@ -66,7 +66,7 @@ When switching branches, Git updates the staging area and working directory to m
 > ```
 
 **Option 2: `checkout -b`**
-> We can do the add a branch and switch to it in one combined step.
+> We can add a branch and switch to it in one combined step.
 > - valid only if branch not yet exists
 > ```bash
 > git checkout -b <new-branch-name>
@@ -89,7 +89,7 @@ $$
 \end{align}
 $$
 **Option 4: `switch` create**
-> We can do the add a branch and switch to it in one combined step.
+> We can add a branch and switch to it in one combined step.
 > - valid only if branch not yet exists
 > - can use `--create` as an alternative
 > ```bash
@@ -115,7 +115,7 @@ git branch -a
 
 > [!warning] Remarks: creating branches
 > - We can start branches from the current or earlier commits.
-> - Before creating a branch, one should ensure that he is at the correct commit where **the branch should start from**.
+> - Before creating a branch, ensure that you are at the correct commit from which **the branch should start**.
 
 #### Adding and switching from an older commit
 To create and switch to a new branch with a given start point, we can run the command
@@ -136,12 +136,12 @@ $$
 \\\\\\\\\\\\
 \end{align}
 $$
-#### Steps for normal merge
+#### Steps for normal merge (with new commit)
 1. Git compares how two branches have diverged since their **merge base**, i.e. *most recent common ancestor* commit.
 	- commit `c` is the merge base in this case.
 
 2. Git applies the **source branch's** changes **to the current (destination) branch**, which typically creates a *new commit* in the **current (destination) branch**. This merge commit records the combined changes made since the merge base. 
-	- there are cases where a new commit is not created, i.e. a fast forward merge.
+	- there are cases where a new commit is not created, i.e. a fast-forward merge.
 
 	![merge-commit-eg|200](../assets/merge-commit-eg.png)
 
@@ -181,7 +181,7 @@ This compares the two branches' states immediately before the merge: `HEAD^1` is
 > [!note] Fast-forward merge
 > A **fast-forward merge** occurs when we move the destination branch pointer forward to include the new commits in the source branch.
 > - ⚠️ *criteria*: the destination branch has **not** diverged (i.e. no new commits on dest branch since the merge base commit).
-> - Git fast-forwards the destination branch ref to the tip of the other branch (i.e. `main` is fast forward to `fix1` ref)
+> - Git fast-forwards the destination branch ref to the tip of the other branch (i.e. `main` is fast-forwarded to the `fix1` ref)
 > 
 > After the fast-forward merge, the revision graph looks as if ***changes were made directly on the destination branch*** (i.e. Git no longer records the diversion).
 >   
@@ -191,13 +191,13 @@ This compares the two branches' states immediately before the merge: `HEAD^1` is
 >  Revision graph **does not show** when the source branch was merged into the destination (or current) branch as there was no merge commit made.
 >  - makes revision history *harder* to understand.
 ##### Forcing Git to create commit
-When we want to force git to create a commit even though fast-forwarding is possible, we can use the `--no-ff` switch.
+When we want to force Git to create a commit even though fast-forwarding is possible, we can use the `--no-ff` switch.
 ```bash
 git merge --no-ff <src-branch-name>
 ```
-- `--no-ff`: no fast forward
+- `--no-ff`: no fast-forward
 - `--ff-only`: merge only if fast-forward is possible
-- (default) `--ff`: prefer fast-forwarding, but default to a merge commit if its not possible (default behaviour).
+- (default) `--ff`: prefer fast-forwarding, but default to a merge commit if it's not possible (default behaviour).
 #### Squash Merge
 > [!note] Squash Merge
 > A **Squash Merge** combines all changes from the source branch into a single commit on the destination branch, which is used to declutter history.
@@ -272,6 +272,12 @@ We can use Git to show how two lines of development differ, through the followin
 > ```bash
 > git commit -am "<Some commit message>"
 > ```
+#### Aborting a `merge`
+One can also abort a merge that is still in progress using the following:
+- recommended to `stash` changes before merging, because an `abort` might fail to preserve said changes
+```bash
+git merge --abort
+```
 
 ### T6L4: Renaming Branches
 We can easily rename local branches to fix a mistake in the branch's name.
@@ -299,11 +305,11 @@ Common branch naming convention is to prefix branch names with `<category>/`, i.
 > **Deleting** a branch deletes the corresponding branch reference from revision history, but not the commits.
 
 > [!warning] Remark
-> Deleting branches only remove the branch tracking pointer, all the commits are still there.
+> Deleting branches only **removes the branch tracking pointer** (i.e. `ref`), all the commits are still there.
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\
+\\
 \end{align}
 $$
 > [!tip] Deleted Branch consequences
@@ -319,10 +325,10 @@ $$
 
 > [!note] Reachability
 > A commit is considered **reachable** if one gets to it by starting at a branch, tag or other ref and ***walking backwards*** through parent commits.
-> - reachable if the normal state for commits.
+> - reachable is the normal state for commits.
 > 
 > A commit is considered **unreachable** if no branch, tag or ref in the repo can be used as a starting point to reach it.
-> - occurs when we (a) delete a branch or (b) rewrite history with `reset` or `rebase` which leaves some commits as **orphaned** or **dangling**
+> - occurs when we (a) ==🟡*delete a branch*== or (b) ==🟡*rewrite history* with `reset` or `rebase`== which leaves some commits as **orphaned** or **dangling**.
 >   
 > Unreachable commits are kept for a period of <u>at least 30 days</u> before they are garbage-collected and lost for good.
 
@@ -350,18 +356,18 @@ $$
 ### T6L6: Working on multiple branches with Worktrees*
 #### Motivation and Use cases
  - switching between branches can alter the working directory, so there is a need for worktrees.
-	 - otherwise, we will need to keep stashing things or commit changes (which make history rather messy)
+	 - otherwise, we will need to keep stashing things or commit changes (which makes history rather messy)
 
  - coordinating multiple AI agents to work on different tasks in parallel, with each agent working on its own branch.
 
 Instead of using worktrees, we can clone the repo separately and get AI and oneself to work on different branches.
 
 > [!note] Git Worktree
-> **Git Worktree** allows one to *create additional working directories* (i.e. have multiple of such working directories) in the same local repository.
+> **Git Worktree** allows one to *create additional working directories* (i.e. have multiple such working directories) in the same local repository.
 > 
 > Worktrees are lightweight and share the same underlying repo data, which makes it easy to bring changes from one worktree to another.
 #### Differences in terminology
-Working directory is a folder on local machine containing local repo files. 
+Working directory is a folder on the local machine containing local repo files.
 - it is a filesystem idea
 - typically, `.git` directory lives in the top-level working directory and contains repo metadata.
 
@@ -371,19 +377,19 @@ Working tree is Git's view of checked out project files in the working directory
 Worktree is a working directory managed by Git's worktree feature of managing linked working directories.
 #### Worktrees
 Local repos start with one worktree checked out in a single working directory.
-- files in the working directory is updated when we switch branches
+- files in the working directory are updated when we switch branches
 
 > [!note] Linked worktree
 > A **linked worktree** is an additional checkout connected to the same local repo and has its own working directory, staging area and current `HEAD` ref, while sharing the same repo data.
 
 > [!example] Properties of worktrees
-> - Each worktree can be on a different branch as each have its own `HEAD`.
+> - Each worktree can be on a different branch as each has its own `HEAD`.
 > 
 > - Changes made to one worktree **don't appear as uncommitted changes** on other worktrees (can verify using `git status --short`).
 > 
-> - Commits and branch refs updated worktree are immediately visible in all other worktrees using commands like `git log --all`, but each worktree's checked out files remain separate.
+> - Commits and branch refs updated in one worktree are immediately visible in all other worktrees using commands like `git log --all`, but each worktree's checked out files remain separate.
 >   
-> - worktrees can be located anywhere in the filesystem. A common convention is to created it in the same parent directory as the original working directory and name it as `<project name><branch name>`
+> - worktrees can be located anywhere in the filesystem. A common convention is to create it in the same parent directory as the original working directory and name it as `<project name><branch name>`
 
 Git generally allows a branch to be checked out in only one worktree at a time to prevent independent worktrees from moving the same branch ref.
 
@@ -393,18 +399,17 @@ $$
 \\\\\\\\\\\\\\
 \end{align}
 $$
-#### Adding and remove worktrees
+#### Adding and removing worktrees
 ###### Adding
 - by default, the current `HEAD` ref is the start of the new worktree
 ```bash
-git worktree add -b <new-worktree-name> <path-to-worktree>
+git worktree add -b <new-branch-name> <path-to-worktree>
 ```
 
 - to create a worktree starting from a commit on a tip of a branch:
 ```bash
-git worktree add -b <new-worktree-name> <path-to-worktree> <branch-name>
+git worktree add -b <new-branch-name> <path-to-worktree> <branch-name>
 ```
-
 ###### Listing
 To display all current worktrees attached to the repo:
 ```bash
@@ -414,11 +419,12 @@ git worktree list
 ###### Deleting
 - By default, Git refuses to remove worktrees with uncommitted changes, so we can **add the `--force` option** to **remove worktrees with uncommitted changes**.
 - remove command deletes the folder where the worktree is situated, but **does not delete the branch**
-- ⚠️ If we deleted a worktree folder manually without using `git worktree remove` (i.e. using `rm -rf`), then Git may keep a **stale entry** until we run `git worktree prune`.
+- ⚠️ If we deleted a worktree folder manually without using `git worktree remove <path>` (i.e. using `rm -rf`), then Git may keep a **stale entry** until we run `git worktree prune`.
+	- Note that we use the worktree path here and *not* the name.
 ```bash
-git worktree remove <worktree-name>
+git worktree remove <worktree-path>
 
-git worktree remove <worktree-name> --force
+git worktree remove <worktree-path> --force
 ```
 
 To remove branch, use the syntax:
@@ -429,9 +435,9 @@ git branch -d <branch-name>
 ## 3.1b Keeping Branches in Sync
 ### T7L1: Merging to Sync Branches
 > [!tip] Merging
-> Merging is the simplest way to synchronize branches.
+> **Merging** is the simplest way to *synchronize branches*.
 > - can periodically merge `main` into feature branches to keep in sync with the changes introduced in `main`
-> ![merge-to-sync|600](../assets/merge-to-sync.png)
+> ![merge-to-sync|620](../assets/merge-to-sync.png)
 
 ```bash
 <merged other branches into main>
@@ -439,9 +445,11 @@ git branch -d <branch-name>
 git switch feature
 git merge main
 ```
+
+`main` usually contains the "most up to date" and working code, so we merge it into our feature branches.
 $$
 \begin{align}
-\\\\\\\\\\\\
+\\\\\\\\
 \end{align}
 $$
 ### T7L2: Rebasing to Sync Branches
@@ -499,10 +507,10 @@ $$
 > ![cherry-pick-to-sync|620](../assets/cherry-pick-to-sync.png)
 
 > [!success] Advantages of cherry-picking
-> - more granularity in picking individual commits and apply just those one at a time.
+> - more granularity in picking individual commits and applying just those one at a time.
 > - useful for bringing over a bug fix / small feature from one branch to another.
 
-Cherry-picking can result in conflicts (i.e. changes from the cherry-picked commit conflict with other commits on receiving branch).
+Cherry-picking can result in conflicts (i.e. changes from the cherry-picked commit conflict with other commits on the receiving branch).
 
 ```bash
 git switch <dest-branch>
@@ -513,7 +521,7 @@ git cherry-pick <SHA-value>
 ## 3.1c Working with Remote Branches
 ### T8L1: Pushing branches to a remote
 > [!tip] Pushing branches to a remote repo
-> Pushing a copy of local branches to the corresponding remote repo make those branches available remotely.
+> Pushing a copy of local branches to the corresponding remote repo makes those branches available remotely.
 > 
 > Pushing any other local branch to a remote works in the same way as pushing the default branch $\textemdash$ we just specify the target branch in question.
 
@@ -525,14 +533,14 @@ git push <remote-name> -u <branch-name>
 
 ### T8L2: Pulling branches from a remote
 > [!tip] Pulling branches from a remote repo
-> Branches in a repo can be replicated with the local repo and maintained in sync with each other.
+> Branches in a repo can be replicated in the local repo and maintained in sync with each other.
 $$
 \begin{align}
 \\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
-#### Use case 1: working with branches already existed in remote repo when we cloned it
-Git checks out the **default branch** of the repo **by default**. The (local) default branch is tracking and corresponds to the default branch in the remote $\implies$ able to easily sync changes by pushing / pulling.
+#### ==🟠Use case 1: working with branches already existed in remote repo when we cloned it==
+Git checks out the **default branch** of the repo **by default**. The (local) default branch is tracking the default branch in the remote and corresponds to it $\implies$ able to easily sync changes by pushing / pulling.
 
 Git also **fetches other branches** from the remote, but they are **not immediately available** as local branches (i.e. only visible as remote-tracking branches).
 - *remote-tracking branches* are *"read-only references"* to the state of branches on remote at the time of cloning. Need to make local copies of them to see the work done.
@@ -545,13 +553,13 @@ git branch -a
 
 **Creating a local copy of a remote branch** (and switching to it)
 - specifying the remote branch corresponding to the new local branch associates the two, enabling `push` and `pull` operations to be done w/o specifying the remote.
-- can also run `git switch <local-branch-name>` provided we have not fetched anything, the remote exists and the local branch does not exist.
+- can also run `git switch <local-branch-name>` provided the **remote-tracking branch exists** and the **local branch does not**.
 ```bash
 # git switch -c <local-branch-name> <remote-tracking-branch>
 git switch -c track-sales origin/track-sales
 ```
 
-#### Use case 2: working with branches added to remote repo after cloning
+#### ==🟠Use case 2: working with branches added to remote repo after cloning==
 Case where someone pushed a new branch to the remote.
 1. Simply fetch to update local repo with information about new branch
 2. Create a local branch corresponding to the new remote branch.
@@ -578,7 +586,7 @@ git push origin --delete <branch-name>
 - deleting a branch on a remote repo is possible without even checking it out locally. We just need to know its name.
 $$
 \begin{align}
-\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\
 \end{align}
 $$
 ### T8L4: Renaming branches in a remote
@@ -592,7 +600,7 @@ Git does not have a way to rename branches in place, instead we can create a new
 git branch -m <old-branch-name> <new-branch-name>
 ```
 
-- pushing the remote (with set upstream)
+- pushing to the remote (with set upstream)
 ```bash
 git push <remote-name> -u <new-branch-name>
 ```
@@ -621,13 +629,13 @@ git push <remote-name> --delete <old-branch-name>
 Most common example is to send a PR from a fork to its upstream repo to request to "update the code".
 
 **Steps to create**
-1. Fork and clone a repo
+1. *Fork* and *clone* a repo
 2. Commit some changes and push the repo to the remote fork.
 3. Go to the repo on GitHub (remote fork) and click `Pull requests` > `New pull request`.
-4. On the compare changes pane, ensure `base repo` is set to the upstream and the `head repo` is set to your own fork.
-	- able to select the branches that correspond to each other.
-5. Verify the proposed changes
-6. Submit the PR after entering a name and description
+4. On the compare changes pane, ensure `base repo` is set to the **upstream** and the `head repo` is set to **your own fork**.
+	- able to select the branches that correspond to each other in the menu.
+5. Verify the proposed changes.
+6. Submit the PR after entering a name and description.
 	- can also create a draft pull request if the work is still a WIP.
 
 $$
@@ -639,14 +647,14 @@ $$
 > 1. After submitting, the next step is **PR review** where members of the repo that received the PR.
 > 	- if they like the changes, can merge changes into the repo, which automatically closes the PR
 > 	- if they don't like the changes can close the PR to reject changes
-> 	- in most cases, they will add comments to the PR to suggest further changes $\implies$ get notification from GitHub as such.
+> 	- in most cases, they will add comments to the PR to suggest further changes $\implies$ receive a notification from GitHub.
 > <br>  
 > 2. One can **update their PR** while it is under review.
 >	- PR will update with new commits as long as we commit the code to the same branch as before and push it to one's remote fork.
 ><br>
 > 3. Sending PRs on `main` is less common as compared with **sending PRs on separate branches**.
 > 	- if we were to send two unrelated bugfixes, it would be more appropriate to have two separate PRs which can be reviewed, refined and then merged independently (on different branches) $\implies$ is the preferred method.
-> 	- every change on `main` get mixed together in one branch (bad to have unrelated issues grouped together).
+> 	- every change on `main` gets mixed together in one branch (bad to have unrelated issues grouped together).
 > <br>
 > 4.  We can create PRs within the same repo (i.e. for different branches).
 #### Creating new PRs from other branches
@@ -667,17 +675,17 @@ Occurs when the receiving branch of the upstream repo has been updated such that
 	git merge main
 	```
 
-3. The merge attempted will run into a merge conflict. Resolve the conflict manually and complete the merge.
+3. The merge attempted will run into a **merge conflict**. Resolve the conflict manually and complete the merge.
 
 4. Push the PR branch to your fork $\implies$ merge conflict in the upstream's PR will go away automatically.
 #### Patches
-A file detailing changes (a changelog) that one can use to propose changes before Pull Requests were popularised.
+A file detailing changes (i.e. a `diff`) that one can use to propose changes before Pull Requests were popularised.
 - patches are alternatives to pull requests that Git can create
 ### T9L2: Reviewing Pull Requests
 > [!tip] Reviewing Pull Requests
 > **Reviewing Pull Requests** is *another way to contribute* to a GitHub project. PR Reviews are a collaborative process where project members examine and provide feedback on PRs submitted to a remote repo.
 > - *review-refine-update*: reviewers may suggest improvements or identify issues, prompting the submitter to refine and update their code in the PR (goes through several cycles of this)
-> - once all feedback is address and the code meets the team's expectations, the PR is merged to make the changes part of the official codebase.
+> - once all feedback is addressed and the code meets the team's expectations, the PR is merged to make the changes part of the official codebase.
 $$
 \begin{align}
 \\\\
@@ -704,7 +712,7 @@ $$
 2. Click on the `Conversation` tab and scroll to the bottom. There will be a panel containing the PR status summary.
 3. If the PR is not mergeable in the current state, then `Merge pull request` will not be *green*.
 	- **PR code is out of date** (indicated by *this branch is out-of-date with the base branch*)
-		- if PR author has allowed reviewer to update the PR and reviewer has sufficient permissions, then he can update using the `Update branch` button.
+		- if the PR author has allowed the reviewer to update the PR and the reviewer has sufficient permissions, then they can update it using the `Update branch` button.
 		- if not available, then post a message in the PR requesting for the PR author to update the PR (i.e. pull branch + merge into own PR branch)
 
 	- **There are merge conflicts** (indicated by *this branch has conflicts that must be resolved*)
@@ -712,9 +720,9 @@ $$
 		- If conflicts are simple, GitHub may allow one to resolve conflicts using web interface
 		- If not, post a message in the PR requesting the author to update the PR and resolve them.
 
-4. Merge the PR by clicking on `Merge pull request`, followed by `Confirm merge`
+4. Merge the PR by clicking on `Merge pull request`, followed by `Confirm merge`.
 	- output should be a "Pull request successfully merged and closed" message.
-	- can choose between the three merging options (though creating a new merge commit is recommended for beginners)
+	- can choose between the **three merging options** (merge commit, squash commit or fast forward).
 
 > [!warning] Remark
 > After a PR is merged, we need to **sync other related repos**. Merging a PR only updates the upstream remote repository where it was merged.
@@ -722,7 +730,7 @@ $$
 
 ## 3.3 Automating the build process
 > [!note] Integration
-> **Integration** is combining parts of a software product to form a whole one.
+> **Integration** is combining parts of a software product to form a whole.
 > - one of the most troublesome tasks and rarely goes smoothly.
 
 $$
@@ -731,57 +739,85 @@ $$
 \end{align}
 $$
 > [!note] Build automation tools
-> **Build automation tools** are used to automate steps of the build process, usually by the means of build scripts.
+> **Build automation tools** are used to automate steps of the build process, usually by means of build scripts.
 > - serves as an aid since building a product from source can be a complex multistep process
 > - allows build process to be done "on demand", scheduled or triggered by various events (i.e. push to Git)
 > 
 
 > [!example] Properties of Build processes
-> Certain build steps (compiling, linking and packaging) are automated in most IDEs.
-> - do several steps when we "run" or build a script.
+> Certain **build steps** (i.e. compiling, linking and packaging) are **automated** in most IDEs.
+> - they do several steps when we "run" or build a script.
 > - some IDEs allow customization of the build process to some extent.
 > 
-> Bigger projects use specialized build tools to automate complex build processes.
-> - Java $\textemdash$ Gradle, maven, Apache Ant, GNU Make
+> **Bigger projects** use **specialized build tools** to automate complex build processes.
+> - Java $\textemdash$ Gradle, Maven, Apache Ant, GNU Make
 > 
-> Some build tools also serve as dependency management tools.
-> - dependency management is important part of build automation since software often *depends on 3rd party libraries* which constantly have new versions (i.e. being updated).
+> Some build tools also serve as **dependency management tools**.
+> - dependency management is an important part of build automation since software often *depends on 3rd party libraries* which constantly have new versions (i.e. need to be updated).
 
 
 > [!note] Continuous Integration
-> **Continuous Integration** is an extreme application of build automation, where integration, building and testing occur *automatically after each code change*.
+> **Continuous Integration** is an <u>extreme application of build automation</u>, where integration, building and testing occur *automatically after each code change*.
 
 > [!note] Continuous Deployment
 > **Continuous Deployment** is a natural extension of CI, where changes are not only integrated continuously, but also deployed to end-users at the same time.
-> - CI/CD tools: Travis, Jenkins, Appveyor, CircleCI, GitHub Actions
+> - CI/CD tools: Travis, Jenkins, Appveyor, CircleCI, *GitHub Actions*
 #### Gradle
 Gradle is a **build automation tool** used to automate build processes and a **dependency manager** used to manage external dependencies as well.
 
 > [!example] Gradle Components
 > We use the build file `build.gradle` to describe how Gradle should behave for a project by using the following three mechanisms.
 > 1. **Plugins** which extend the functionality of Gradle (i.e. `java` plugin adds support for Java projects).
-> 2. **Tasks** are reusable block of logic (i.e. task `clean` to delete the project build directory)
+> <br>
+> 2. **Tasks** are reusable blocks of logic (i.e. task `clean` to delete the project build directory)
 > 	- tasks can be composed of subtasks or dependent on other tasks
+> <br>
 > 3. **Properties** can change the behaviour of tasks.
 > 	- i.e. using `application` plugin requires the `mainClass` property to tell Gradle which class is the program's entry point
 > 	- Gradle favours convention over configuration (*design paradigm*)  $\implies$ not much config required once you follow the recommended directory structure.
 
 - Projects require an existing JDK on the system to run Gradle builds.
-##### `build.gradle`
-- JUnit Jupiter engine is required to run JUnit tests.
-- adding new dependencies with  `Alt+Insert` or use code completion (need to be reloaded to apply changes)
 $$
 \begin{align}
-\\
+\\\\\\\\
 \end{align}
 $$
-##### Gradle Source Sets
-- are where sources live (i.e. Java has one called source main Java)
-##### Gradle wrapper
-- Gradle `wrapper`folder is used by IntelliJ when creating projects
-- consists of `gradle/`,`gradlew` and `gradlew.bat`
-- `settings.gradle` state which modules make up the Gradle project
+##### `build.gradle`
+- JUnit Jupiter engine is required to run JUnit tests.
+- adding new dependencies with `Alt+Insert` or use code completion (need to be reloaded to apply changes)
 
+A `build.gradle` file is organized as a sequence of *configuration blocks* and *task settings*.
+
+| Section                      | Purpose                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `plugins { ... }`            | Applies Gradle plugins that add capabilities: Java support, Checkstyle, Shadow/fat-JAR packaging, `application`, and JaCoCo coverage. |
+| `application { ... }`        | Configures the app itself — here, the `mainClass` entry point.                                                                        |
+| `run { ... }`                | Configures the `run` task — here, enabling Java assertions.                                                                           |
+| `java { ... }`               | Sets Java language/toolchain settings — here, source and target compatibility.                                                        |
+| `repositories { ... }`       | Declares where dependencies are downloaded from — Maven Central and a snapshot repository.                                            |
+| `checkstyle { ... }`         | Configures the Checkstyle static-analysis tool — here, its version.                                                                   |
+| `test { ... }`               | Configures test execution — JUnit Platform, assertions, and JaCoCo report generation after tests.                                     |
+| `task coverage(...) { ... }` | Defines a custom JaCoCo report task and its inputs/outputs.                                                                           |
+| `dependencies { ... }`       | Declares libraries, grouped by scope: `implementation`, `testImplementation`, and `testRuntimeOnly`.                                  |
+| `shadowJar { ... }`          | Configures the fat-JAR output — here, the archive filename.                                                                           |
+
+1. **Apply plugins** — what Gradle should support.
+2. **Configure project-wide settings** — app entry point, Java version, repositories.
+3. **Configure tools and tasks** — checkstyle, tests, coverage, run settings.
+4. **Declare dependencies** — grouped by how they are used.
+5. **Configure packaging and defaults** — fat JAR naming, default tasks.
+##### Gradle Source Sets
+- define where source files live; for Java, the standard set is `main` under `src/main/java`
+##### Gradle wrapper
+- The wrapper lets anyone run the project's pinned Gradle version without installing Gradle first.
+- It consists of `gradle/wrapper/` (`gradle-wrapper.jar`, `gradle-wrapper.properties`), plus `gradlew` and `gradlew.bat`.
+- `settings.gradle` declares which modules make up the Gradle project.
+
+$$
+\begin{align}
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\end{align}
+$$
 ## 3.4 JavaDoc, file I/O, packages and JARs
 ### 3.4a,b JavaDoc
 > [!note] JavaDoc
@@ -789,13 +825,13 @@ $$
 
 **Example**
 - contains info about return type, params, exceptions thrown
-- gives description on the behaviour of the function.
+- gives a description of the behaviour of the function.
 ```java
 /**
  * Returns an Image object that can then be painted on the screen.
  * The url argument must specify an absolute {@link URL}. The name
  * argument is a specifier that is relative to the url argument.
- * <p>
+ *  
  * This method always returns immediately, whether or not the
  * image exists. When this applet attempts to draw the image on
  * the screen, the data will be loaded. The graphics primitives
@@ -827,17 +863,11 @@ public Image getImage(URL url, String name) {
  * @return Lateral location.
  * @throws IllegalArgumentException If zone is <= 0.
  */
-public double computeLocation(double x, double y, int zone)
-    throws IllegalArgumentException {
+public double computeLocation(double x, double y, int zone) throws IllegalArgumentException {
     // ...
 }
 ```
 
-$$
-\begin{align}
-\\\\
-\end{align}
-$$
 **Example 3: Minimal JavaDoc comment for classes**
 ```java
 package ...
@@ -845,8 +875,8 @@ package ...
 import ...
 
 /**
- * Represents a location in a 2D space. A <code>Point</code> object corresponds to
- * a coordinate represented by two integers e.g., <code>3,6</code>
+ * Represents a location in a 2D space. A {@code Point} object corresponds to
+ * a coordinate represented by two integers.
  */
 public class Point {
     // ...
@@ -870,7 +900,7 @@ public class FileClassDemo {
 }
 ```
 
-#### Option 2: `Scanner` Object 
+#### Option 2: `Scanner` object
 - `Scanner` object is used to *read and print contents* of a text file line by line (read $\rightarrow$ `stdout`)
 ```java
 import java.io.File;
@@ -898,11 +928,11 @@ public class FileReadingDemo {
 ```
 $$
 \begin{align}
-\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 #### Option 3: `FileWriter` object
-We can use a `java.io.FileWriter` object to write to a file.
+We can use a `java.io.FileWriter` object to **write to a file.**
 - `writeToFile()` uses `FileWriter` object to perform write operations on a file.
 	- ⚠️ write operation overrides whatever file contents there are.
 - `appendToFile()` uses the `FileWriter` object to append additional contents to the file
@@ -940,7 +970,7 @@ public class FileWritingDemo {
 
 #### Option 4: using `nio` utility class
 `java.nio.file.Files` is a *utility class* providing several useful file operations.
-- relies on `java.nio.file.Paths` file to generate `Path` objects that represent file paths
+- relies on `java.nio.file.Paths` class to generate `Path` objects that represent file paths
 - use `Files` class to copy and delete files
 
 - `IOException` may occur in both the copy and delete operations and thus they are needed here.
@@ -964,14 +994,16 @@ $$
 \end{align}
 $$
 ### 3.4d Packages
-Able to organize types (i.e. classes, interfaces, enumerations etc.) into packages for easier management.
+We can organize types (i.e. classes, interfaces, enumerations etc.) into packages for easier management.
 
 > [!tip] Package creation steps
 > 1. Put the `package` statement on the ***very top of each source file*** contained within the package (declared exactly once only).
+> <br>
 > 2. Package of a type should match the folder path of the source file.
-> 3. Package name written in all **lowercase characters**, using a dot as a separator.
-> 	- packages in Java have the prefix `java.` or `javax.`
-> 4. Companies used their reversed Internet domain names to begin their package names, i.e. `com.whatsapp.web.package1`
+> <br>
+> 3. Package name written in all **lowercase characters**, using a dot as a separator. Packages in Java (library) have the prefix `java.` or `javax.`
+> <br>
+> 4. Companies use their *reversed Internet domain names* to begin their package names, i.e. `com.whatsapp.web.package1`
 
 `Formatter` class in `<source folder>/seedu/tojava/util/Formatter.java` is:
 - in the package `seedu.tojava.util`.
@@ -1008,7 +1040,7 @@ public class Main {
 
 $$
 \begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
 > [!example] Properties of importing packages
@@ -1066,7 +1098,7 @@ Java applications are typically delivered as Java Archive (JAR) files, which con
 	java -jar <FileName>.jar
 	```
 
-- can use IDEs and build tools like Gradle to package application as a single JAR file.
+- can use IDEs and build tools like Gradle to package application as a single JAR file (i.e. `shadowJar` command in Gradle).
 
 #### Fat JAR files
 Typical applications with dependencies (i.e. 3rd-party libraries) will not work unless the person running said JAR file also has the dependencies.
@@ -1090,23 +1122,26 @@ Quality of code plays a part in determining some percentage of the final grade f
 > - defines guidelines like locations of braces, indentation, spaces and naming styles (capitalizations).
 > - we should just follow coding standards.
 
-IDEs can help to enforce some parts of a coding standard (i.e. indentation rules).
-- default IDE configuration may not match the coding style set out by the course.
+IDEs can help to **enforce only some parts** of a *coding standard* (i.e. indentation rules) and the rest need to be configured manually.
 
-There can be concrete (black and white) and subjective (opinion based) examples.
-- many things are subjective and opinion-based.
+There can be **concrete** (black and white) and **subjective** (opinion based) examples, since many rules are subject to interpretation.
 - keep an *open mind* when it comes to subjective matters like code quality and the rules to conform to.
 - be aware of other opinions of how code can be styled, but learn to follow the standards
 #### AI and Coding Standards
-AI changes who applies a coding standard
-- applying the rules by hand matter less now (since it can be automated)
-- consistency matters more, since an agent takes cures from code already existing in the codebase $\implies$ tidy codebase stays tidy.
+AI changes who applies a coding standard.
+- applying the rules **by hand** matters **less** now (since it can be automated)
+- **consistency matters more**, since an agent takes cues from code already existing in the codebase $\implies$ tidy codebase always stays tidy.
 - tools can check the form of the code, but not the sense of it (i.e. linter can flag cases with no `camelCase` but cannot tell why the variable name is misleading).
 - still need to know the coding standard and good hygiene practices because we accept the code.
+$$
+\begin{align}
+\\
+\end{align}
+$$
 ## 3.6 Developer Testing
 > [!note] Developer Testing
 > **Developer Testing** is testing done by developers themselves.
-> - way for developers to avoid having bugs in programs.
+> - a way for developers to avoid having bugs in programs.
 > - quality assessors are also responsible for testing after developers conduct the necessary testing.
 
 Required because delaying testing until the full product is complete:
@@ -1119,29 +1154,25 @@ Required because delaying testing until the full product is complete:
 > The earlier a bug is found, the easier and cheaper it is to fix. And so early testing of software should be done by developers themselves.
 > 	![importance-early-testing|300](../assets/importance-early-testing.png)
 > 
-> When a bug is found during deployment, the line of code is logged and traced back to the developer who wrote the code.
+> When a bug is found during deployment, the line of code is logged and traced back to the developer who wrote the code (using git blame).
 
 > [!success] Pros of developer testing
-> - Can be done early (the earlier we find a bug, the cheaper it is to fix).
-> - Can be done at lower levels, for example, at the operation and class levels (testers usually test the system at the UI level).
-> - It is possible to do more thorough testing because developers know the expected external behavior as well as the internal structure of the component.
+> - Can be done **early** (the earlier we find a bug, the cheaper it is to fix).
+> - Can be done at **lower levels**, i.e. at the operation and class levels (testers usually test the system at the UI level).
+> - It is possible to do **more thorough testing** because developers know the expected external behaviour as well as the internal structure of the component (i.e. white-box testing).
 > 	 - developer works with a small amount of code, so less workload compared to QA engineer on this front
-> - It forces developers to take responsibility for their own work (they cannot claim that "testing is the job of the testers").
+> - It forces developers to **take responsibility for their own work**, as they cannot claim that "testing is the job of the testers/QA engineers".
 
 > [!fail] Cons of developer testing
-> - A developer may subconsciously only test situations that he knows to work (i.e., test it too 'gently').
-> - A developer may be blind to his own mistakes (if he did not consider a certain combination of input while writing the code, it is possible for him to miss it again during testing).
-> - A developer may have misunderstood what the SUT is supposed to do in the first place.
-> - A developer may lack the testing expertise.
+> - A developer may subconsciously only **test situations** that they **know to work** (i.e., test it too 'gently').
+> - A developer may be **blind to their own mistakes** (if they did not consider a certain combination of inputs while writing the code, it is possible for them to miss it again during testing).
+> - A developer may have **misunderstood what the SUT is supposed to do** in the first place $\implies$ validation failure.
+> - A developer may **lack testing expertise.**
 
-$$
-\begin{align}
-\\\\\\\\\\\\\\\\\\\\\\\\
-\end{align}
-$$
 ## 3.7 Unit Testing
-Unit testing refers to testing smaller units of the applications, like the classes and methods.
-- implemented as classes with test methods with the `@Test` decorator
+> [!note] Unit Testing
+> **Unit testing** refers to testing smaller units of the application, such as methods, classes and subsystems to ensure that each piece *works correctly*.
+- implemented as classes with test methods with the **`@Test` annotation**.
 ### 3.7a Test Drivers
 > [!note] Test Driver
 > A **test driver** is the code that drives the software under test (SUT) for the purpose of testing (i.e. invokes SUT with inputs and verifying the output behaviour is as expected).
@@ -1200,13 +1231,13 @@ JUnit is a tool created for the automated testing of Java programs.
 
 $$
 \begin{align}
-\\\\\\\\
+\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
-> [!note] Unit Testing
+> [!tip] Unit Testing
 > **Unit testing** involves testing individual units like *classes, methods and subsystems* to ensure each piece works correctly.
-> - for OOP code, common to write one or more unit tests for *each `public` method* of a class.
-> - meant to prove to oneself and other stakeholders (i.e. users/senior devs etc.) that one's code actually works.
+> - for OOP code, common to write **$\ge 1$ unit tests** for *each `public` method* of a class.
+> - meant to prove to oneself and other stakeholders (i.e. users/senior devs etc.) that one's code actually works $\implies$ verification step.
 
 ```java
 class Foo {
@@ -1244,10 +1275,39 @@ $$
 \\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\
 \end{align}
 $$
-### 3.7d JUnit Basic 
+### 3.7d JUnit Basics
 [Using JUnit](https://se-education.org/guides/tutorials/junit.html)
 
-**Sample test function**
+**Class under test: `IntPair`**
+```java
+public class IntPair {
+    int first;
+    int second;
+
+    public IntPair(int first, int second) {
+        this.first = first;
+        this.second = second;
+    }
+
+    /**
+     * Returns the result of applying integer division first/second.
+     * @throws Exception if second is 0.
+     */
+    public int intDivision() throws Exception {
+        if (second == 0) {
+            throw new Exception("Divisor is zero");
+        }
+        return first / second;
+    }
+
+    @Override
+    public String toString() {
+        return first + "," + second;
+    }
+}
+```
+
+**Sample test class**: `IntPairTest`
 ```java
 import org.junit.jupiter.api.Test;
 
@@ -1284,20 +1344,69 @@ public class IntPairTest {
     }
 }
 ```
+
+⚠️ The example above omits the `(0, 0)` case: `intDivision()` should also throw `Exception` when both the dividend and divisor are zero.
+##### Setup, teardown and exception assertions
+`@BeforeEach` runs **before** each test method, and `@AfterEach` runs **after** each one. Use them to create or reset *shared fixtures* and to clean up resources.
+
+`assertThrows()` is the modern JUnit 5 way to verify that code throws an exception, replacing `try`-`catch` blocks.
+
+```java
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+public class IntPairTest {
+    private IntPair pair;
+
+    @BeforeEach
+    void setUp() {
+        pair = new IntPair(4, 2);
+    }
+
+    @AfterEach
+    void tearDown() {
+        pair = null;
+    }
+
+    @Test
+    void intDivision_nonZeroDivisor_success() throws Exception {
+        assertEquals(2, pair.intDivision());
+        assertEquals(1, new IntPair(19, 10).intDivision());
+        assertEquals(0, new IntPair(0, 5).intDivision());
+    }
+
+    @Test
+    void intDivision_zeroDivisor_exceptionThrown() {
+        Exception e = assertThrows(Exception.class,
+                () -> new IntPair(1, 0).intDivision());
+        assertEquals("Divisor is zero", e.getMessage());
+    }
+}
+```
+
 ##### Guidelines when writing tests
-- each test method is marked with a `@Test` annotation
+1. each test method is marked with a `@Test` annotation
 
-- Tests use JUnit's **`assertEquals(expected, actual)`** to compare the ***expected vs actual output***. If they don't match, then the test will fail.
-	- can use other methods like `assertNull()`, `assertNotNull()`, `assertTrue()` and `assertFalse()`
+2. Tests use JUnit's **`assertEquals(expected, actual)`** to compare the ***expected vs actual output***. If they don't match, then the test will fail.
+	- can use other methods provided like `assertNull()`, `assertNotNull()`, `assertTrue()` and `assertFalse()`
 
-- Need to follow the coding standards when naming tests, i.e. `<featureUnderTest>_<testScenario>_<expectedBehavior>()`
+3. Need to follow the coding standards when naming tests, i.e. `<featureUnderTest>_<testScenario>_<expectedBehavior>()`
 
-- there are several ways to verify code throws correct exception $\implies$ i.e. use `catch` block to verify exception message
+4. use JUnit 5's `assertThrows()` to verify that code throws the correct exception.
 ##### What to test for?
 We want to catch bugs in the code.
 - test using inputs that can **trigger a potentially buggy path** in the code.
 - write tests that will **fail** if a new developer introduces a new bug (i.e. regression testing).
 
+$$
+\begin{align}
+\\\\\\\\\\\\\\
+\end{align}
+$$
 ### 3.7e Stubs
 > [!tip] Motivation for Stubs
 > A proper unit test requires the unit to be tested in isolation such that bugs in dependencies cannot influence the test.
@@ -1306,12 +1415,12 @@ We want to catch bugs in the code.
 > **Stubs** can be used to isolate the SUT from its dependencies.
 
 > [!note] Stubs
-> A **stub** (*is a type of test double that*) has the same interface as the component it replaces but it has a implementation so *simple that is unlikely to have bugs*.
+> A **stub** (*is a type of test double*) that has the same interface as the component it replaces but it has an implementation so *simple that it is unlikely to have bugs*.
 > 
-> The *stub* **mimics** the responses of the component for a limited set of predefined inputs (and not respond to others), which are  hard-coded in the stub rather than computed or retrieved from elsewhere.
+> The *stub* **mimics** the responses of the component for a limited set of predefined inputs (and does not respond to others), which are hard-coded in the stub rather than computed or retrieved from elsewhere.
 
 **Stub Example**
-- `DatabaseStorage` is an *impure unit test* since it has side effects, i.e. can have exceptions and is not testing a class in isolation from its dependencies
+- Using `DatabaseStorage` <i>makes the test **impure**</i> as it has **side effects** (i.e. it throws exceptions), the SUT is <u>not isolated from its dependencies</u>, and bugs in `DatabaseStorage` can affect the result.
 ```java
 class DatabaseStorage implements Storage {
 
@@ -1327,7 +1436,7 @@ class DatabaseStorage implements Storage {
 ```
 
 - `StorageStub` has the same interface (i.e. `Storage`) as `DatabaseStorage`
-- preconfigured with hardcoded response for certain method calls
+- preconfigured with a hard-coded response for certain method calls
 ```java
 class StorageStub implements Storage {
 

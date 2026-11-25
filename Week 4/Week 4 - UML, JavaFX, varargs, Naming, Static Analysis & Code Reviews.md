@@ -26,7 +26,7 @@ Models are used as a visual aid to communicate or relay information among stakeh
 - business analysis can utilize use case diagrams to explain the functionality of the system to customers.
 - class diagrams (reversed engineered from code) used by new developers to explain the design of components
 
-#### (c) Blueprints
+##### (c) Blueprints
 Models can be used as **instructions** for building software.
 - senior dev draws class diagram to propose OOP design for software and passes it to junior dev for implementation
 - software tool allows users to draw UML diagram and generates the necessary code based on the model.
@@ -331,7 +331,7 @@ class MineField {
 - Each `Professor` or `Student` can be managed by any number of `Admin`s, including none.
 
 > [!warning] Remark
-> There is no default multiplicity is UML. If the multiplicity of an association is absent, it is **not specified.**
+> There is **no default multiplicity** in UML. If the multiplicity of an association is absent, it is **not specified.**
 #### Exercise for Association Annotations
 *Diagram*
 ![association-annotations-exercise|600](../assets/association-annotations-exercise.png)
