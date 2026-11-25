@@ -327,7 +327,7 @@ Resultant graph will have *`main`, `HEAD`* and *`origin/main`* on `C4` **after p
 > 	- **directories**: 
 > 		- `logs/` (add trailing forward slash to match directories)
 > 		- patterns starting with `/` are relative to location of `.gitignore` $\implies$ relative pathing
-> 	- **negations:** use of `!` to re-include something that was previously ignored, i.e. `*.log\n!important.txt` means ignore all log files besides important.
+> 	- **negations:** use of `!` to re-include something that was previously ignored, i.e. `*.log\n!important.log` means ignore all log files besides the "important" log file.
 > <br>
 > 3. is a hidden file that is not shown usually. Need to enable hidden files to locate it.
 
